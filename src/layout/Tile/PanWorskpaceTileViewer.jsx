@@ -14,7 +14,6 @@ export default function PanWorkspaceTileViewer({
   const { snippet } = useContext(snippetContext);
   const { word } = useContext(wordContext);
   const { systemBcv } = useContext(bcvContext);
-
   if (metadata) {
     if (metadata.flavor === "textTranslation") {
       return (

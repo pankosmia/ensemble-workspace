@@ -1,44 +1,151 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import PanWorkspaceZone from "./Zone/PanWorkspaceZone";
 import { Group, Panel } from "react-resizable-panels";
 import { Separator } from "react-resizable-panels";
 import { getJson } from "pankosmia-lib/http";
 import ZoneWithoutSeparator from "./Zone/ZoneWithoutSeparator";
 import ZoneWithSeparator from "./Zone/ZoneWithSeparator";
-import config from "./jsonV1.json";
+//   const rotateRight = () => {
+//     if (!modulo % 2 === 0) {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//       setLayoutOrder((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//     } else {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.map((e) => [...e.reverse()]);
+//         return prev2;
+//       });
+//     }
+//     setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
+//     setInitLayout((prev) => reverseOrientation(prev));
+//     setModulo((prev) => (prev + 1) % 2);
+//   };
+//   const rotaterLeft = () => {
+//     if (modulo % 2 === 0) {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//       setLayoutOrder((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//     } else {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.map((e) => [...e.reverse()]);
+//         return prev2;
+//       });
+//     }
+//     setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
+//     setInitLayout((prev) => reverseOrientation(prev));
+//     setModulo((prev) => (prev + 1) % 2);
+//   };
+//   const flipV = () => {
+//     if (initLayout === "horizontal") {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         prev2 = prev2.map((e, id) => {
+//           if (layoutOrder[id] === "horizontal") {
+//             return [...e.reverse()];
+//           } else {
+//             return e;
+//           }
+//         });
+//         return prev2;
+//       });
+//       setLayoutOrder((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//     } else {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.map((e, id) => {
+//           if (layoutOrder[id] === "horizontal") {
+//             return [...e.reverse()];
+//           } else {
+//             return e;
+//           }
+//         });
+//         return prev2;
+//       });
+//     }
+//   };
+//   const flipH = () => {
+//     if (initLayout === "vertical") {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         prev2 = prev2.map((e, id) => {
+//           if (layoutOrder[id] === "vertical") {
+//             return [...e.reverse()];
+//           } else {
+//             return e;
+//           }
+//         });
+//         return prev2;
+//       });
+//       setLayoutOrder((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.reverse();
+//         return prev2;
+//       });
+//     } else {
+//       setLayoutZoneId((prev) => {
+//         let prev2 = [...prev];
+//         prev2 = prev2.map((e, id) => {
+//           if (layoutOrder[id] === "vertical") {
+//             return [...e.reverse()];
+//           } else {
+//             return e;
+//           }
+//         });
+//         return prev2;
+//       });
+//     }
+//   };
 
-const reverseOrientation = (current) => {
-  if (current === "horizontal") {
-    return "vertical";
-  }
-  return "horizontal";
-};
-export default function PanWorkspaceManager({ setModified, modified }) {
-  const [zones, setZones] = useState(config.zones);
-  const [layoutOrder, setLayoutOrder] = useState(config.layout.order);
-  const [layoutZoneId, setLayoutZoneId] = useState(config.layout.zoneId);
-  const [initLayout, setInitLayout] = useState(config.layout.init);
-  const [modulo, setModulo] = useState(initLayout === "vertical" ? 1 : 0);
-  const [activeZoneId, setActiveZoneId] = useState(config.layout.editor);
+// const reverseOrientation = (current) => {
+//   if (current === "horizontal") {
+//     return "vertical";
+//   }
+//   return "horizontal";
+// };
+export default function PanWorkspaceManager({
+  setModified,
+  modified,
+  currentLayout,
+  setCurrentLayout,
+}) {
+  const [zones, setZones] = useState(currentLayout.zones);
+  const [layoutOrder, setLayoutOrder] = useState(currentLayout.layout.order);
+  const [layoutZoneId, setLayoutZoneId] = useState(currentLayout.layout.zoneId);
+  const [initLayout, setInitLayout] = useState(currentLayout.layout.init);
+  const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
+  console.log(currentLayout);
+  useEffect(() => {
+    setZones(currentLayout.zones);
+    setLayoutOrder(currentLayout.layout.order);
+    setLayoutZoneId(currentLayout.layout.zoneId);
+    setInitLayout(currentLayout.layout.init);
+    setActiveZoneId(currentLayout.layout.editor);
+  }, [currentLayout]);
 
   const [metadataSummaries, setMetadataSummaries] = useState(null);
 
-  // const addZone = () => {
-  //   if (zones.length >= 4) return;
-  //   const usedIds = zones.map((zone) => zone.id);
-  //   let nextId = 1;
-  //   while (usedIds.includes(nextId)) {
-  //     nextId++;
-  //   }
-  //   setZones([
-  //     ...zones,
-  //     {
-  //       id: nextId,
-  //       displayMode: "",
-  //       tiles: [],
-  //     },
-  //   ]);
-  // };
   const removeZone = (id) => {
     const newZones = zones.filter((zone) => {
       if (zone.id === id) {
@@ -61,118 +168,8 @@ export default function PanWorkspaceManager({ setModified, modified }) {
     });
     setZones(newZones);
   };
-  const rotateRight = () => {
-    if (!modulo % 2 === 0) {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-      setLayoutOrder((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-    } else {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.map((e) => [...e.reverse()]);
-        return prev2;
-      });
-    }
-    setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
-    setInitLayout((prev) => reverseOrientation(prev));
-    setModulo((prev) => (prev + 1) % 2);
-  };
-  const rotaterLeft = () => {
-    if (modulo % 2 === 0) {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-      setLayoutOrder((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-    } else {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.map((e) => [...e.reverse()]);
-        return prev2;
-      });
-    }
-    setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
-    setInitLayout((prev) => reverseOrientation(prev));
-    setModulo((prev) => (prev + 1) % 2);
-  };
-  const flipV = () => {
-    if (initLayout === "horizontal") {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        prev2 = prev2.map((e, id) => {
-          if (layoutOrder[id] === "horizontal") {
-            return [...e.reverse()];
-          } else {
-            return e;
-          }
-        });
-        return prev2;
-      });
-      setLayoutOrder((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-    } else {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.map((e, id) => {
-          if (layoutOrder[id] === "horizontal") {
-            return [...e.reverse()];
-          } else {
-            return e;
-          }
-        });
-        return prev2;
-      });
-    }
-  };
-  const flipH = () => {
-    if (initLayout === "vertical") {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        prev2 = prev2.map((e, id) => {
-          if (layoutOrder[id] === "vertical") {
-            return [...e.reverse()];
-          } else {
-            return e;
-          }
-        });
-        return prev2;
-      });
-      setLayoutOrder((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.reverse();
-        return prev2;
-      });
-    } else {
-      setLayoutZoneId((prev) => {
-        let prev2 = [...prev];
-        prev2 = prev2.map((e, id) => {
-          if (layoutOrder[id] === "vertical") {
-            return [...e.reverse()];
-          } else {
-            return e;
-          }
-        });
-        return prev2;
-      });
-    }
-  };
+
+  const getZone = (id) => zones.find((z) => z.id === id);
 
   useEffect(() => {
     async function getSummaries() {
@@ -212,23 +209,26 @@ export default function PanWorkspaceManager({ setModified, modified }) {
                   );
               }
               return (
-                <>
+                <Fragment key={`slot-${idArr}`}>
                   {posibleSeparator}
-                  <Panel key={idArr} id={`inside-${String(idArr)}`}>
+                  <Panel id={`inside-${String(idArr)}`}>
                     <Group
                       style={{ height: "100%" }}
-                      orientation={layoutOrder[idArr]}
+                      orientation={layoutOrder[idArr] ?? "horizontal"}
                     >
                       {arrayIds.map((idZ, id2) => {
+                        const zone = getZone(idZ);
+                        if (!zone) return null;
                         if (id2 > 0) {
                           return (
                             <ZoneWithSeparator
+                              key={`zone-${zone.id}`}
                               summaries={metadataSummaries}
-                              zone={zones[idZ]}
-                              zoneID={zones[idZ].id}
-                              layout={config.layout}
-                              orientation={layoutOrder[idArr]}
-                              removeZone={layoutOrder[idArr]}
+                              zone={zone}
+                              zoneID={zone.id}
+                              layout={currentLayout.layout}
+                              orientation={layoutOrder[idArr] ?? "horizontal"}
+                              removeZone={removeZone}
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
                               updateZone={updateZone}
@@ -239,11 +239,12 @@ export default function PanWorkspaceManager({ setModified, modified }) {
                         } else {
                           return (
                             <ZoneWithoutSeparator
+                              key={`zone-${zone.id}`}
                               summaries={metadataSummaries}
-                              zone={zones[idZ]}
-                              zoneID={zones[idZ].id}
-                              layout={config.layout}
-                              removeZone={layoutOrder[idArr]}
+                              zone={zone}
+                              zoneID={zone.id}
+                              layout={currentLayout.layout}
+                              removeZone={removeZone}
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
                               updateZone={updateZone}
@@ -255,17 +256,20 @@ export default function PanWorkspaceManager({ setModified, modified }) {
                       })}
                     </Group>
                   </Panel>
-                </>
+                </Fragment>
               );
             } else {
+              const zone = getZone(arrayIds[0]);
+              if (!zone) return null;
               if (idArr > 0) {
                 return (
                   <ZoneWithSeparator
+                    key={`zone-${zone.id}`}
                     summaries={metadataSummaries}
-                    zone={zones[arrayIds[0]]}
-                    zoneID={zones[arrayIds[0]].id}
+                    zone={zone}
+                    zoneID={zone.id}
                     orientation={initLayout}
-                    layout={config.layout}
+                    layout={currentLayout.layout}
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}
                     removeZone={removeZone}
@@ -277,10 +281,11 @@ export default function PanWorkspaceManager({ setModified, modified }) {
               } else {
                 return (
                   <ZoneWithoutSeparator
+                    key={`zone-${zone.id}`}
                     summaries={metadataSummaries}
-                    zone={zones[arrayIds[0]]}
-                    layout={config.layout}
-                    zoneID={zones[arrayIds[0]].id}
+                    zone={zone}
+                    layout={currentLayout.layout}
+                    zoneID={zone.id}
                     removeZone={removeZone}
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}

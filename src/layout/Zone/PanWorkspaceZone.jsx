@@ -2,7 +2,7 @@ import { Group } from "react-resizable-panels";
 import PanWorkspaceTile from "../Tile/PanWorkspaceTile";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext, useMemo } from "react";
 import ToolbarResourceNotSelected from "../Toolbar/ToolbarResourceNotSelected";
 import ToolbarResourceSelected from "../Toolbar/ToolbarResourceSelected";
 import {
@@ -13,14 +13,27 @@ import {
   productContext,
 } from "pankosmia-rcl";
 
+// function addTile() {
+//   setTileUi((prev) => [
+//     ...prev,
+//     { name: "bla", id: prev.length + 1, src: "local" },
+//   ]);
+// }
+// function removeTile(id) {
+//   let removeIndexTile = tileUi.findIndex((e) => e.id === id);
+//   setTileUi((prev) => {
+//     let prev2 = [...prev];
+//     prev2.splice(removeIndexTile, 1);
+//     return prev2;
+//   });
+// }
+
 export default function PanWorkspaceZone({
   zone,
   summaries,
   zoneID,
   layout,
-  onRemoveZone,
   setModified,
-  modified,
   activeZoneId,
   setActiveZoneId,
 }) {
@@ -33,6 +46,17 @@ export default function PanWorkspaceZone({
   const [tileUi, setTileUi] = useState(null);
   const [activeTileId, setActiveTileId] = useState(zone.tiles[0].id);
 
+  const orderedTiles = useMemo(() => {
+    const order = zone.order ?? zone.tiles.map((t) => t.id);
+    const byId = new Map(zone.tiles.map((t) => [t.id, t]));
+
+    // tiles listed in `order`, in that order (unknown ids are ignored)
+    const sorted = order.map((id) => byId.get(id)).filter(Boolean);
+    // safety net: tiles missing from `order` are appended instead of disappearing
+    const missing = zone.tiles.filter((t) => !order.includes(t.id));
+
+    return [...sorted, ...missing];
+  }, [zone.tiles, zone.order]);
   useEffect(() => {
     async function test() {
       let { tiles } = zone;
@@ -40,21 +64,6 @@ export default function PanWorkspaceZone({
     }
     test();
   }, [zone]);
-
-  function addTile() {
-    setTileUi((prev) => [
-      ...prev,
-      { name: "bla", id: prev.length + 1, src: "local" },
-    ]);
-  }
-  function removeTile(id) {
-    let removeIndexTile = tileUi.findIndex((e) => e.id === id);
-    setTileUi((prev) => {
-      let prev2 = [...prev];
-      prev2.splice(removeIndexTile, 1);
-      return prev2;
-    });
-  }
 
   return (
     <div
@@ -66,12 +75,19 @@ export default function PanWorkspaceZone({
       }}
       onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
-      <Group style={{ height: "100%", width: "100%" }}>
+      <Group
+        orientation={zone.orientation}
+        style={{ height: "100%", width: "100%" }}
+      >
         {tileUi &&
-          tileUi.flatMap((tile, index) => [
-            index > 0 && (
-              <Separator key={`sep-${tile.id}`} style={{ width: 4 }} />
-            ),
+          orderedTiles.flatMap((tile, index) => [
+            index > 0 &&
+              (zone.orientation === "vertical" ? (
+                <Separator key={`sep-${tile.id}`} style={{ height: 4 }} />
+              ) : zone.orientation === "horizontal" ? (
+                <Separator key={`sep-${tile.id}`} style={{ width: 4 }} />
+              ) : null), // NULL should be replace by the TAB option and what it means
+
             <Panel minSize={30} key={tile.id} id={tile.id}>
               {currentProjectRef.current && (
                 <div

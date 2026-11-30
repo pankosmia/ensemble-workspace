@@ -1,4 +1,4 @@
-import { currentProjectContext } from "pankosmia-rcl";
+import { currentProjectContext, i18nContext } from "pankosmia-rcl";
 import PanWorkspaceManager from "../layout/PanWorkspaceManager";
 import config from "../layout/jsonV1.json";
 import AdvancedAppBar from "../layout/Navigation/AppBar/AdvancedAppBar";
@@ -14,6 +14,7 @@ function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
   const { currentProjectRef } = useContext(currentProjectContext);
+  const { i18nRef } = useContext(i18nContext);
 
   const [currentLayout, setCurrentLayout] = useState(jsonV1);
 

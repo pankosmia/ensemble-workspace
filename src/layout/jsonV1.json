@@ -2,7 +2,7 @@
   "layout": {
     "init": "horizontal",
     "order": ["vertical", null],
-    "zoneId": [[0], [1]],
+    "zoneId": [[1], [0]],
     "editor": 1
   },
   "zones": [

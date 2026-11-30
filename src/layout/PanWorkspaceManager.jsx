@@ -5,137 +5,32 @@ import { Separator } from "react-resizable-panels";
 import { getJson } from "pankosmia-lib/http";
 import ZoneWithoutSeparator from "./Zone/ZoneWithoutSeparator";
 import ZoneWithSeparator from "./Zone/ZoneWithSeparator";
-//   const rotateRight = () => {
-//     if (!modulo % 2 === 0) {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//       setLayoutOrder((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//     } else {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.map((e) => [...e.reverse()]);
-//         return prev2;
-//       });
-//     }
-//     setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
-//     setInitLayout((prev) => reverseOrientation(prev));
-//     setModulo((prev) => (prev + 1) % 2);
-//   };
-//   const rotaterLeft = () => {
-//     if (modulo % 2 === 0) {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//       setLayoutOrder((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//     } else {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.map((e) => [...e.reverse()]);
-//         return prev2;
-//       });
-//     }
-//     setLayoutOrder((prev) => prev.map((e) => reverseOrientation(e)));
-//     setInitLayout((prev) => reverseOrientation(prev));
-//     setModulo((prev) => (prev + 1) % 2);
-//   };
-//   const flipV = () => {
-//     if (initLayout === "horizontal") {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         prev2 = prev2.map((e, id) => {
-//           if (layoutOrder[id] === "horizontal") {
-//             return [...e.reverse()];
-//           } else {
-//             return e;
-//           }
-//         });
-//         return prev2;
-//       });
-//       setLayoutOrder((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//     } else {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.map((e, id) => {
-//           if (layoutOrder[id] === "horizontal") {
-//             return [...e.reverse()];
-//           } else {
-//             return e;
-//           }
-//         });
-//         return prev2;
-//       });
-//     }
-//   };
-//   const flipH = () => {
-//     if (initLayout === "vertical") {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         prev2 = prev2.map((e, id) => {
-//           if (layoutOrder[id] === "vertical") {
-//             return [...e.reverse()];
-//           } else {
-//             return e;
-//           }
-//         });
-//         return prev2;
-//       });
-//       setLayoutOrder((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.reverse();
-//         return prev2;
-//       });
-//     } else {
-//       setLayoutZoneId((prev) => {
-//         let prev2 = [...prev];
-//         prev2 = prev2.map((e, id) => {
-//           if (layoutOrder[id] === "vertical") {
-//             return [...e.reverse()];
-//           } else {
-//             return e;
-//           }
-//         });
-//         return prev2;
-//       });
-//     }
-//   };
+import { useTheme } from "@mui/material";
 
-// const reverseOrientation = (current) => {
-//   if (current === "horizontal") {
-//     return "vertical";
-//   }
-//   return "horizontal";
-// };
+import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
+import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
+
+const reverseOrientation = (current) => {
+  if (current === "horizontal") {
+    return "vertical";
+  }
+  return "horizontal";
+};
+
 export default function PanWorkspaceManager({
   setModified,
   modified,
   currentLayout,
   setCurrentLayout,
 }) {
+  const theme = useTheme();
   const [zones, setZones] = useState(currentLayout.zones);
   const [layoutOrder, setLayoutOrder] = useState(currentLayout.layout.order);
   const [layoutZoneId, setLayoutZoneId] = useState(currentLayout.layout.zoneId);
   const [initLayout, setInitLayout] = useState(currentLayout.layout.init);
+  const [modulo, setModulo] = useState(initLayout === "vertical" ? 1 : 0);
   const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
-  console.log(currentLayout);
+
   useEffect(() => {
     setZones(currentLayout.zones);
     setLayoutOrder(currentLayout.layout.order);
@@ -186,7 +81,13 @@ export default function PanWorkspaceManager({
   }, []);
   return (
     metadataSummaries && (
-      <div style={{ height: "100%", width: "100%" }}>
+      <div
+        style={{
+          height: "100%",
+          width: "100%",
+          background: theme.palette.primary.main,
+        }}
+      >
         <Group
           style={{ height: "100%", width: "100%" }}
           orientation={initLayout}
@@ -199,13 +100,25 @@ export default function PanWorkspaceManager({
                   initLayout === "vertical" ? (
                     <Separator
                       key={`sep-${idArr}`}
-                      style={{ height: 4, background: "green" }}
-                    />
+                      className="workspace-separator"
+                      style={{ background: theme.palette.primary.light }}
+                    >
+                      <MoreHorizOutlinedIcon
+                        fontSize="small"
+                        sx={{ color: theme.palette.primary.contrastText }}
+                      />
+                    </Separator>
                   ) : (
                     <Separator
                       key={`sep-${idArr}`}
-                      style={{ width: 4, background: "green" }}
-                    />
+                      className="workspace-separator"
+                      style={{ background: theme.palette.primary.light }}
+                    >
+                      <MoreVertOutlinedIcon
+                        fontSize="small"
+                        sx={{ color: theme.palette.primary.contrastText }}
+                      />
+                    </Separator>
                   );
               }
               return (

@@ -83,12 +83,20 @@ export default function PanWorkspaceZone({
           orderedTiles.flatMap((tile, index) => [
             index > 0 &&
               (zone.orientation === "vertical" ? (
-                <Separator key={`sep-${tile.id}`} style={{ height: 4 }} />
+                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
               ) : zone.orientation === "horizontal" ? (
-                <Separator key={`sep-${tile.id}`} style={{ width: 4 }} />
+                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
               ) : null), // NULL should be replace by the TAB option and what it means
 
-            <Panel minSize={30} key={tile.id} id={tile.id}>
+            <Panel
+              minSize={30}
+              key={tile.id}
+              id={tile.id}
+              style={{
+                background: "white",
+                borderRadius: `${index === 0 ? 4 : 0}px ${index === tileUi.length - 1 ? 4 : 0}px ${index === tileUi.length - 1 ? 4 : 0}px ${index === 0 ? 4 : 0}px`,
+              }}
+            >
               {currentProjectRef.current && (
                 <div
                   style={{

@@ -32,7 +32,11 @@ export default function ZoneWithSeparator({
           />
         </Separator>
       ) : (
-        <Separator key={`sep-${zoneID}`} className="workspace-separator">
+        <Separator
+          key={`sep-${zoneID}`}
+          className="workspace-separator"
+          style={{ background: theme.palette.primary.light }}
+        >
           <MoreVertOutlinedIcon
             fontSize="small"
             sx={{ color: theme.palette.primary.contrastText }}

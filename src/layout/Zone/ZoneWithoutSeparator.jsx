@@ -18,7 +18,7 @@ export default function ZoneWithoutSeparator({
       key={zoneID}
       id={String(zoneID)}
       minSize={10}
-      style={{ padding: "0px 4px 4px" }}
+      style={{ padding: "4px" }}
     >
       <PanWorkspaceZone
         zone={zone}

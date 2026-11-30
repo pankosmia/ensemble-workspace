@@ -1,4 +1,5 @@
 import { Group } from "react-resizable-panels";
+import { Tabs, Tab } from "@mui/material";
 import PanWorkspaceTile from "../Tile/PanWorkspaceTile";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
@@ -19,6 +20,7 @@ export default function PanWorkspaceZone({
   zoneID,
   layout,
   onRemoveZone,
+  onUpdateZone,
   setModified,
   modified,
   activeZoneId,
@@ -55,6 +57,13 @@ export default function PanWorkspaceZone({
     });
   }
 
+  const displayMode = zone.displayMode ?? "Columns";
+  const visibleTiles =
+    displayMode === "Tabs" && tileUi
+      ? tileUi.filter((tile) => tile.id === activeTileId)
+      : tileUi;
+  const groupOrientation = displayMode === "Rows" ? "vertical" : "horizontal";
+
   return (
     <div
       style={{
@@ -66,9 +75,36 @@ export default function PanWorkspaceZone({
       }}
       onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
-      <Group style={{ height: "100%", width: "100%" }}>
-        {tileUi &&
-          tileUi.flatMap((tile, index) => [
+      {displayMode === "Tabs" && tileUi && (
+        <Tabs
+          value={activeTileId}
+          onChange={(_, value) => setActiveTileId(value)}
+          variant="scrollable"
+          sx={{
+            minHeight: 36,
+            background: "white",
+            borderRadius: "4px 4px 0 0",
+          }}
+        >
+          {tileUi.map((tile) => (
+            <Tab
+              key={tile.id}
+              value={tile.id}
+              label={summaries[tile.src]?.name ?? tile.name}
+              sx={{ minHeight: 36, textTransform: "none" }}
+            />
+          ))}
+        </Tabs>
+      )}
+      <Group
+        style={{
+          height: displayMode === "Tabs" ? "calc(100% - 36px)" : "100%",
+          width: "100%",
+        }}
+        orientation={groupOrientation}
+      >
+        {visibleTiles &&
+          visibleTiles.flatMap((tile, index) => [
             index > 0 && (
               <Separator key={`sep-${tile.id}`} className="tiles-separator" />
             ),
@@ -80,8 +116,8 @@ export default function PanWorkspaceZone({
                 background: "white",
                 borderStartStartRadius: index === 0 ? 4 : 0,
                 borderEndStartRadius: index === 0 ? 4 : 0,
-                borderStartEndRadius: index === tileUi.length - 1 ? 4 : 0,
-                borderEndEndRadius: index === tileUi.length - 1 ? 4 : 0,
+                borderStartEndRadius: index === visibleTiles.length - 1 ? 4 : 0,
+                borderEndEndRadius: index === visibleTiles.length - 1 ? 4 : 0,
               }}
             >
               {currentProjectRef.current && (
@@ -116,7 +152,7 @@ export default function PanWorkspaceZone({
                       minHeight: 0,
                       overflowY: "auto",
                       scrollbarWidth: "thin",
-                      marginBottom: index === tileUi.length - 1 ? 34 : 0,
+                      marginBottom: index === visibleTiles.length - 1 ? 34 : 0,
                     }}
                   >
                     <PanWorkspaceTile
@@ -138,7 +174,15 @@ export default function PanWorkspaceZone({
             </Panel>,
           ])}
       </Group>
-      {currentProjectRef.current && <MenuZone tiles={tileUi} />}
+      {currentProjectRef.current && (
+        <MenuZone
+          tiles={tileUi}
+          displayMode={displayMode}
+          onChangeDisplayMode={(mode) =>
+            onUpdateZone(zoneID, { displayMode: mode })
+          }
+        />
+      )}
     </div>
   );
 }

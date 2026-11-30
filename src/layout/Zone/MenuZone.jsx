@@ -18,10 +18,10 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import MoveDownOutlinedIcon from "@mui/icons-material/MoveDownOutlined";
 
-export default function MenuZone({ tiles }) {
+export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const { i18nRef } = useContext(i18nContext);
-  const [selected, setSelected] = useState("Columns");
+  const selected = displayMode;
   const option_view = [
     { value: "Columns", labelKey: "pages:ensemble-workspace:view_columns" },
     { value: "Rows", labelKey: "pages:ensemble-workspace:view_rows" },
@@ -85,7 +85,7 @@ export default function MenuZone({ tiles }) {
             key={option.value}
             role="menuitemradio"
             selected={selected === option.value}
-            onClick={() => setSelected(option.value)}
+            onClick={() => onChangeDisplayMode(option.value)}
             disabled={tiles?.length < 2}
           >
             <ListItemIcon>
@@ -101,7 +101,7 @@ export default function MenuZone({ tiles }) {
           </MenuItem>
         ))}
         <Divider />
-        <MenuItem>
+        <MenuItem onClick={() => setAnchorEl(null)}>
           <ListItemIcon>{<CloseOutlinedIcon />}</ListItemIcon>
           <ListItemText>
             {doI18n("pages:ensemble-workspace:close", i18nRef.current)}

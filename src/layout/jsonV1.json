@@ -8,6 +8,7 @@
   "zones": [
     {
       "id": 0,
+      "displayMode": "Columns",
       "tiles": [
         {
           "id": 1,
@@ -18,6 +19,7 @@
     },
     {
       "id": 1,
+      "displayMode": "Columns",
       "tiles": [
         {
           "id": 2,
@@ -33,6 +35,7 @@
     },
     {
       "id": 2,
+      "displayMode": "Columns",
       "tiles": [
         {
           "id": 1,

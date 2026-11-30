@@ -72,6 +72,8 @@ export default function PanWorkspaceZone({
         overflow: "hidden",
         outlineOffset: -2,
         position: "relative",
+        display: "flex",
+        flexDirection: "column",
       }}
       onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
@@ -82,6 +84,7 @@ export default function PanWorkspaceZone({
           variant="scrollable"
           sx={{
             minHeight: 36,
+            flexShrink: 0,
             background: "white",
             borderRadius: "4px 4px 0 0",
           }}
@@ -98,7 +101,8 @@ export default function PanWorkspaceZone({
       )}
       <Group
         style={{
-          height: displayMode === "Tabs" ? "calc(100% - 36px)" : "100%",
+          flex: 1,
+          minHeight: 0,
           width: "100%",
         }}
         orientation={groupOrientation}
@@ -114,9 +118,13 @@ export default function PanWorkspaceZone({
               id={tile.id}
               style={{
                 background: "white",
-                borderStartStartRadius: index === 0 ? 4 : 0,
+                borderStartStartRadius:
+                  displayMode !== "Tabs" && index === 0 ? 4 : 0,
                 borderEndStartRadius: index === 0 ? 4 : 0,
-                borderStartEndRadius: index === visibleTiles.length - 1 ? 4 : 0,
+                borderStartEndRadius:
+                  displayMode !== "Tabs" && index === visibleTiles.length - 1
+                    ? 4
+                    : 0,
                 borderEndEndRadius: index === visibleTiles.length - 1 ? 4 : 0,
               }}
             >

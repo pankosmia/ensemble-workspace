@@ -32,7 +32,11 @@ export default function ZoneWithSeparator({
           />
         </Separator>
       ) : (
-        <Separator key={`sep-${zoneID}`} className="workspace-separator">
+        <Separator
+          key={`sep-${zoneID}`}
+          className="workspace-separator"
+          style={{ background: theme.palette.primary.light }}
+        >
           <MoreVertOutlinedIcon
             fontSize="small"
             sx={{ color: theme.palette.primary.contrastText }}
@@ -44,7 +48,7 @@ export default function ZoneWithSeparator({
         key={zoneID}
         id={String(zoneID)}
         minSize={10}
-        style={{ padding: "0px 4px 4px" }}
+        style={{ padding: "4px" }}
       >
         <PanWorkspaceZone
           zone={zone}

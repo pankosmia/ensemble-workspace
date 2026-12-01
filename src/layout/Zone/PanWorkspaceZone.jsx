@@ -28,6 +28,14 @@ import {
 //   });
 // }
 
+// CSS order: top-left, top-right, bottom-right, bottom-left
+function tileRadius(isFirst, isLast, isVertical) {
+  const r = (on) => (on ? 4 : 0);
+  return isVertical
+    ? `${r(isFirst)}px ${r(isFirst)}px ${r(isLast)}px ${r(isLast)}px`
+    : `${r(isFirst)}px ${r(isLast)}px ${r(isLast)}px ${r(isFirst)}px`;
+}
+
 export default function PanWorkspaceZone({
   zone,
   summaries,
@@ -94,7 +102,11 @@ export default function PanWorkspaceZone({
               id={tile.id}
               style={{
                 background: "white",
-                borderRadius: `${index === 0 ? 4 : 0}px ${index === tileUi.length - 1 ? 4 : 0}px ${index === tileUi.length - 1 ? 4 : 0}px ${index === 0 ? 4 : 0}px`,
+                borderRadius: tileRadius(
+                  index === 0,
+                  index === orderedTiles.length - 1,
+                  zone.orientation === "vertical",
+                ),
               }}
             >
               {currentProjectRef.current && (

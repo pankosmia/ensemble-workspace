@@ -3,17 +3,19 @@ import {
   i18nContext,
   PanDialogActionsArray,
 } from "pankosmia-rcl";
+import Box from "@mui/material/Box";
+import ToggleButton from "@mui/material/ToggleButton";
 import layoutLib from "./LayoutLib.json";
-import { Button } from "@mui/material";
 import { useContext } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
+import { layouts } from "./LayoutSelectionUtils";
+import { ToggleButtonGroup } from "@mui/material";
 
 export default function LayoutSelectionDialog({
   setCurrentLayout,
   currentLayout,
   layoutDialogOpen,
   setLayoutDialogOpen,
-  newRessource,
 }) {
   const { i18nRef } = useContext(i18nContext);
 
@@ -26,12 +28,6 @@ export default function LayoutSelectionDialog({
     );
     const others = currentLayout.zones.filter((z) => z !== oldEditor);
 
-    const newZone = {
-      orientation: null,
-      order: [0],
-      tiles: [{ id: 0, name: "Tile 1", src: newRessource }],
-    };
-
     // ids the template has, minus the editor's
     const freeIds = template.zones
       .map((z) => z.id)
@@ -39,12 +35,20 @@ export default function LayoutSelectionDialog({
 
     template.zones = [
       { ...oldEditor, id: editorId },
-      ...[...others, newZone].map((z, i) => ({ ...z, id: freeIds[i] })),
+      ...others.map((z, i) => ({ ...z, id: freeIds[i] })),
     ].sort((a, b) => a.id - b.id); // zones[i].id === i again
 
     setCurrentLayout(template);
     setLayoutDialogOpen(false);
   }
+  // key "N" in LayoutLib = N resource zones + the editor
+  const availableLayouts = layouts.filter(
+    ({ key }) => key[0] === String(currentLayout.zones.length - 1),
+  );
+  const groups = Object.entries(
+    Object.groupBy(availableLayouts, ({ group }) => group),
+  );
+
   return (
     <PanBasicDialog
       titleLabel={doI18n(
@@ -59,7 +63,28 @@ export default function LayoutSelectionDialog({
         closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
       })}
     >
-      <Button onClick={() => goToNewLayout(["2", 2])}>goto22</Button>
+      <Box
+        sx={{
+          display: "grid",
+          justifyContent: "center",
+          justifyItems: "start",
+        }}
+      >
+        {groups.map(([name, items]) => (
+          <Box key={name} sx={{ paddingBottom: 1 }}>
+            <ToggleButtonGroup
+              exclusive
+              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+            >
+              {items.map(({ key, Icon }) => (
+                <ToggleButton key={key.join("-")} value={key.join("-")}>
+                  <Icon />
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
+          </Box>
+        ))}
+      </Box>
     </PanBasicDialog>
   );
 }

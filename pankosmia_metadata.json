@@ -58,6 +58,10 @@
     "internet_enable_error": {
       "en": "Error enabling internet.",
       "fr": "Erreur lors de l'activation d'internet."
+    },
+    "select_layout": {
+      "en": "Select layout",
+      "fr": "Sélectionner la mise en page"
     }
   }
 }

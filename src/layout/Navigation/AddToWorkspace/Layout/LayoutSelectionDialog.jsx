@@ -3,11 +3,13 @@ import {
   i18nContext,
   PanDialogActionsArray,
 } from "pankosmia-rcl";
+import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
 import layoutLib from "./LayoutLib.json";
 import { useContext } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
 import { layouts } from "./LayoutSelectionUtils";
+import { ToggleButtonGroup } from "@mui/material";
 
 export default function LayoutSelectionDialog({
   setCurrentLayout,
@@ -43,6 +45,9 @@ export default function LayoutSelectionDialog({
   const availableLayouts = layouts.filter(
     ({ key }) => key[0] === String(currentLayout.zones.length - 1),
   );
+  const groups = Object.entries(
+    Object.groupBy(availableLayouts, ({ group }) => group),
+  );
 
   return (
     <PanBasicDialog
@@ -58,11 +63,28 @@ export default function LayoutSelectionDialog({
         closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
       })}
     >
-      {availableLayouts.map(({ key, Icon }) => (
-        <ToggleButton key={key.join("-")} onClick={() => goToNewLayout(key)}>
-          <Icon />
-        </ToggleButton>
-      ))}
+      <Box
+        sx={{
+          display: "grid",
+          justifyContent: "center",
+          justifyItems: "start",
+        }}
+      >
+        {groups.map(([name, items]) => (
+          <Box key={name} sx={{ paddingBottom: 1 }}>
+            <ToggleButtonGroup
+              exclusive
+              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+            >
+              {items.map(({ key, Icon }) => (
+                <ToggleButton key={key.join("-")} value={key.join("-")}>
+                  <Icon />
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
+          </Box>
+        ))}
+      </Box>
     </PanBasicDialog>
   );
 }

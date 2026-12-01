@@ -56,8 +56,8 @@
   "2": [
     {
       "layout": {
-        "init": "vertical",
-        "order": ["horizontal", null],
+        "init": "horizontal",
+        "order": ["vertical", null],
         "zoneId": [[0, 1], [2]],
         "editor": 2
       },
@@ -82,29 +82,6 @@
         "init": "horizontal",
         "order": [null, "vertical"],
         "zoneId": [[2], [0, 1]],
-        "editor": 2
-      },
-      "zones": [
-        {
-          "id": 0,
-          "tiles": []
-        },
-        {
-          "id": 1,
-          "tiles": []
-        },
-        {
-          "id": 2,
-          "tiles": []
-        }
-      ]
-    },
-
-    {
-      "layout": {
-        "init": "horizontal",
-        "order": ["vertical", null],
-        "zoneId": [[0, 1], [2]],
         "editor": 2
       },
       "zones": [
@@ -147,8 +124,8 @@
     {
       "layout": {
         "init": "vertical",
-        "order": [null],
-        "zoneId": [[2], [0], [1]],
+        "order": ["horizontal", null],
+        "zoneId": [[0, 1], [2]],
         "editor": 2
       },
       "zones": [
@@ -171,6 +148,28 @@
         "init": "horizontal",
         "order": [null],
         "zoneId": [[0, 1, 2]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": [null],
+        "zoneId": [[2], [0], [1]],
         "editor": 2
       },
       "zones": [

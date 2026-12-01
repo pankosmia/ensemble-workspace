@@ -207,6 +207,7 @@ export default function SelectRessourceDialog({
   selectDialogRessourceOpen,
   setSelectDialogRessourceOpen,
   setLayoutDialogOpen,
+  setNewRessource,
   obsMode = false,
 }) {
   const [summaries, setSummaries] = useState(null);
@@ -217,6 +218,11 @@ export default function SelectRessourceDialog({
   const [myProjectsOnly, setMyProjectsOnly] = useState(false);
   const { i18nRef } = useContext(i18nContext);
 
+  const handleItemClick = (entry) => {
+    setNewRessource(entry.local_path);
+    setSelectDialogRessourceOpen(false);
+    setLayoutDialogOpen(true);
+  };
   useEffect(() => {
     async function getSummaries() {
       let sum = await getJson("/api/burrito/metadata/summaries");
@@ -400,7 +406,13 @@ export default function SelectRessourceDialog({
 
         {/* List (the only part that scrolls) */}
         <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}>
-          {summaries && <PanListTable key={listKey} list={filtered} />}
+          {summaries && (
+            <PanListTable
+              key={listKey}
+              list={filtered}
+              onItemClick={handleItemClick}
+            />
+          )}
         </Box>
       </Box>
     </PanAdvancedDialog>

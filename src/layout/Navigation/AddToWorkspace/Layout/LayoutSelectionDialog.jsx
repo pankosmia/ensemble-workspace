@@ -11,13 +11,27 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { layouts } from "./LayoutSelectionUtils";
 import { ToggleButtonGroup } from "@mui/material";
 
+// Accepts a src string, a tile-like object, or an array of either
+function toTiles(res) {
+  return (Array.isArray(res) ? res : [res])
+    .filter(Boolean)
+    .map((r, i) =>
+      typeof r === "string" ? { id: i, src: r } : { ...r, id: i },
+    );
+}
 export default function LayoutSelectionDialog({
   setCurrentLayout,
   currentLayout,
   layoutDialogOpen,
   setLayoutDialogOpen,
+  newRessource,
 }) {
   const { i18nRef } = useContext(i18nContext);
+
+  const newTiles = newRessource ? toTiles(newRessource) : [];
+  const hasNew = newTiles.length > 0;
+
+  const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
 
   function goToNewLayout([count, variant]) {
     const template = structuredClone(layoutLib[count][variant]);
@@ -33,17 +47,32 @@ export default function LayoutSelectionDialog({
       .map((z) => z.id)
       .filter((id) => id !== editorId);
 
-    template.zones = [
+    const zones = [
       { ...oldEditor, id: editorId },
       ...others.map((z, i) => ({ ...z, id: freeIds[i] })),
-    ].sort((a, b) => a.id - b.id); // zones[i].id === i again
+    ];
 
+    // The new zone takes the last free id of the template
+    if (hasNew) {
+      const newId = freeIds[others.length];
+      const shell = template.zones.find((z) => z.id === newId);
+
+      zones.push({
+        id: newId,
+        orientation:
+          newTiles.length > 1 ? (shell?.orientation ?? "vertical") : null,
+        order: newTiles.map((t) => t.id),
+        tiles: newTiles,
+      });
+    }
+
+    template.zones = zones.sort((a, b) => a.id - b.id);
     setCurrentLayout(template);
     setLayoutDialogOpen(false);
   }
-  // key "N" in LayoutLib = N resource zones + the editor
+
   const availableLayouts = layouts.filter(
-    ({ key }) => key[0] === String(currentLayout.zones.length - 1),
+    ({ key }) => key[0] === String(targetCount - 1),
   );
   const groups = Object.entries(
     Object.groupBy(availableLayouts, ({ group }) => group),

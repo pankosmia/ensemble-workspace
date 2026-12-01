@@ -1,5 +1,5 @@
 {
-  "0": [
+  "-1": [
     {
       "layout": {
         "init": "horizontal",
@@ -19,7 +19,7 @@
     {
       "layout": {
         "init": "horizontal",
-        "order": [null, "horizontal"],
+        "order": [null, null],
         "zoneId": [[0], [1]],
         "editor": 1
       },
@@ -76,7 +76,6 @@
         }
       ]
     },
-
     {
       "layout": {
         "init": "horizontal",
@@ -168,8 +167,8 @@
     {
       "layout": {
         "init": "vertical",
-        "order": [null],
-        "zoneId": [[2], [0], [1]],
+        "order": ["vertical"],
+        "zoneId": [[2, 0, 1]],
         "editor": 2
       },
       "zones": [
@@ -192,11 +191,8 @@
     {
       "layout": {
         "init": "horizontal",
-        "order": ["vertical", "vertical"],
-        "zoneId": [
-          [0, 1],
-          [2, 3]
-        ],
+        "order": ["vertical", "vertical", null],
+        "zoneId": [[[0, 1], [2], [3]]],
         "editor": 3
       },
       "zones": [
@@ -292,20 +288,6 @@
     },
     {
       "layout": {
-        "init": "horizontal",
-        "order": [null, null, "vertical"],
-        "zoneId": [[0], [1], [2, 3]],
-        "editor": 3
-      },
-      "zones": [
-        { "id": 0, "tiles": [] },
-        { "id": 1, "tiles": [] },
-        { "id": 2, "tiles": [] },
-        { "id": 3, "tiles": [] }
-      ]
-    },
-    {
-      "layout": {
         "init": "vertical",
         "order": ["horizontal", null, null],
         "zoneId": [[0, 1], [2], [3]],
@@ -336,7 +318,7 @@
       "layout": {
         "init": "vertical",
         "order": [null, null, "horizontal"],
-        "zoneId": [[0], [1], [2, 3]],
+        "zoneId": [[0], [3], [1, 2]],
         "editor": 3
       },
       "zones": [
@@ -349,8 +331,22 @@
     {
       "layout": {
         "init": "horizontal",
-        "order": [null, null, null, null],
-        "zoneId": [[0], [1], [2], [3]],
+        "order": ["horizontal"],
+        "zoneId": [[0, 1, 2, 3]],
+        "editor": 3
+      },
+      "zones": [
+        { "id": 0, "tiles": [] },
+        { "id": 1, "tiles": [] },
+        { "id": 2, "tiles": [] },
+        { "id": 3, "tiles": [] }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": ["vertical"],
+        "zoneId": [[0, 1, 2, 3]],
         "editor": 3
       },
       "zones": [

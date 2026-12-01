@@ -6,7 +6,7 @@ import {
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
 import layoutLib from "./LayoutLib.json";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
 import { layouts } from "./LayoutSelectionUtils";
 import { ToggleButtonGroup } from "@mui/material";
@@ -18,7 +18,7 @@ export default function LayoutSelectionDialog({
   setLayoutDialogOpen,
 }) {
   const { i18nRef } = useContext(i18nContext);
-
+  const [selected, setSelected] = useState(null);
   function goToNewLayout([count, variant]) {
     const template = structuredClone(layoutLib[count][variant]);
     const editorId = template.layout.editor;
@@ -74,7 +74,12 @@ export default function LayoutSelectionDialog({
           <Box key={name} sx={{ paddingBottom: 1 }}>
             <ToggleButtonGroup
               exclusive
-              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+              value={selected}
+              onChange={(_, value) => {
+                if (!value) return;
+                setSelected(value);
+                goToNewLayout(value.split("-"));
+              }}
             >
               {items.map(({ key, Icon }) => (
                 <ToggleButton key={key.join("-")} value={key.join("-")}>

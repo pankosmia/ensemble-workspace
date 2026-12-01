@@ -24,7 +24,10 @@ export default function ToolbarResourceNotSelected({ metadata }) {
         alignItems="center"
         sx={{ minWidth: 0, maxWidth: "100%", px: 1 }}
       >
-        <Typography sx={{ ml: 3, lineHeight: 1.2 }} variant="body1">
+        <Typography
+          sx={{ alignSelf: "center", lineHeight: 1.2 }}
+          variant="body1"
+        >
           {abbreviation}
         </Typography>
         <Tooltip title={isTruncated ? title : ""}>

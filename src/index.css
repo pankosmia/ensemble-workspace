@@ -24,6 +24,7 @@ code {
 .workspace-separator[aria-orientation="vertical"] {
   width: 7px;
   cursor: col-resize;
+  margin: 4px 0;
 }
 
 .workspace-separator[aria-orientation="horizontal"] {

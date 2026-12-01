@@ -8,6 +8,7 @@
   "zones": [
     {
       "id": 0,
+      "displayMode": "Columns",
       "orientation": "vertical",
       "order": [1, 0],
       "tiles": [
@@ -25,6 +26,7 @@
     },
     {
       "id": 1,
+      "displayMode": "Columns",
       "orientation": null,
       "order": [0],
       "tiles": [

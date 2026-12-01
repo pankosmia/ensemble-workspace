@@ -5,7 +5,7 @@ import { PanMenuWrapper, i18nContext } from "pankosmia-rcl";
 import { doI18n } from "pankosmia-lib/i18n";
 import IconLayout from "../Icons/IconLayout";
 import NavMenuItem from "./NavMenuItem";
-import LayoutSelectionDialog from "../AddToWorkspace/Layout/LayoutSelectionDialog";
+import AddRessourceWrapper from "../AddToWorkspace/AddRessourceWrapper";
 
 ///test
 
@@ -14,8 +14,8 @@ export default function LayoutMenu({ menu, currentLayout, setCurrentLayout }) {
   const { i18nRef } = useContext(i18nContext);
   const secondary = theme.palette.secondary.main;
 
-  const [layoutDialogOpen, setLayoutDialogOpen] = useState(false);
-  const newRessource = "_local_/_local_/en_bsb";
+  const [selectDialogRessourceOpen, setSelectDialogRessourceOpen] =
+    useState(false);
 
   return (
     <>
@@ -39,16 +39,15 @@ export default function LayoutMenu({ menu, currentLayout, setCurrentLayout }) {
           label={doI18n("library:pankosmia-rcl:add_workspace", i18nRef.current)}
           onClick={() => {
             menu.close();
-            setLayoutDialogOpen(true);
+            setSelectDialogRessourceOpen(true);
           }}
         />
       </PanMenuWrapper>
-      <LayoutSelectionDialog
+      <AddRessourceWrapper
         currentLayout={currentLayout}
         setCurrentLayout={setCurrentLayout}
-        layoutDialogOpen={layoutDialogOpen}
-        setLayoutDialogOpen={setLayoutDialogOpen}
-        newRessource={newRessource}
+        selectDialogRessourceOpen={selectDialogRessourceOpen}
+        setSelectDialogRessourceOpen={setSelectDialogRessourceOpen}
       />
     </>
   );

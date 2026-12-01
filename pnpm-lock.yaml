@@ -27,16 +27,16 @@ importers:
         version: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pankosmia-juxta-muncher:
         specifier: ^0.2.19
-        version: 0.2.19(8239a7110574498b4d7eb706bea9d849)
+        version: 0.2.19(32888c88c1b5a7feafb486f6b26ab544)
       pankosmia-lib:
         specifier: ^0.0.5
         version: 0.0.5
       pankosmia-rcl:
-        specifier: 0.8.13
-        version: 0.8.13(d22a3c50405326e10bda3aa859cf6f28)
+        specifier: 0.8.19
+        version: 0.8.19(d22a3c50405326e10bda3aa859cf6f28)
       pankosmia-text_translation-muncher:
         specifier: 0.2.11
-        version: 0.2.11(5a75a54f9f0ef806c6a8ef720521bf5d)
+        version: 0.2.11(2082d6a4f49c0682228502682426dad5)
       react:
         specifier: ^19.2.8
         version: 19.3.1
@@ -4710,10 +4710,10 @@ packages:
       }
     engines: { node: ">=24", pnpm: 11.20.0 }
 
-  pankosmia-rcl@0.8.13:
+  pankosmia-rcl@0.8.19:
     resolution:
       {
-        integrity: sha512-5QtCHNB1tGlZ8vu2sKLU6l80a4npIkJUrCZqIY7GbBnKYGz7jrcIzUrRZCCjqVK0bUMO7c9rVQsNwmS8mD9OEA==,
+        integrity: sha512-WJkf6a3O1MSad97SkRsi9+n/QhSVEeyMblDlxz5jB0y0oBZ5mxZDxkAdW27+nq/NrB3fGeq62mM28vrAHF/NQA==,
       }
     engines: { node: ">=24", pnpm: 11.20.0 }
     peerDependencies:
@@ -9248,7 +9248,7 @@ snapshots:
 
   pako@1.0.11: {}
 
-  pankosmia-juxta-muncher@0.2.19(8239a7110574498b4d7eb706bea9d849):
+  pankosmia-juxta-muncher@0.2.19(32888c88c1b5a7feafb486f6b26ab544):
     dependencies:
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
@@ -9258,7 +9258,7 @@ snapshots:
       md5: 2.3.0
       notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pankosmia-lib: 0.0.5
-      pankosmia-rcl: 0.8.13(d22a3c50405326e10bda3aa859cf6f28)
+      pankosmia-rcl: 0.8.19(d22a3c50405326e10bda3aa859cf6f28)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -9267,7 +9267,7 @@ snapshots:
 
   pankosmia-lib@0.0.5: {}
 
-  pankosmia-rcl@0.8.13(d22a3c50405326e10bda3aa859cf6f28):
+  pankosmia-rcl@0.8.19(d22a3c50405326e10bda3aa859cf6f28):
     dependencies:
       "@emotion/cache": 11.14.0
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
@@ -9298,7 +9298,7 @@ snapshots:
       - supports-color
       - typescript
 
-  pankosmia-text_translation-muncher@0.2.11(5a75a54f9f0ef806c6a8ef720521bf5d):
+  pankosmia-text_translation-muncher@0.2.11(2082d6a4f49c0682228502682426dad5):
     dependencies:
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
@@ -9312,7 +9312,7 @@ snapshots:
       md5: 2.3.0
       notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pankosmia-lib: 0.0.5
-      pankosmia-rcl: 0.8.13(d22a3c50405326e10bda3aa859cf6f28)
+      pankosmia-rcl: 0.8.19(d22a3c50405326e10bda3aa859cf6f28)
       pankosmia-usfm-editor-utils: 0.0.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
       prop-types: 15.8.1
       proskomma-core: 0.11.2(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)

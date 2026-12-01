@@ -1,0 +1,191 @@
+{
+  "0": [
+    {
+      "layout": {
+        "init": "horizontal",
+        "order": [null],
+        "zoneId": [[0]],
+        "editor": 0
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        }
+      ]
+    }
+  ],
+  "1": [
+    {
+      "layout": {
+        "init": "horizontal",
+        "order": [null, "horizontal"],
+        "zoneId": [[0], [1]],
+        "editor": 1
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": [null, null],
+        "zoneId": [[1], [0]],
+        "editor": 1
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "layout": {
+        "init": "horizontal",
+        "order": ["vertical", null],
+        "zoneId": [[0, 1], [2]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "horizontal",
+        "order": [null, "vertical"],
+        "zoneId": [[2], [0, 1]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": [null, "horizontal"],
+        "zoneId": [[2], [0, 1]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": ["horizontal", null],
+        "zoneId": [[0, 1], [2]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "horizontal",
+        "order": [null],
+        "zoneId": [[0, 1, 2]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    },
+    {
+      "layout": {
+        "init": "vertical",
+        "order": [null],
+        "zoneId": [[2, 0, 1]],
+        "editor": 2
+      },
+      "zones": [
+        {
+          "id": 0,
+          "tiles": []
+        },
+        {
+          "id": 1,
+          "tiles": []
+        },
+        {
+          "id": 2,
+          "tiles": []
+        }
+      ]
+    }
+  ],
+  "3": []
+}

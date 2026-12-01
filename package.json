@@ -39,6 +39,10 @@
     "start": "vite",
     "build": "node --max_old_space_size=4096 ./node_modules/vite/bin/vite.js build",
     "dev": "vite",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prestart": "node scripts/write-storage-id.js",
+    "predev": "node scripts/write-storage-id.js",
+    "prebuild": "node scripts/write-storage-id.js",
+    "prebuild:vite": "node scripts/write-storage-id.js"
   }
 }

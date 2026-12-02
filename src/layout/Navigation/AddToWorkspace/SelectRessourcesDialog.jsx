@@ -1,7 +1,7 @@
 import {
   Box,
-  Button,
   Chip,
+  Fab,
   InputAdornment,
   ListItemIcon,
   ListItemText,
@@ -9,6 +9,7 @@ import {
   MenuList,
   Popover,
   TextField,
+  Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
@@ -38,10 +39,9 @@ const obsFlavors = [
 /* ------------------------------------------------------------------ */
 /* Which flavors are not shown in any mode                            */
 /* ------------------------------------------------------------------ */
-const hiddenFlavors = ["x-obsimages", "x-printspec", "?"]; //
+const hiddenFlavors = ["x-obsimages", "x-printspec", "?"];
 
 /* ------------------------------------------------------------------ */
-/* ⚠️ Adapt these to the real shape of a summary object                */
 /* Each getter returns an ARRAY of values for one record               */
 /* ------------------------------------------------------------------ */
 const asArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -223,6 +223,7 @@ export default function SelectRessourceDialog({
     setSelectDialogRessourceOpen(false);
     setLayoutDialogOpen(true);
   };
+
   useEffect(() => {
     async function getSummaries() {
       let sum = await getJson("/api/burrito/metadata/summaries");
@@ -307,6 +308,76 @@ export default function SelectRessourceDialog({
   // Forces PanListTable to remount when the filtered result changes
   const listKey = filtered.map((r) => r.local_path).join("|");
 
+  /* Fixed at the top of the dialog: add button, search and filters */
+  const header = (
+    <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
+      <Fab
+        color="primary"
+        variant="extended"
+        onClick={() => {
+          setLayoutDialogOpen(true);
+          setSelectDialogRessourceOpen(false);
+        }}
+      >
+        <AddIcon />
+        <Typography>
+          {doI18n("pages:ensemble-workspace:add", i18nRef.current)}
+        </Typography>
+      </Fab>
+
+      <Box
+        sx={{
+          flexGrow: 1,
+          display: "flex",
+          flexDirection: "column",
+          gap: 1.5,
+        }}
+      >
+        <TextField
+          fullWidth
+          variant="filled"
+          size="small"
+          placeholder="Search by name or abbreviation"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+          <FilterChip
+            label="Language"
+            options={options.languages}
+            selected={languages}
+            onChange={setLanguages}
+            searchable
+          />
+          <FilterChip
+            label="Type"
+            options={options.types}
+            selected={types}
+            onChange={setTypes}
+          />
+          <FilterChip
+            label="All creators"
+            options={options.creators}
+            selected={creators}
+            onChange={setCreators}
+          />
+          <Chip
+            label="My projects"
+            color="secondary"
+            variant={myProjectsOnly ? "filled" : "outlined"}
+            icon={myProjectsOnly ? <CheckIcon /> : undefined}
+            onClick={() => setMyProjectsOnly((v) => !v)}
+            onDelete={
+              myProjectsOnly ? () => setMyProjectsOnly(false) : undefined
+            }
+            deleteIcon={<CloseIcon />}
+          />
+        </Box>
+      </Box>
+    </Box>
+  );
+
   return (
     <PanAdvancedDialog
       titleLabel={doI18n(
@@ -315,106 +386,21 @@ export default function SelectRessourceDialog({
       )}
       isOpen={selectDialogRessourceOpen}
       closeFn={() => setSelectDialogRessourceOpen(false)}
+      fullHeight
+      header={header}
       actionsButtonArray={PanDialogActionsArray({
         onlyCloseButton: true,
         closeFn: () => setSelectDialogRessourceOpen(false),
         closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
       })}
     >
-      {/* Fixed-height column: top area stays, only the list scrolls */}
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          height: "60vh",
-          overflow: "hidden",
-        }}
-      >
-        {/* Top area (does not scroll) */}
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 2,
-            mb: 2,
-            flexShrink: 0,
-          }}
-        >
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            sx={{ borderRadius: 8, px: 3, py: 1.5, flexShrink: 0 }}
-            onClick={() => {
-              setLayoutDialogOpen(true);
-              setSelectDialogRessourceOpen(false);
-            }}
-          >
-            Add
-          </Button>
-
-          <Box
-            sx={{
-              flexGrow: 1,
-              display: "flex",
-              flexDirection: "column",
-              gap: 1.5,
-            }}
-          >
-            <TextField
-              fullWidth
-              variant="filled"
-              size="small"
-              placeholder="Search by name or abbreviation"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-              <FilterChip
-                label="Language"
-                options={options.languages}
-                selected={languages}
-                onChange={setLanguages}
-                searchable
-              />
-              <FilterChip
-                label="Type"
-                options={options.types}
-                selected={types}
-                onChange={setTypes}
-              />
-              <FilterChip
-                label="All creators"
-                options={options.creators}
-                selected={creators}
-                onChange={setCreators}
-              />
-              <Chip
-                label="My projects"
-                color="secondary"
-                variant={myProjectsOnly ? "filled" : "outlined"}
-                icon={myProjectsOnly ? <CheckIcon /> : undefined}
-                onClick={() => setMyProjectsOnly((v) => !v)}
-                onDelete={
-                  myProjectsOnly ? () => setMyProjectsOnly(false) : undefined
-                }
-                deleteIcon={<CloseIcon />}
-              />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* List (the only part that scrolls) */}
-        <Box sx={{ flexGrow: 1, minHeight: 0, overflowY: "auto" }}>
-          {summaries && (
-            <PanListTable
-              key={listKey}
-              list={filtered}
-              onItemClick={handleItemClick}
-            />
-          )}
-        </Box>
-      </Box>
+      {summaries && (
+        <PanListTable
+          key={listKey}
+          list={filtered}
+          onItemClick={handleItemClick}
+        />
+      )}
     </PanAdvancedDialog>
   );
 }

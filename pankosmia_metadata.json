@@ -62,6 +62,10 @@
     "select_layout": {
       "en": "Select layout",
       "fr": "Sélectionner la mise en page"
+    },
+    "add": {
+      "en": "Add",
+      "fr": "Ajouter"
     }
   }
 }

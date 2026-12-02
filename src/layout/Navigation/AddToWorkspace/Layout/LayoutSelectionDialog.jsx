@@ -69,6 +69,7 @@ export default function LayoutSelectionDialog({
     template.zones = zones.sort((a, b) => a.id - b.id);
     setCurrentLayout(template);
     setLayoutDialogOpen(false);
+    console.log(template);
   }
 
   const availableLayouts = layouts.filter(

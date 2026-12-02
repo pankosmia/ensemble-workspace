@@ -190,9 +190,12 @@
   "3": [
     {
       "layout": {
-        "init": "horizontal",
-        "order": ["vertical", "vertical", null],
-        "zoneId": [[[0, 1], [2], [3]]],
+        "init": "vertical",
+        "order": ["horizontal", "horizontal"],
+        "zoneId": [
+          [0, 1],
+          [2, 3]
+        ],
         "editor": 3
       },
       "zones": [

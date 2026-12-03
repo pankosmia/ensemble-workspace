@@ -7,23 +7,30 @@ export default function AddRessourceWrapper({
   currentLayout,
   selectDialogRessourceOpen,
   setSelectDialogRessourceOpen,
+  layoutDialogOpen,
+  setLayoutDialogOpen,
 }) {
-  const [layoutDialogOpen, setLayoutDialogOpen] = useState(false);
-  const [newRessource, setNewRessource] = useState("_local_/_local_/en_bsb");
+  const [newRessource, setNewRessource] = useState(null);
+
+  // Clear the pending resource so a later layout-only change doesn't add it
+  function handleLayoutDialogOpen(open) {
+    if (!open) setNewRessource(null);
+    setLayoutDialogOpen(open);
+  }
 
   return (
     <>
       <SelectRessourceDialog
         selectDialogRessourceOpen={selectDialogRessourceOpen}
         setSelectDialogRessourceOpen={setSelectDialogRessourceOpen}
-        setLayoutDialogOpen={setLayoutDialogOpen}
+        setLayoutDialogOpen={handleLayoutDialogOpen}
         setNewRessource={setNewRessource}
       />
       <LayoutSelectionDialog
         setCurrentLayout={setCurrentLayout}
         currentLayout={currentLayout}
         layoutDialogOpen={layoutDialogOpen}
-        setLayoutDialogOpen={setLayoutDialogOpen}
+        setLayoutDialogOpen={handleLayoutDialogOpen}
         newRessource={newRessource}
       />
     </>

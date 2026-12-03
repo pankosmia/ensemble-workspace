@@ -6,6 +6,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import IconLayout from "../Icons/IconLayout";
 import NavMenuItem from "./NavMenuItem";
 import AddRessourceWrapper from "../AddToWorkspace/AddRessourceWrapper";
+import WorkspaceThreeEditorRight from "../AddToWorkspace/Layout/Icons_three_resources/WorkspaceThreEditorRight";
 
 ///test
 
@@ -16,7 +17,7 @@ export default function LayoutMenu({ menu, currentLayout, setCurrentLayout }) {
 
   const [selectDialogRessourceOpen, setSelectDialogRessourceOpen] =
     useState(false);
-
+  const [layoutDialogOpen, setLayoutDialogOpen] = useState(false);
   return (
     <>
       <IconButton
@@ -42,12 +43,22 @@ export default function LayoutMenu({ menu, currentLayout, setCurrentLayout }) {
             setSelectDialogRessourceOpen(true);
           }}
         />
+        <NavMenuItem
+          icon={<WorkspaceThreeEditorRight />}
+          label={doI18n("pages:ensemble-workspace:layout", i18nRef.current)}
+          onClick={() => {
+            menu.close();
+            setLayoutDialogOpen(true);
+          }}
+        />
       </PanMenuWrapper>
       <AddRessourceWrapper
         currentLayout={currentLayout}
         setCurrentLayout={setCurrentLayout}
         selectDialogRessourceOpen={selectDialogRessourceOpen}
         setSelectDialogRessourceOpen={setSelectDialogRessourceOpen}
+        layoutDialogOpen={layoutDialogOpen}
+        setLayoutDialogOpen={setLayoutDialogOpen}
       />
     </>
   );

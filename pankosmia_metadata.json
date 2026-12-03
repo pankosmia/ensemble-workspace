@@ -94,6 +94,10 @@
     "close": {
       "en": "Close",
       "fr": "Fermer"
+    },
+    "layout": {
+      "en": "Layout",
+      "fr": "Mise en page"
     }
   }
 }

@@ -19,6 +19,26 @@ function toTiles(res) {
       typeof r === "string" ? { id: i, src: r } : { ...r, id: i },
     );
 }
+
+// What defines a layout: main orientation, zones per slot,
+// and the orientation inside a slot (only when it holds 2+ zones)
+const layoutShape = (l) =>
+  JSON.stringify({
+    init: l.init,
+    slots: l.zoneId.map((slot) => slot.length),
+    order: l.zoneId.map((slot, i) =>
+      slot.length > 1 ? (l.order?.[i] ?? "horizontal") : null,
+    ),
+  });
+
+function findLayoutKey(layout) {
+  const target = layoutShape(layout);
+  const count = String(layout.zoneId.flat().length - 1);
+  const i = (layoutLib[count] ?? []).findIndex(
+    (t) => layoutShape(t.layout) === target,
+  );
+  return i === -1 ? null : `${count}-${i}`;
+}
 export default function LayoutSelectionDialog({
   setCurrentLayout,
   currentLayout,
@@ -30,9 +50,9 @@ export default function LayoutSelectionDialog({
 
   const newTiles = newRessource ? toTiles(newRessource) : [];
   const hasNew = newTiles.length > 0;
-  const [iconSelected, setIconSelected] = useState(null);
+  const iconSelected = hasNew ? null : findLayoutKey(currentLayout.layout);
   const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
-
+  console.log(iconSelected);
   function goToNewLayout([count, variant]) {
     const template = structuredClone(layoutLib[count][variant]);
     const editorId = template.layout.editor;
@@ -105,10 +125,7 @@ export default function LayoutSelectionDialog({
             <ToggleButtonGroup
               value={iconSelected}
               exclusive
-              onChange={(_, value) =>
-                value &&
-                (setIconSelected(value), goToNewLayout(value.split("-")))
-              }
+              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
             >
               {items.map(({ key, Icon }) => (
                 <ToggleButton key={key.join("-")} value={key.join("-")}>

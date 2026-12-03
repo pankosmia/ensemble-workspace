@@ -17,7 +17,6 @@ function App() {
   const { i18nRef } = useContext(i18nContext);
 
   const [currentLayout, setCurrentLayout] = useState(jsonV1);
-
   // const [storageId, setStorageId] = useState(null);
   // import("../../storage_id.json").then((r) => setStorageId(r.default.id));
 

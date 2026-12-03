@@ -66,6 +66,10 @@
     "add": {
       "en": "Add",
       "fr": "Ajouter"
+    },
+    "layout": {
+      "en": "Layout",
+      "fr": "Mise en page"
     }
   }
 }

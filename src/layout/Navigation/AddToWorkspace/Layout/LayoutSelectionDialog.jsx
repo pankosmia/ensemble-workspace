@@ -6,7 +6,7 @@ import {
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
 import layoutLib from "./LayoutLib.json";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
 import { layouts } from "./LayoutSelectionUtils";
 import { ToggleButtonGroup } from "@mui/material";
@@ -30,7 +30,7 @@ export default function LayoutSelectionDialog({
 
   const newTiles = newRessource ? toTiles(newRessource) : [];
   const hasNew = newTiles.length > 0;
-
+  const [iconSelected, setIconSelected] = useState(null);
   const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
 
   function goToNewLayout([count, variant]) {
@@ -103,8 +103,12 @@ export default function LayoutSelectionDialog({
         {groups.map(([name, items]) => (
           <Box key={name} sx={{ paddingBottom: 1 }}>
             <ToggleButtonGroup
+              value={iconSelected}
               exclusive
-              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+              onChange={(_, value) =>
+                value &&
+                (setIconSelected(value), goToNewLayout(value.split("-")))
+              }
             >
               {items.map(({ key, Icon }) => (
                 <ToggleButton key={key.join("-")} value={key.join("-")}>

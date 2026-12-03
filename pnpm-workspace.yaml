@@ -2,7 +2,7 @@ allowBuilds:
   core-js-pure: true
   esbuild: true
 minimumReleaseAgeExclude:
-  - pankosmia-rcl@0.8.12 || 0.8.13
+  - pankosmia-rcl@0.8.12 || 0.8.13 || 0.8.19 || 0.8.20 || 0.8.21
   - pankosmia-juxta-muncher@0.2.19
   - pankosmia-text_translation-muncher@0.2.8 || 0.2.9
 supportedArchitectures:

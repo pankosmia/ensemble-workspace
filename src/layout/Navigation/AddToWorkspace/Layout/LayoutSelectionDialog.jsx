@@ -3,11 +3,22 @@ import {
   i18nContext,
   PanDialogActionsArray,
 } from "pankosmia-rcl";
+import Box from "@mui/material/Box";
+import ToggleButton from "@mui/material/ToggleButton";
 import layoutLib from "./LayoutLib.json";
-import { Button } from "@mui/material";
 import { useContext } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
+import { layouts } from "./LayoutSelectionUtils";
+import { ToggleButtonGroup } from "@mui/material";
 
+// Accepts a src string, a tile-like object, or an array of either
+function toTiles(res) {
+  return (Array.isArray(res) ? res : [res])
+    .filter(Boolean)
+    .map((r, i) =>
+      typeof r === "string" ? { id: i, src: r } : { ...r, id: i },
+    );
+}
 export default function LayoutSelectionDialog({
   setCurrentLayout,
   currentLayout,
@@ -16,6 +27,11 @@ export default function LayoutSelectionDialog({
   newRessource,
 }) {
   const { i18nRef } = useContext(i18nContext);
+
+  const newTiles = newRessource ? toTiles(newRessource) : [];
+  const hasNew = newTiles.length > 0;
+
+  const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
 
   function goToNewLayout([count, variant]) {
     const template = structuredClone(layoutLib[count][variant]);
@@ -26,25 +42,43 @@ export default function LayoutSelectionDialog({
     );
     const others = currentLayout.zones.filter((z) => z !== oldEditor);
 
-    const newZone = {
-      orientation: null,
-      order: [0],
-      tiles: [{ id: 0, name: "Tile 1", src: newRessource }],
-    };
-
     // ids the template has, minus the editor's
     const freeIds = template.zones
       .map((z) => z.id)
       .filter((id) => id !== editorId);
 
-    template.zones = [
+    const zones = [
       { ...oldEditor, id: editorId },
-      ...[...others, newZone].map((z, i) => ({ ...z, id: freeIds[i] })),
-    ].sort((a, b) => a.id - b.id); // zones[i].id === i again
+      ...others.map((z, i) => ({ ...z, id: freeIds[i] })),
+    ];
 
+    // The new zone takes the last free id of the template
+    if (hasNew) {
+      const newId = freeIds[others.length];
+      const shell = template.zones.find((z) => z.id === newId);
+
+      zones.push({
+        id: newId,
+        orientation:
+          newTiles.length > 1 ? (shell?.orientation ?? "vertical") : null,
+        order: newTiles.map((t) => t.id),
+        tiles: newTiles,
+      });
+    }
+
+    template.zones = zones.sort((a, b) => a.id - b.id);
     setCurrentLayout(template);
     setLayoutDialogOpen(false);
+    console.log(template);
   }
+
+  const availableLayouts = layouts.filter(
+    ({ key }) => key[0] === String(targetCount - 1),
+  );
+  const groups = Object.entries(
+    Object.groupBy(availableLayouts, ({ group }) => group),
+  );
+
   return (
     <PanBasicDialog
       titleLabel={doI18n(
@@ -59,7 +93,28 @@ export default function LayoutSelectionDialog({
         closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
       })}
     >
-      <Button onClick={() => goToNewLayout(["2", 2])}>goto22</Button>
+      <Box
+        sx={{
+          display: "grid",
+          justifyContent: "center",
+          justifyItems: "start",
+        }}
+      >
+        {groups.map(([name, items]) => (
+          <Box key={name} sx={{ paddingBottom: 1 }}>
+            <ToggleButtonGroup
+              exclusive
+              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+            >
+              {items.map(({ key, Icon }) => (
+                <ToggleButton key={key.join("-")} value={key.join("-")}>
+                  <Icon />
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
+          </Box>
+        ))}
+      </Box>
     </PanBasicDialog>
   );
 }

@@ -15,8 +15,16 @@ export default function WorkspaceThreeEditorBottom() {
           fill="currentColor"
           fill-opacity="currentColor"
         />
-        <path d="M11 11H13V4H11V11Z" fill="currentColor" fill-opacity="0.56" />
-        <path d="M20 13V11H4V13H20Z" fill="currentColor" fill-opacity="0.56" />
+        <path
+          d="M11 11H13V4H11V11Z"
+          fill="currentColor"
+          fill-opacity="currentColor"
+        />
+        <path
+          d="M20 13V11H4V13H20Z"
+          fill="currentColor"
+          fill-opacity="currentColor"
+        />
       </svg>
     </SvgIcon>
   );

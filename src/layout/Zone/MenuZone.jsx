@@ -101,7 +101,6 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
             </ListItemText>
           </MenuItem>
         ))}
-        Rows
         <Divider />
         <MenuItem onClick={() => setAnchorEl(null)}>
           <ListItemIcon>{<CloseOutlinedIcon />}</ListItemIcon>

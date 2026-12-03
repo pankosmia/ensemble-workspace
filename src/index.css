@@ -24,6 +24,7 @@ code {
 .workspace-separator[aria-orientation="vertical"] {
   width: 7px;
   cursor: col-resize;
+  margin: 4px 0;
 }
 
 .workspace-separator[aria-orientation="horizontal"] {
@@ -43,4 +44,30 @@ code {
 
 .tiles-separator[aria-orientation="horizontal"] {
   height: 4px;
+}
+
+/* Chrome / Edge / Safari / Electron: thin scrollbar drawn by hand */
+.tile-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.tile-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tile-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+.tile-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+/* the track stops above the menu button */
+.tile-scroll--menu::-webkit-scrollbar-track {
+  margin-bottom: 34px;
+}
+
+/* Firefox only: it ignores ::-webkit-scrollbar, so use the standard property */
+@supports not selector(::-webkit-scrollbar) {
+  .tile-scroll {
+    scrollbar-width: thin;
+  }
 }

@@ -1,4 +1,5 @@
 import { Group } from "react-resizable-panels";
+import { Tabs, Tab } from "@mui/material";
 import PanWorkspaceTile from "../Tile/PanWorkspaceTile";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
@@ -12,6 +13,7 @@ import {
   currentProjectContext,
   productContext,
 } from "pankosmia-rcl";
+import MenuZone from "./MenuZone";
 
 // function addTile() {
 //   setTileUi((prev) => [
@@ -29,8 +31,10 @@ import {
 // }
 
 // CSS order: top-left, top-right, bottom-right, bottom-left
-function tileRadius(isFirst, isLast, isVertical) {
+function tileRadius(isFirst, isLast, isVertical, isTabs) {
   const r = (on) => (on ? 4 : 0);
+  // tab bar sits above the single panel: square top, rounded bottom
+  if (isTabs) return `0 0 ${r(true)}px ${r(true)}px`;
   return isVertical
     ? `${r(isFirst)}px ${r(isFirst)}px ${r(isLast)}px ${r(isLast)}px`
     : `${r(isFirst)}px ${r(isLast)}px ${r(isLast)}px ${r(isFirst)}px`;
@@ -41,6 +45,7 @@ export default function PanWorkspaceZone({
   summaries,
   zoneID,
   layout,
+  onUpdateZone,
   setModified,
   activeZoneId,
   setActiveZoneId,
@@ -65,6 +70,7 @@ export default function PanWorkspaceZone({
 
     return [...sorted, ...missing];
   }, [zone.tiles, zone.order]);
+
   useEffect(() => {
     async function test() {
       let { tiles } = zone;
@@ -73,6 +79,15 @@ export default function PanWorkspaceZone({
     test();
   }, [zone]);
 
+  const displayMode =
+    zone.displayMode ?? (zone.orientation === "vertical" ? "Rows" : "Columns");
+  const isRows = displayMode === "Rows";
+  // Tabs shows only the active tile; order still comes from orderedTiles
+  const visibleTiles =
+    displayMode === "Tabs"
+      ? orderedTiles.filter((t) => t.id === activeTileId)
+      : orderedTiles;
+
   return (
     <div
       style={{
@@ -80,22 +95,43 @@ export default function PanWorkspaceZone({
         width: "100%",
         overflow: "hidden",
         outlineOffset: -2,
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
       }}
       onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
+      {displayMode === "Tabs" && tileUi && (
+        <Tabs
+          value={activeTileId}
+          onChange={(_, value) => setActiveTileId(value)}
+          variant="scrollable"
+          sx={{
+            minHeight: 36,
+            flexShrink: 0,
+            background: "white",
+            borderRadius: "4px 4px 0 0",
+          }}
+        >
+          {orderedTiles.map((tile) => (
+            <Tab
+              key={tile.id}
+              value={tile.id}
+              label={summaries[tile.src]?.abbreviation}
+              sx={{ minHeight: 36, textTransform: "none" }}
+            />
+          ))}
+        </Tabs>
+      )}
       <Group
-        orientation={zone.orientation}
-        style={{ height: "100%", width: "100%" }}
+        orientation={isRows ? "vertical" : "horizontal"}
+        style={{ flex: 1, minHeight: 0, width: "100%" }}
       >
         {tileUi &&
-          orderedTiles.flatMap((tile, index) => [
-            index > 0 &&
-              (zone.orientation === "vertical" ? (
-                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
-              ) : zone.orientation === "horizontal" ? (
-                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
-              ) : null), // NULL should be replace by the TAB option and what it means
-
+          visibleTiles.flatMap((tile, index) => [
+            index > 0 && (
+              <Separator key={`sep-${tile.id}`} className="tiles-separator" />
+            ),
             <Panel
               minSize={30}
               key={tile.id}
@@ -104,8 +140,9 @@ export default function PanWorkspaceZone({
                 background: "white",
                 borderRadius: tileRadius(
                   index === 0,
-                  index === orderedTiles.length - 1,
-                  zone.orientation === "vertical",
+                  index === visibleTiles.length - 1,
+                  isRows,
+                  displayMode === "Tabs",
                 ),
               }}
             >
@@ -135,26 +172,53 @@ export default function PanWorkspaceZone({
                       }}
                     />
                   )}
-                  <div style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
-                    <PanWorkspaceTile
-                      product={product}
-                      setModified={setModified}
-                      metadata={{
-                        ...summaries[tile.src],
-                        local_path: tile.src,
+                  <div
+                    className={`tile-scroll${
+                      index === visibleTiles.length - 1
+                        ? " tile-scroll--menu"
+                        : ""
+                    }`}
+                    style={{
+                      flex: 1,
+                      minHeight: 0,
+                      overflowY: "auto",
+                    }}
+                  >
+                    <div
+                      style={{
+                        paddingBottom:
+                          index === visibleTiles.length - 1 ? 34 : 0,
                       }}
-                      bcvRef={bcvRef}
-                      debugRef={debugRef}
-                      i18nRef={i18nRef}
-                      currentProjectRef={currentProjectRef}
-                      isEditor={layout.editor === zoneID}
-                    />
+                    >
+                      <PanWorkspaceTile
+                        product={product}
+                        setModified={setModified}
+                        metadata={{
+                          ...summaries[tile.src],
+                          local_path: tile.src,
+                        }}
+                        bcvRef={bcvRef}
+                        debugRef={debugRef}
+                        i18nRef={i18nRef}
+                        currentProjectRef={currentProjectRef}
+                        isEditor={layout.editor === zoneID}
+                      />
+                    </div>
                   </div>
                 </div>
               )}
             </Panel>,
           ])}
       </Group>
+      {currentProjectRef.current && (
+        <MenuZone
+          tiles={orderedTiles}
+          displayMode={displayMode}
+          onChangeDisplayMode={(mode) =>
+            onUpdateZone(zoneID, { displayMode: mode })
+          }
+        />
+      )}
     </div>
   );
 }

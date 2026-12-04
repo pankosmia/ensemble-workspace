@@ -70,6 +70,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const [isTruncated, setIsTruncated] = useState(false);
+  const [openPreviewText, setOpenPreviewText] = useState(false);
   const groups = [
     {
       divider: false,
@@ -84,7 +85,12 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       divider: true,
       width: 120,
       nodes: [
-        <PrintButton key="print" />,
+        <PrintButton
+          key="print"
+          open={openPreviewText}
+          setOpenModalPreviewText={setOpenPreviewText}
+          metadata={metadata}
+        />,
         <ExportButton key="export" />,
         <VersionManagerButton key="version" />,
       ],

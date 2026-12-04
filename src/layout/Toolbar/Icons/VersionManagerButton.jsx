@@ -3,7 +3,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext } from "react";
 
-export default function VersionManagerButton() {
+export default function VersionManagerButton({ metadata }) {
   const { i18nRef } = useContext(i18nContext);
   return (
     <Tooltip

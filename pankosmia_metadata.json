@@ -66,6 +66,10 @@
     "add": {
       "en": "Add",
       "fr": "Ajouter"
+    },
+    "close": {
+      "en": "Close",
+      "fr": "Fermer"
     }
   }
 }

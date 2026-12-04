@@ -32,8 +32,8 @@
       "fr": "Imprimer au format PDF"
     },
     "delete_button": {
-      "en": "Delete",
-      "fr": "Supprimer"
+      "en": "Delete from device",
+      "fr": "Supprimer de l'appareil"
     },
     "move_button": {
       "en": "Move to",

@@ -63,13 +63,18 @@ function countVisibleGroups(groups, availableWidth) {
   return groups.length;
 }
 
-export default function ToolbarResourceSelected({ metadata, active }) {
+export default function ToolbarResourceSelected({
+  metadata,
+  active,
+  onMetadataSaved,
+}) {
   const theme = useTheme();
   const toolbarRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const [isTruncated, setIsTruncated] = useState(false);
+  const [openAbout, setOpenAbout] = useState(false);
   const groups = [
     {
       divider: false,
@@ -86,7 +91,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       nodes: [
         <PrintButton key="print" />,
         <ExportButton key="export" />,
-        <VersionManagerButton key="version" />,
+        <VersionManagerButton key="version" metadata={metadata} />,
       ],
     },
     {
@@ -97,7 +102,16 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     {
       divider: true,
       width: 52,
-      nodes: [<AboutButton key="about" />],
+      nodes: [
+        <AboutButton
+          key="about"
+          metadata={metadata}
+          onMetadataSaved={onMetadataSaved}
+          open={openAbout}
+          close={() => setOpenAbout(false)}
+          onClick={() => setOpenAbout(true)}
+        />,
+      ],
     },
   ];
   const [visibleCount, setVisibleCount] = useState(groups.length);

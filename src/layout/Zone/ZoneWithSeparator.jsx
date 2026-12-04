@@ -16,6 +16,7 @@ export default function ZoneWithSeparator({
   modified,
   activeZoneId,
   setActiveZoneId,
+  onMetadataSaved,
 }) {
   const theme = useTheme();
   return (
@@ -61,6 +62,7 @@ export default function ZoneWithSeparator({
           modified={modified}
           activeZoneId={activeZoneId}
           setActiveZoneId={setActiveZoneId}
+          onMetadataSaved={onMetadataSaved}
         />
       </Panel>
     </>

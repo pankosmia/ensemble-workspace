@@ -33,6 +33,15 @@ export default function PanWorkspaceManager({
 
   const [metadataSummaries, setMetadataSummaries] = useState(null);
 
+  const handleMetadataSaved = (updated) => {
+    console.log(updated);
+    // summaries are keyed by path, the entries don't carry local_path themselves
+    const { local_path, ...summary } = updated;
+    setMetadataSummaries((prev) => ({
+      ...prev,
+      [local_path]: { ...prev[local_path], ...summary },
+    }));
+  };
   const updateZone = (id, newZoneData) => {
     setCurrentLayout((prev) => ({
       ...prev,
@@ -138,6 +147,7 @@ export default function PanWorkspaceManager({
                               updateZone={updateZone}
                               setModified={setModified}
                               modified={modified}
+                              onMetadataSaved={handleMetadataSaved}
                             />
                           );
                         } else {
@@ -154,6 +164,7 @@ export default function PanWorkspaceManager({
                               updateZone={updateZone}
                               setModified={setModified}
                               modified={modified}
+                              onMetadataSaved={handleMetadataSaved}
                             />
                           );
                         }

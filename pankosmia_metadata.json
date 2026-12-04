@@ -67,6 +67,34 @@
       "en": "Add",
       "fr": "Ajouter"
     },
+    "add_to_workspace": {
+      "en": "Add to zone",
+      "fr": "Ajouter à la zone"
+    },
+    "swap_zone": {
+      "en": "Swap zone",
+      "fr": "Permuter la zone"
+    },
+    "view": {
+      "en": "View",
+      "fr": "Vue"
+    },
+    "view_columns": {
+      "en": "Columns",
+      "fr": "Colonnes"
+    },
+    "view_rows": {
+      "en": "Rows",
+      "fr": "Lignes"
+    },
+    "view_tabs": {
+      "en": "Tabs",
+      "fr": "Onglets"
+    },
+    "close": {
+      "en": "Close",
+      "fr": "Fermer"
+    },
     "layout": {
       "en": "Layout",
       "fr": "Mise en page"

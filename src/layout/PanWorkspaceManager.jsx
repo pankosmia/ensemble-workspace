@@ -10,13 +10,6 @@ import { useTheme } from "@mui/material";
 import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 
-const reverseOrientation = (current) => {
-  if (current === "horizontal") {
-    return "vertical";
-  }
-  return "horizontal";
-};
-
 export default function PanWorkspaceManager({
   setModified,
   modified,
@@ -24,48 +17,46 @@ export default function PanWorkspaceManager({
   setCurrentLayout,
 }) {
   const theme = useTheme();
-  const [zones, setZones] = useState(currentLayout.zones);
-  const [layoutOrder, setLayoutOrder] = useState(currentLayout.layout.order);
-  const [layoutZoneId, setLayoutZoneId] = useState(currentLayout.layout.zoneId);
-  const [initLayout, setInitLayout] = useState(currentLayout.layout.init);
-  const [modulo, setModulo] = useState(initLayout === "vertical" ? 1 : 0);
-  const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
 
+  // Derived from the single source of truth, no local copies
+  const zones = currentLayout.zones;
+  const layoutOrder = currentLayout.layout.order;
+  const layoutZoneId = currentLayout.layout.zoneId;
+  const initLayout = currentLayout.layout.init;
+
+  const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
+  // Only reset the active zone when the editor actually changes,
+  // not on every layout edit (otherwise changing displayMode would reset it)
   useEffect(() => {
-    setZones(currentLayout.zones);
-    setLayoutOrder(currentLayout.layout.order);
-    setLayoutZoneId(currentLayout.layout.zoneId);
-    setInitLayout(currentLayout.layout.init);
     setActiveZoneId(currentLayout.layout.editor);
-  }, [currentLayout]);
+  }, [currentLayout.layout.editor]);
 
   const [metadataSummaries, setMetadataSummaries] = useState(null);
 
-  const removeZone = (id) => {
-    const newZones = zones.filter((zone) => {
-      if (zone.id === id) {
-        return false;
-      }
-      return true;
-    });
-
-    setZones(newZones);
-  };
   const updateZone = (id, newZoneData) => {
-    const newZones = zones.map((zone) => {
-      if (zone.id === id) {
-        return {
-          ...zone,
-          ...newZoneData,
-        };
-      }
-      return zone;
-    });
-    setZones(newZones);
+    setCurrentLayout((prev) => ({
+      ...prev,
+      zones: prev.zones.map((zone) =>
+        zone.id === id ? { ...zone, ...newZoneData } : zone,
+      ),
+    }));
+  };
+
+  const removeZone = (id) => {
+    setCurrentLayout((prev) => ({
+      ...prev,
+      zones: prev.zones.filter((zone) => zone.id !== id),
+      layout: {
+        ...prev.layout,
+        // also drop the id from the grid, and remove slots that become empty
+        zoneId: prev.layout.zoneId
+          .map((slot) => slot.filter((zId) => zId !== id))
+          .filter((slot) => slot.length > 0),
+      },
+    }));
   };
 
   const getZone = (id) => zones.find((z) => z.id === id);
-
   useEffect(() => {
     async function getSummaries() {
       const fullMetadataResponse = await getJson(

@@ -8,8 +8,17 @@ import {
   PanAdvancedDialog,
   PanDialogActionsArray,
 } from "pankosmia-rcl";
-export default function AboutButton({ onClick, open, close, metadata }) {
+export default function AboutButton({
+  onClick,
+  open,
+  close,
+  metadata,
+  onMetadataSaved,
+}) {
   const { i18nRef } = useContext(i18nContext);
+
+  const repoSummary = useMemo(() => metadata, [open, metadata?.local_path]);
+
   return (
     <>
       <Tooltip
@@ -35,7 +44,11 @@ export default function AboutButton({ onClick, open, close, metadata }) {
           closeLabel: doI18n("pages:ensemble-workspace:close", i18nRef.current),
         })}
       >
-        <PanRepoInfo defaultEditMode={false} repoSummary={metadata} />
+        <PanRepoInfo
+          defaultEditMode={false}
+          repoSummary={metadata}
+          onSaved={(updated) => onMetadataSaved?.(updated)}
+        />
       </PanAdvancedDialog>
     </>
   );

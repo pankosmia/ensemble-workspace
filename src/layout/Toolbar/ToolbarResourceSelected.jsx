@@ -64,7 +64,6 @@ function countVisibleGroups(groups, availableWidth) {
 }
 
 export default function ToolbarResourceSelected({ metadata, active }) {
-  console.log("🚀 ~ ToolbarResourceSelected ~ metadata:", metadata);
   const theme = useTheme();
   const toolbarRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(true);

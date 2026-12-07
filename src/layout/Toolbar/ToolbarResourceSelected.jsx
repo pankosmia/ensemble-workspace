@@ -64,6 +64,7 @@ function countVisibleGroups(groups, availableWidth) {
 }
 
 export default function ToolbarResourceSelected({ metadata, active }) {
+  console.log("🚀 ~ ToolbarResourceSelected ~ metadata:", metadata);
   const theme = useTheme();
   const toolbarRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(true);
@@ -71,6 +72,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const title = metadata?.name;
   const [isTruncated, setIsTruncated] = useState(false);
   const [openPreviewText, setOpenPreviewText] = useState(false);
+  const flavorPrintButton = metadata?.flavor === "textTranslation";
   const groups = [
     {
       divider: false,
@@ -83,14 +85,16 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     },
     {
       divider: true,
-      width: 120,
+      width: flavorPrintButton ? 120 : 86,
       nodes: [
-        <PrintButton
-          key="print"
-          open={openPreviewText}
-          setOpenModalPreviewText={setOpenPreviewText}
-          metadata={metadata}
-        />,
+        flavorPrintButton && (
+          <PrintButton
+            key="print"
+            open={openPreviewText}
+            setOpenModalPreviewText={setOpenPreviewText}
+            metadata={metadata}
+          />
+        ),
         <ExportButton key="export" />,
         <VersionManagerButton key="version" />,
       ],

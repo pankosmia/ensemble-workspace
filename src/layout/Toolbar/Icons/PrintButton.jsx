@@ -153,10 +153,9 @@ export default function PrintButton({
       })
       .filter(Boolean); // Remove empty values
 
-    const adjSelectedFontFamiliesStr = adjSelectedFontFamilies.replace(
-      /"/g,
-      "'",
-    );
+    const adjSelectedFontFamiliesStr = (
+      adjSelectedFontFamilies ?? "serif"
+    ).replace(/"/g, "'");
 
     const openPagedPreviewForPdf = async () => {
       const server = window.location.origin;
@@ -409,6 +408,7 @@ export default function PrintButton({
           padding: "4px",
           borderRadius: "4px",
         }}
+        onClick={() => setOpenModalPreviewText(true)}
       >
         <PrintOutlinedIcon />
       </IconButton>

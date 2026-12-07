@@ -12,11 +12,11 @@ import {
 import PrintButton from "./Icons/PrintButton";
 import ExportButton from "./Icons/ExportButton";
 import VersionManagerButton from "./Icons/VersionManagerButton";
-import MoveButton from "./Icons/MoveButton";
-import DeleteButton from "./Icons/DeleteButton";
 import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
-import { useLayoutEffect, useRef, useState } from "react";
+import BookButton from "./Icons/BookButton";
+import { getJson } from "pankosmia-lib/http";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 function ToolbarDivider() {
   return (
@@ -45,15 +45,18 @@ function ToolbarGroup({ group, showDivider }) {
   );
 }
 
-const overflow_witdh = 34;
+const overflowWidth = 32;
+const dividerWidth = 17;
 
 function countVisibleGroups(groups, availableWidth) {
+  const totalWidth = groups.reduce((width, group) => width + group.width, 0);
+  if (totalWidth <= availableWidth) return groups.length;
+
   let usedWidth = 0;
   for (let index = 0; index < groups.length; index++) {
     const group = groups[index];
-    const isLastGroup = index === groups.length - 1;
-    const overflowSpace = isLastGroup ? 0 : overflow_witdh;
-    const groupFits = usedWidth + group.width + overflowSpace <= availableWidth;
+    const groupFits =
+      usedWidth + group.width + dividerWidth + overflowWidth <= availableWidth;
 
     if (!groupFits) {
       return index;
@@ -70,8 +73,48 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const [isTruncated, setIsTruncated] = useState(false);
+  const [openMenuBook, setOpenMenuBook] = useState(false);
+  const [clientInterfaces, setClientInterfaces] = useState({});
+  const [availableWidth, setAvailableWidth] = useState(null);
+
+  useEffect(() => {
+    let mounted = true;
+    getJson("/api/client-interfaces").then((result) => {
+      if (!mounted) return;
+      if (!result.ok) {
+        console.error("Could not load client interfaces:", result.error);
+        return;
+      }
+      setClientInterfaces(result.json);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    setOpenMenuBook(false);
+  }, [metadata?.local_path, metadata?.flavor]);
+
+  const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
+    ([clientId, categoryValue]) =>
+      Object.entries(categoryValue?.endpoints || {})
+        .filter(
+          ([endpointKey]) =>
+            endpointKey === metadata?.flavor || endpointKey === "all",
+        )
+        .flatMap(([, endpointValue]) =>
+          ["delete_book", "import_book", "new_book"].flatMap((action) =>
+            (Array.isArray(endpointValue?.[action])
+              ? endpointValue[action]
+              : []
+            ).map((item) => ({ ...item, clientId })),
+          ),
+        ),
+  );
   const groups = [
     {
+      key: "edit",
       divider: false,
       width: 86,
       nodes: [
@@ -81,6 +124,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       ],
     },
     {
+      key: "export",
       divider: true,
       width: 120,
       nodes: [
@@ -89,28 +133,42 @@ export default function ToolbarResourceSelected({ metadata, active }) {
         <VersionManagerButton key="version" />,
       ],
     },
-    {
+    bookOptions.length > 0 && {
+      key: "book",
       divider: true,
-      width: 86,
-      nodes: [<MoveButton key="move" />, <DeleteButton key="delete" />],
+      width: 52,
+      nodes: [
+        <BookButton
+          key="book"
+          open={openMenuBook}
+          close={() => setOpenMenuBook(false)}
+          onClick={() => setOpenMenuBook(true)}
+          repoPath={metadata?.local_path}
+          bookOptions={bookOptions}
+        />,
+      ],
     },
     {
+      key: "about",
       divider: true,
       width: 52,
       nodes: [<AboutButton key="about" />],
     },
-  ];
-  const [visibleCount, setVisibleCount] = useState(groups.length);
+  ].filter(Boolean);
 
   useLayoutEffect(() => {
     if (!active || !toolbarRef.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      setVisibleCount(countVisibleGroups(groups, entry.contentRect.width));
+      setAvailableWidth(entry.contentRect.width);
     });
     observer.observe(toolbarRef.current);
     return () => observer.disconnect();
   }, [active]);
 
+  const visibleCount =
+    availableWidth === null
+      ? groups.length
+      : countVisibleGroups(groups, availableWidth);
   const visibleGroups = groups.slice(0, visibleCount);
   const hiddenGroups = groups.slice(visibleCount);
   const hasVisibleGroups = visibleGroups.length > 0;
@@ -167,7 +225,11 @@ export default function ToolbarResourceSelected({ metadata, active }) {
           }}
         >
           {visibleGroups.map((group) => (
-            <ToolbarGroup group={group} showDivider={group.divider} />
+            <ToolbarGroup
+              key={group.key}
+              group={group}
+              showDivider={group.divider}
+            />
           ))}
 
           {hasHiddenGroups && (
@@ -179,6 +241,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
               >
                 {hiddenGroups.map((group, index) => (
                   <ToolbarGroup
+                    key={group.key}
                     group={group}
                     showDivider={group.divider && index > 0}
                   />

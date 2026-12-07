@@ -8,7 +8,7 @@ import {
 import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext, PanMenuWrapper } from "pankosmia-rcl";
 import { useContext, useState } from "react";
-import { useClientsInterface } from "../../Navigation/AppBar/hooks";
+import { useClientInterfaces } from "../../Navigation/AppBar/hooks";
 export default function ExportButton({
   open,
   close,
@@ -18,7 +18,7 @@ export default function ExportButton({
 }) {
   const { i18nRef } = useContext(i18nContext);
   const [anchorEl, setAnchorEl] = useState(null);
-  const clientInterfaces = useClientsInterface();
+  const clientInterfaces = useClientInterfaces();
 
   const exportOptions = Object.entries(clientInterfaces ?? {}).flatMap(
     ([clientId, categoryValue]) =>

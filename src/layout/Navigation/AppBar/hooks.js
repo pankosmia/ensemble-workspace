@@ -22,7 +22,7 @@ export function useClients() {
   }, []);
   return clients;
 }
-export function useClientsInterface() {
+export function useClientInterfaces() {
   const [clientInterfaces, setClientInterfaces] = useState([]);
   useEffect(() => {
     fetchJson("/api/client-interfaces")

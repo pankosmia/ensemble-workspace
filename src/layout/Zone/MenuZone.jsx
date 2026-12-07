@@ -54,7 +54,9 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
           borderEndStartRadius: "0",
           background: (theme) => theme.palette.primary.main,
         }}
-        onClick={(e) => setAnchorEl(e.currentTarget)}
+        onClick={(e) => {
+          setAnchorEl(e.currentTarget);
+        }}
       >
         <MoreVertOutlinedIcon
           fontSize="small"
@@ -112,7 +114,7 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
         <MenuItem onClick={() => setAnchorEl(null)}>
           <ListItemIcon>{<CloseOutlinedIcon />}</ListItemIcon>
           <ListItemText>
-            {doI18n("pages:ensemble-workspace:close", i18nRef.current)}
+            {doI18n("pages:ensemble-workspace:remove_zone", i18nRef.current)}
           </ListItemText>
         </MenuItem>
       </PanMenuWrapper>

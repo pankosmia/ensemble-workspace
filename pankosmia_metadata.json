@@ -98,6 +98,10 @@
     "layout": {
       "en": "Layout",
       "fr": "Mise en page"
+    },
+    "remove_zone": {
+      "en": "Remove zone",
+      "fr": "Supprimer la zone"
     }
   }
 }

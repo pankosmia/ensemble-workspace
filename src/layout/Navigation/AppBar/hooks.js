@@ -22,6 +22,15 @@ export function useClients() {
   }, []);
   return clients;
 }
+export function useClientInterfaces() {
+  const [clientInterfaces, setClientInterfaces] = useState([]);
+  useEffect(() => {
+    fetchJson("/api/client-interfaces")
+      .then(setClientInterfaces)
+      .catch((err) => console.error("Error :", err));
+  }, []);
+  return clientInterfaces;
+}
 
 export function useFirefoxInstalled() {
   const [installed, setInstalled] = useState(false);

@@ -17,8 +17,6 @@ export default function AboutButton({
 }) {
   const { i18nRef } = useContext(i18nContext);
 
-  const repoSummary = useMemo(() => metadata, [open, metadata?.local_path]);
-
   return (
     <>
       <Tooltip

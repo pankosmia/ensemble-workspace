@@ -14,16 +14,19 @@
     "@mui/icons-material": "^9.3.1",
     "@mui/material": "^9.3.1",
     "@mui/system": "^9.3.0",
+    "font-detect-rhl": "^1.1.10",
     "notistack": "^3.0.2",
     "pankosmia-juxta-muncher": "^0.2.19",
     "pankosmia-lib": "^0.0.5",
     "pankosmia-rcl": "0.8.22",
     "pankosmia-text_translation-muncher": "0.2.11",
+    "proskomma-core": "^0.11.5",
+    "proskomma-json-tools": "^0.9.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^9.1.0",
-    "react-router-dom": "^7.18.2",
-    "react-resizable-panels": "^4.23.0"
+    "react-resizable-panels": "^4.23.0",
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

@@ -12,11 +12,11 @@ import {
 import PrintButton from "./Icons/PrintButton";
 import ExportButton from "./Icons/ExportButton";
 import VersionManagerButton from "./Icons/VersionManagerButton";
-import MoveButton from "./Icons/MoveButton";
-import DeleteButton from "./Icons/DeleteButton";
 import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
-import { useLayoutEffect, useRef, useState } from "react";
+import BookButton from "./Icons/BookButton";
+import { useLayoutEffect, useRef, useState, useEffect } from "react";
+import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
 
 function ToolbarDivider() {
   return (
@@ -45,15 +45,18 @@ function ToolbarGroup({ group, showDivider }) {
   );
 }
 
-const overflow_witdh = 34;
+const overflowWidth = 32;
+const dividerWidth = 17;
 
 function countVisibleGroups(groups, availableWidth) {
+  const totalWidth = groups.reduce((width, group) => width + group.width, 0);
+  if (totalWidth <= availableWidth) return groups.length;
+
   let usedWidth = 0;
   for (let index = 0; index < groups.length; index++) {
     const group = groups[index];
-    const isLastGroup = index === groups.length - 1;
-    const overflowSpace = isLastGroup ? 0 : overflow_witdh;
-    const groupFits = usedWidth + group.width + overflowSpace <= availableWidth;
+    const groupFits =
+      usedWidth + group.width + dividerWidth + overflowWidth <= availableWidth;
 
     if (!groupFits) {
       return index;
@@ -73,10 +76,45 @@ export default function ToolbarResourceSelected({
   const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
+  const clients = useClients();
+  const hasVersionManager = clients.find(
+    (c) => c.id === "core-contenthandler_version_manager",
+  );
+  const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
+  const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
+  const [openMenuBook, setOpenMenuBook] = useState(false);
+  const [availableWidth, setAvailableWidth] = useState(null);
+  const [openExportMenu, setOpenExportMenu] = useState(false);
+  const [openPreviewText, setOpenPreviewText] = useState(false);
+  const flavorPrintButton = metadata?.flavor === "textTranslation";
+
+  useEffect(() => {
+    setOpenMenuBook(false);
+  }, [metadata?.local_path, metadata?.flavor]);
+
+  const clientInterfaces = useClientInterfaces();
+  const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
+    ([clientId, categoryValue]) =>
+      Object.entries(categoryValue?.endpoints || {})
+        .filter(
+          ([endpointKey]) =>
+            endpointKey === metadata?.flavor || endpointKey === "all",
+        )
+        .flatMap(([, endpointValue]) =>
+          ["delete_book", "import_book", "new_book"].flatMap((action) =>
+            (Array.isArray(endpointValue?.[action])
+              ? endpointValue[action]
+              : []
+            ).map((item) => ({ ...item, clientId })),
+          ),
+        ),
+  );
+
   const groups = [
     {
+      key: "edit",
       divider: false,
       width: 86,
       nodes: [
@@ -86,20 +124,53 @@ export default function ToolbarResourceSelected({
       ],
     },
     {
+      key: "export",
       divider: true,
-      width: 120,
+      width: 52 + (flavorPrintButton ? 34 : 0) + (showVersionManager ? 34 : 0),
       nodes: [
-        <PrintButton key="print" />,
-        <ExportButton key="export" />,
-        <VersionManagerButton key="version" metadata={metadata} />,
+        flavorPrintButton && (
+          <PrintButton
+            key="print"
+            open={openPreviewText}
+            setOpenModalPreviewText={setOpenPreviewText}
+            metadata={metadata}
+          />
+        ),
+        <ExportButton
+          key="export"
+          repoPath={metadata?.local_path}
+          flavor={metadata?.flavor}
+          open={openExportMenu}
+          close={() => setOpenExportMenu(false)}
+          onClick={() => setOpenExportMenu(true)}
+        />,
+        showVersionManager && (
+          <VersionManagerButton
+            key="version"
+            onClick={() =>
+              (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)
+            }
+          />
+        ),
+      ],
+    },
+    bookOptions.length > 0 && {
+      key: "book",
+      divider: true,
+      width: 52,
+      nodes: [
+        <BookButton
+          key="book"
+          open={openMenuBook}
+          close={() => setOpenMenuBook(false)}
+          onClick={() => setOpenMenuBook(true)}
+          repoPath={metadata?.local_path}
+          bookOptions={bookOptions}
+        />,
       ],
     },
     {
-      divider: true,
-      width: 86,
-      nodes: [<MoveButton key="move" />, <DeleteButton key="delete" />],
-    },
-    {
+      key: "about",
       divider: true,
       width: 52,
       nodes: [
@@ -113,18 +184,21 @@ export default function ToolbarResourceSelected({
         />,
       ],
     },
-  ];
-  const [visibleCount, setVisibleCount] = useState(groups.length);
+  ].filter(Boolean);
 
   useLayoutEffect(() => {
     if (!active || !toolbarRef.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      setVisibleCount(countVisibleGroups(groups, entry.contentRect.width));
+      setAvailableWidth(entry.contentRect.width);
     });
     observer.observe(toolbarRef.current);
     return () => observer.disconnect();
   }, [active]);
 
+  const visibleCount =
+    availableWidth === null
+      ? groups.length
+      : countVisibleGroups(groups, availableWidth);
   const visibleGroups = groups.slice(0, visibleCount);
   const hiddenGroups = groups.slice(visibleCount);
   const hasVisibleGroups = visibleGroups.length > 0;
@@ -181,7 +255,11 @@ export default function ToolbarResourceSelected({
           }}
         >
           {visibleGroups.map((group) => (
-            <ToolbarGroup group={group} showDivider={group.divider} />
+            <ToolbarGroup
+              key={group.key}
+              group={group}
+              showDivider={group.divider}
+            />
           ))}
 
           {hasHiddenGroups && (
@@ -193,6 +271,7 @@ export default function ToolbarResourceSelected({
               >
                 {hiddenGroups.map((group, index) => (
                   <ToolbarGroup
+                    key={group.key}
                     group={group}
                     showDivider={group.divider && index > 0}
                   />
@@ -208,7 +287,7 @@ export default function ToolbarResourceSelected({
           sx={{
             height: 40,
             minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[100],
+            backgroundColor: theme.palette.grey[200],
             px: 1,
             gap: "2px",
           }}

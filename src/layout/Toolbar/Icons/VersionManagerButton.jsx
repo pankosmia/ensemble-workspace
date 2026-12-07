@@ -3,7 +3,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext } from "react";
 
-export default function VersionManagerButton({ metadata }) {
+export default function VersionManagerButton({ onClick }) {
   const { i18nRef } = useContext(i18nContext);
   return (
     <Tooltip
@@ -17,6 +17,7 @@ export default function VersionManagerButton({ metadata }) {
           padding: "4px",
           borderRadius: "4px",
         }}
+        onClick={onClick}
       >
         <SvgIcon>
           <svg

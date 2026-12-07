@@ -15,8 +15,8 @@ import VersionManagerButton from "./Icons/VersionManagerButton";
 import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
 import BookButton from "./Icons/BookButton";
-import { getJson } from "pankosmia-lib/http";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, useEffect } from "react";
+import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
 
 function ToolbarDivider() {
   return (
@@ -72,30 +72,24 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
+  const clients = useClients();
+  const hasVersionManager = clients.find(
+    (c) => c.id === "core-contenthandler_version_manager",
+  );
+  const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
+  const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
   const [openMenuBook, setOpenMenuBook] = useState(false);
-  const [clientInterfaces, setClientInterfaces] = useState({});
   const [availableWidth, setAvailableWidth] = useState(null);
-
-  useEffect(() => {
-    let mounted = true;
-    getJson("/api/client-interfaces").then((result) => {
-      if (!mounted) return;
-      if (!result.ok) {
-        console.error("Could not load client interfaces:", result.error);
-        return;
-      }
-      setClientInterfaces(result.json);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const [openExportMenu, setOpenExportMenu] = useState(false);
+  const [openPreviewText, setOpenPreviewText] = useState(false);
+  const flavorPrintButton = metadata?.flavor === "textTranslation";
 
   useEffect(() => {
     setOpenMenuBook(false);
   }, [metadata?.local_path, metadata?.flavor]);
 
+  const clientInterfaces = useClientInterfaces();
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
     ([clientId, categoryValue]) =>
       Object.entries(categoryValue?.endpoints || {})
@@ -112,6 +106,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
           ),
         ),
   );
+
   const groups = [
     {
       key: "edit",
@@ -126,11 +121,32 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     {
       key: "export",
       divider: true,
-      width: 120,
+      width: 52 + (flavorPrintButton ? 34 : 0) + (showVersionManager ? 34 : 0),
       nodes: [
-        <PrintButton key="print" />,
-        <ExportButton key="export" />,
-        <VersionManagerButton key="version" />,
+        flavorPrintButton && (
+          <PrintButton
+            key="print"
+            open={openPreviewText}
+            setOpenModalPreviewText={setOpenPreviewText}
+            metadata={metadata}
+          />
+        ),
+        <ExportButton
+          key="export"
+          repoPath={metadata?.local_path}
+          flavor={metadata?.flavor}
+          open={openExportMenu}
+          close={() => setOpenExportMenu(false)}
+          onClick={() => setOpenExportMenu(true)}
+        />,
+        showVersionManager && (
+          <VersionManagerButton
+            key="version"
+            onClick={() =>
+              (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)
+            }
+          />
+        ),
       ],
     },
     bookOptions.length > 0 && {
@@ -257,7 +273,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
           sx={{
             height: 40,
             minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[100],
+            backgroundColor: theme.palette.grey[200],
             px: 1,
             gap: "2px",
           }}

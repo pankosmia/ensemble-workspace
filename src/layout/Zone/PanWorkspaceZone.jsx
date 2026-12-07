@@ -45,6 +45,7 @@ export default function PanWorkspaceZone({
   summaries,
   zoneID,
   layout,
+  onRemoveZone,
   onUpdateZone,
   setModified,
   activeZoneId,
@@ -217,6 +218,7 @@ export default function PanWorkspaceZone({
           onChangeDisplayMode={(mode) =>
             onUpdateZone(zoneID, { displayMode: mode })
           }
+          onRemoveZone={() => onRemoveZone(zoneID)}
         />
       )}
     </div>

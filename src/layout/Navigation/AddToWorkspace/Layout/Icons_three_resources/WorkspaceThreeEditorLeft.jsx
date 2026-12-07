@@ -13,17 +13,17 @@ export default function WorkspaceThreeEditorLeft() {
         <path
           d="M4 22C2.892 22 2 20.885 2 19.5V4.5C2 3.115 2.892 2 4 2H20C21.108 2 22 3.115 22 4.5V19.5C22 20.885 21.108 22 20 22H4ZM4 20H20V4H4V20Z"
           fill="currentColor"
-          fill-opacity="currentColor"
+          fillOpacity="currentColor"
         />
         <path
           d="M13 11V13H20V11H13Z"
           fill="currentColor"
-          fill-opacity="currentColor"
+          fillOpacity="currentColor"
         />
         <path
           d="M11 20H13V4H11V20Z"
           fill="currentColor"
-          fill-opacity="currentColor"
+          fillOpacity="currentColor"
         />
       </svg>
     </SvgIcon>

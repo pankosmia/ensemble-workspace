@@ -17,7 +17,7 @@ import DeleteButton from "./Icons/DeleteButton";
 import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
 import { useLayoutEffect, useRef, useState } from "react";
-
+import { useClients } from "../Navigation/AppBar/hooks";
 function ToolbarDivider() {
   return (
     <Divider
@@ -69,8 +69,17 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
+  const clients = useClients();
+  const hasVersionManager = clients.find(
+    (c) => c.id === "core-contenthandler_version_manager",
+  );
+  const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
+  const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
-  const [OpenExportMenu, setOpenExportMenu] = useState(false);
+  const [openExportMenu, setOpenExportMenu] = useState(false);
+  const [openPreviewText, setOpenPreviewText] = useState(false);
+  const flavorPrintButton = metadata?.flavor === "textTranslation";
+
   const groups = [
     {
       divider: false,
@@ -83,18 +92,32 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     },
     {
       divider: true,
-      width: 120,
+      width: 52 + (flavorPrintButton ? 34 : 0) + (showVersionManager ? 34 : 0),
       nodes: [
-        <PrintButton key="print" />,
+        flavorPrintButton && (
+          <PrintButton
+            key="print"
+            open={openPreviewText}
+            setOpenModalPreviewText={setOpenPreviewText}
+            metadata={metadata}
+          />
+        ),
         <ExportButton
           key="export"
           repoPath={metadata?.local_path}
           flavor={metadata?.flavor}
-          open={OpenExportMenu}
+          open={openExportMenu}
           close={() => setOpenExportMenu(false)}
           onClick={() => setOpenExportMenu(true)}
         />,
-        <VersionManagerButton key="version" />,
+        showVersionManager && (
+          <VersionManagerButton
+            key="version"
+            onClick={() =>
+              (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)
+            }
+          />
+        ),
       ],
     },
     {
@@ -108,17 +131,21 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       nodes: [<AboutButton key="about" />],
     },
   ];
-  const [visibleCount, setVisibleCount] = useState(groups.length);
+  const [availableWidth, setAvailableWidth] = useState(null);
 
   useLayoutEffect(() => {
     if (!active || !toolbarRef.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      setVisibleCount(countVisibleGroups(groups, entry.contentRect.width));
+      setAvailableWidth(entry.contentRect.width);
     });
     observer.observe(toolbarRef.current);
     return () => observer.disconnect();
   }, [active]);
 
+  const visibleCount =
+    availableWidth === null
+      ? groups.length
+      : countVisibleGroups(groups, availableWidth);
   const visibleGroups = groups.slice(0, visibleCount);
   const hiddenGroups = groups.slice(visibleCount);
   const hasVisibleGroups = visibleGroups.length > 0;
@@ -202,7 +229,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
           sx={{
             height: 40,
             minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[100],
+            backgroundColor: theme.palette.grey[200],
             px: 1,
             gap: "2px",
           }}

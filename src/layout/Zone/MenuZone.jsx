@@ -18,7 +18,12 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import MoveDownOutlinedIcon from "@mui/icons-material/MoveDownOutlined";
 
-export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
+export default function MenuZone({
+  tiles,
+  displayMode,
+  onChangeDisplayMode,
+  onRemoveZone,
+}) {
   const [anchorEl, setAnchorEl] = useState(null);
   const { i18nRef } = useContext(i18nContext);
   const selected = displayMode;
@@ -52,7 +57,9 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
           borderStartEndRadius: "0",
           borderEndStartRadius: "0",
         }}
-        onClick={(e) => setAnchorEl(e.currentTarget)}
+        onClick={(e) => {
+          setAnchorEl(e.currentTarget);
+        }}
       >
         <MoreVertOutlinedIcon fontSize="small" />
       </IconButton>
@@ -102,10 +109,10 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
           </MenuItem>
         ))}
         <Divider />
-        <MenuItem onClick={() => setAnchorEl(null)}>
+        <MenuItem onClick={() => onRemoveZone()}>
           <ListItemIcon>{<CloseOutlinedIcon />}</ListItemIcon>
           <ListItemText>
-            {doI18n("pages:ensemble-workspace:close", i18nRef.current)}
+            {doI18n("pages:ensemble-workspace:remove_zone", i18nRef.current)}
           </ListItemText>
         </MenuItem>
       </PanMenuWrapper>

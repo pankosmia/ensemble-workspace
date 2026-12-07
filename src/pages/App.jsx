@@ -43,10 +43,8 @@ function App() {
   }, []);
   useEffect(() => {
     async function getSummary() {
-      console.log(currentProjectRef.current);
       let indexEditor = jsonV1.layout.editor;
       let z = jsonV1.zones.find((z) => z.id === indexEditor);
-      console.log(z);
       if (
         currentProjectRef.current &&
         `${currentProjectRef.current.source}/${currentProjectRef.current.organization}/${currentProjectRef.current.project}` ===
@@ -70,7 +68,6 @@ function App() {
 
     getSummary();
   }, [currentProjectRef.current]);
-  console.log(currentBurrito);
   const metadata = currentBurrito && {
     local_path: currentBurrito[0],
     ...currentBurrito[1],
@@ -86,7 +83,7 @@ function App() {
   }, []);
 
   return (
-    <Box sx={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+    <Box sx={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
       <AdvancedAppBar
         navigation={
           metadata && (

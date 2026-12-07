@@ -73,10 +73,11 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const hasVersionManager = clients.find(
     (c) => c.id === "core-contenthandler_version_manager",
   );
-  const hasLocalPath = metadata?.local_path.startsWith("_local_/_local_/");
+  const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
   const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
-
+  const [openPreviewText, setOpenPreviewText] = useState(false);
+  const flavorPrintButton = metadata?.flavor === "textTranslation";
   const groups = [
     {
       divider: false,
@@ -89,9 +90,16 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     },
     {
       divider: true,
-      width: showVersionManager ? 120 : 86,
+      width: 52 + (flavorPrintButton ? 34 : 0) + (showVersionManager ? 34 : 0),
       nodes: [
-        <PrintButton key="print" />,
+        flavorPrintButton && (
+          <PrintButton
+            key="print"
+            open={openPreviewText}
+            setOpenModalPreviewText={setOpenPreviewText}
+            metadata={metadata}
+          />
+        ),
         <ExportButton key="export" />,
         showVersionManager && (
           <VersionManagerButton
@@ -114,17 +122,21 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       nodes: [<AboutButton key="about" />],
     },
   ];
-  const [visibleCount, setVisibleCount] = useState(groups.length);
+  const [availableWidth, setAvailableWidth] = useState(null);
 
   useLayoutEffect(() => {
     if (!active || !toolbarRef.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      setVisibleCount(countVisibleGroups(groups, entry.contentRect.width));
+      setAvailableWidth(entry.contentRect.width);
     });
     observer.observe(toolbarRef.current);
     return () => observer.disconnect();
-  }, [active, hasLocalPath]);
+  }, [active]);
 
+  const visibleCount =
+    availableWidth === null
+      ? groups.length
+      : countVisibleGroups(groups, availableWidth);
   const visibleGroups = groups.slice(0, visibleCount);
   const hiddenGroups = groups.slice(visibleCount);
   const hasVisibleGroups = visibleGroups.length > 0;

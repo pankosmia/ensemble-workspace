@@ -38,23 +38,30 @@ export default function MenuZone({ tiles, displayMode, onChangeDisplayMode }) {
         right: 0,
         bottom: 0,
         display: "inline-flex",
-        backgroundColor: "red",
-        background: (theme) => theme.palette.grey[100],
-        borderEndEndRadius: "4px",
+        ":hover": {
+          background: (theme) => theme.palette.primary.dark,
+        },
+
         borderStartStartRadius: "4px",
       }}
     >
       <IconButton
         sx={{
           padding: "7px",
-          borderEndEndRadius: "4px",
+          borderEndEndRadius: "0",
           borderStartStartRadius: "4px",
           borderStartEndRadius: "0",
           borderEndStartRadius: "0",
+          background: (theme) => theme.palette.primary.main,
         }}
         onClick={(e) => setAnchorEl(e.currentTarget)}
       >
-        <MoreVertOutlinedIcon fontSize="small" />
+        <MoreVertOutlinedIcon
+          fontSize="small"
+          sx={{
+            color: (theme) => theme.palette.primary.contrastText,
+          }}
+        />
       </IconButton>
 
       <PanMenuWrapper

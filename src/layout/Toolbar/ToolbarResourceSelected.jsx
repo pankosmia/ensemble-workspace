@@ -17,7 +17,7 @@ import DeleteButton from "./Icons/DeleteButton";
 import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
 import { useLayoutEffect, useRef, useState } from "react";
-
+import { useClients } from "../Navigation/AppBar/hooks";
 function ToolbarDivider() {
   return (
     <Divider
@@ -69,7 +69,14 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
+  const clients = useClients();
+  const hasVersionManager = clients.find(
+    (c) => c.id === "core-contenthandler_version_manager",
+  );
+  const hasLocalPath = metadata?.local_path.startsWith("_local_/_local_/");
+  const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
+
   const groups = [
     {
       divider: false,
@@ -82,11 +89,18 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     },
     {
       divider: true,
-      width: 120,
+      width: showVersionManager ? 120 : 86,
       nodes: [
         <PrintButton key="print" />,
         <ExportButton key="export" />,
-        <VersionManagerButton key="version" />,
+        showVersionManager && (
+          <VersionManagerButton
+            key="version"
+            onClick={() =>
+              (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)
+            }
+          />
+        ),
       ],
     },
     {
@@ -109,7 +123,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
     });
     observer.observe(toolbarRef.current);
     return () => observer.disconnect();
-  }, [active]);
+  }, [active, hasLocalPath]);
 
   const visibleGroups = groups.slice(0, visibleCount);
   const hiddenGroups = groups.slice(visibleCount);
@@ -194,7 +208,7 @@ export default function ToolbarResourceSelected({ metadata, active }) {
           sx={{
             height: 40,
             minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[100],
+            backgroundColor: theme.palette.grey[200],
             px: 1,
             gap: "2px",
           }}

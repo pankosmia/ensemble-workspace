@@ -76,8 +76,10 @@ export default function ToolbarResourceSelected({ metadata, active }) {
   const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
   const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
+  const [openExportMenu, setOpenExportMenu] = useState(false);
   const [openPreviewText, setOpenPreviewText] = useState(false);
   const flavorPrintButton = metadata?.flavor === "textTranslation";
+
   const groups = [
     {
       divider: false,
@@ -100,7 +102,14 @@ export default function ToolbarResourceSelected({ metadata, active }) {
             metadata={metadata}
           />
         ),
-        <ExportButton key="export" />,
+        <ExportButton
+          key="export"
+          repoPath={metadata?.local_path}
+          flavor={metadata?.flavor}
+          open={openExportMenu}
+          close={() => setOpenExportMenu(false)}
+          onClick={() => setOpenExportMenu(true)}
+        />,
         showVersionManager && (
           <VersionManagerButton
             key="version"

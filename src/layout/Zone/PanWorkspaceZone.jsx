@@ -53,6 +53,7 @@ export default function PanWorkspaceZone({
   setActiveZoneId,
   editingTile,
   setEditingTile,
+  onMetadataSaved,
 }) {
   const { bcvRef } = useContext(bcvContext);
   const { debugRef } = useContext(debugContext);
@@ -189,6 +190,7 @@ export default function PanWorkspaceZone({
                           setEditingTile({ zoneId: zoneID, tileId: tile.id });
                         }
                       }}
+                      onMetadataSaved={onMetadataSaved}
                       metadata={{
                         ...summaries[tile.src],
                         local_path: tile.src,

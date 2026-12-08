@@ -52,7 +52,6 @@ export default function LayoutSelectionDialog({
   const hasNew = newTiles.length > 0;
   const iconSelected = hasNew ? null : findLayoutKey(currentLayout.layout);
   const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
-  console.log(iconSelected);
   function goToNewLayout([count, variant]) {
     const template = structuredClone(layoutLib[count][variant]);
     const editorId = template.layout.editor;
@@ -89,7 +88,6 @@ export default function LayoutSelectionDialog({
     template.zones = zones.sort((a, b) => a.id - b.id);
     setCurrentLayout(template);
     setLayoutDialogOpen(false);
-    console.log(template);
   }
 
   const availableLayouts = layouts.filter(

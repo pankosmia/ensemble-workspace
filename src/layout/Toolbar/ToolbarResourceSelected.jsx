@@ -71,6 +71,7 @@ export default function ToolbarResourceSelected({
   active,
   editing,
   onEdit,
+  onMetadataSaved,
 }) {
   const theme = useTheme();
   const toolbarRef = useRef(null);
@@ -84,6 +85,7 @@ export default function ToolbarResourceSelected({
   const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
   const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
+  const [openAbout, setOpenAbout] = useState(false);
   const [openMenuBook, setOpenMenuBook] = useState(false);
   const [availableWidth, setAvailableWidth] = useState(null);
   const [openExportMenu, setOpenExportMenu] = useState(false);
@@ -178,7 +180,16 @@ export default function ToolbarResourceSelected({
       key: "about",
       divider: true,
       width: 52,
-      nodes: [<AboutButton key="about" />],
+      nodes: [
+        <AboutButton
+          key="about"
+          metadata={metadata}
+          onMetadataSaved={onMetadataSaved}
+          open={openAbout}
+          close={() => setOpenAbout(false)}
+          onClick={() => setOpenAbout(true)}
+        />,
+      ],
     },
   ].filter(Boolean);
 

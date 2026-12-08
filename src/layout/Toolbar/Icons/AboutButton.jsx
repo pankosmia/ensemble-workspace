@@ -16,7 +16,6 @@ export default function AboutButton({
   onMetadataSaved,
 }) {
   const { i18nRef } = useContext(i18nContext);
-
   return (
     <>
       <Tooltip

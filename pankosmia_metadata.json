@@ -102,6 +102,22 @@
     "remove_zone": {
       "en": "Remove zone",
       "fr": "Supprimer la zone"
+    },
+    "read_only_publish_copy": {
+      "en": "Read-only publish copy",
+      "fr": "Copie publiée en lecture seule"
+    },
+    "editable_source": {
+      "en": "Locally edited copy",
+      "fr": "Copie éditée localement"
+    },
+    "source": {
+      "en": "Source",
+      "fr": "Source"
+    },
+    "workspace_actions": {
+      "en": "Currently reading",
+      "fr": "Lecture en cours"
     }
   }
 }

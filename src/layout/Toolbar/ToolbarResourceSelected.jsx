@@ -1,4 +1,4 @@
-import EditButton from "./Icons/EditButton";
+import { EditButton } from "./Icons/EditButton";
 import ArrowMenu from "./Icons/ArrowMenu";
 import { SaveButton, SaveButtonError } from "./Icons/SaveButton";
 import {
@@ -66,7 +66,12 @@ function countVisibleGroups(groups, availableWidth) {
   return groups.length;
 }
 
-export default function ToolbarResourceSelected({ metadata, active }) {
+export default function ToolbarResourceSelected({
+  metadata,
+  active,
+  editing,
+  onEdit,
+}) {
   const theme = useTheme();
   const toolbarRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(true);
@@ -113,8 +118,13 @@ export default function ToolbarResourceSelected({ metadata, active }) {
       divider: false,
       width: 86,
       nodes: [
-        <EditButton key="edit" />,
-        <ArrowMenu key="arrow" />,
+        <EditButton
+          key="edit"
+          editing={editing}
+          onEdit={onEdit}
+          metadata={metadata}
+        />,
+        <ArrowMenu key="arrow" editing={editing} />,
         <SaveButton key="save" unsavedChanges={unsavedChanges} />,
       ],
     },

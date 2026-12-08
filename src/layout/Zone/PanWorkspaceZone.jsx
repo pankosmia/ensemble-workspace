@@ -47,9 +47,12 @@ export default function PanWorkspaceZone({
   layout,
   onRemoveZone,
   onUpdateZone,
+  setEditorZone,
   setModified,
   activeZoneId,
   setActiveZoneId,
+  editingTile,
+  setEditingTile,
 }) {
   const { bcvRef } = useContext(bcvContext);
   const { debugRef } = useContext(debugContext);
@@ -88,7 +91,6 @@ export default function PanWorkspaceZone({
     displayMode === "Tabs"
       ? orderedTiles.filter((t) => t.id === activeTileId)
       : orderedTiles;
-
   return (
     <div
       style={{
@@ -100,7 +102,17 @@ export default function PanWorkspaceZone({
         display: "flex",
         flexDirection: "column",
       }}
-      onPointerDownCapture={() => setActiveZoneId(zoneID)}
+      onPointerDownCapture={(event) => {
+        setActiveZoneId(zoneID);
+        const clickedTile = event.target.closest("[data-workspace-tile-id]");
+        if (
+          !clickedTile ||
+          clickedTile.dataset.workspaceZoneId !== String(zoneID) ||
+          clickedTile.dataset.workspaceTileId !== String(editingTile?.tileId)
+        ) {
+          setEditingTile(null);
+        }
+      }}
     >
       {displayMode === "Tabs" && tileUi && (
         <Tabs
@@ -155,11 +167,28 @@ export default function PanWorkspaceZone({
                     display: "flex",
                     flexDirection: "column",
                   }}
+                  data-workspace-zone-id={zoneID}
+                  data-workspace-tile-id={tile.id}
                   onPointerDownCapture={() => setActiveTileId(tile.id)}
                 >
                   {activeZoneId === zoneID && activeTileId === tile.id ? (
                     <ToolbarResourceSelected
                       active
+                      editing={
+                        editingTile?.zoneId === zoneID &&
+                        editingTile?.tileId === tile.id
+                      }
+                      onEdit={() => {
+                        if (
+                          editingTile?.zoneId === zoneID &&
+                          editingTile?.tileId === tile.id
+                        ) {
+                          setEditingTile(null);
+                        } else {
+                          setEditorZone(zoneID);
+                          setEditingTile({ zoneId: zoneID, tileId: tile.id });
+                        }
+                      }}
                       metadata={{
                         ...summaries[tile.src],
                         local_path: tile.src,
@@ -202,7 +231,10 @@ export default function PanWorkspaceZone({
                         debugRef={debugRef}
                         i18nRef={i18nRef}
                         currentProjectRef={currentProjectRef}
-                        isEditor={layout.editor === zoneID}
+                        isEditor={
+                          editingTile?.zoneId === zoneID &&
+                          editingTile?.tileId === tile.id
+                        }
                       />
                     </div>
                   </div>

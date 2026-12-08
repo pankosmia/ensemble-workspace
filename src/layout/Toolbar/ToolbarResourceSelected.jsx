@@ -16,7 +16,11 @@ import AboutButton from "./Icons/AboutButton";
 import OverflowButton from "./Icons/OverflowButton";
 import BookButton from "./Icons/BookButton";
 import { useLayoutEffect, useRef, useState, useEffect } from "react";
-import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
+import {
+  useClients,
+  useClientInterfaces,
+  useGitRemotes,
+} from "../Navigation/AppBar/hooks";
 
 function ToolbarDivider() {
   return (
@@ -72,6 +76,9 @@ export default function ToolbarResourceSelected({
   editing,
   onEdit,
   onMetadataSaved,
+  altSrc,
+  hasSummary,
+  onSelectSource,
 }) {
   const theme = useTheme();
   const toolbarRef = useRef(null);
@@ -79,10 +86,21 @@ export default function ToolbarResourceSelected({
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const clients = useClients();
+  const gitRemotes = useGitRemotes(metadata?.local_path);
   const hasVersionManager = clients.find(
     (c) => c.id === "core-contenthandler_version_manager",
   );
   const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
+
+  // A local copy knows its downloaded repo through its "downloaded" remote
+  const downloadedRemote = gitRemotes.find(
+    (r) => r.name === "downloaded" || r.name === "sideloaded",
+  );
+  const downloadedUrl = downloadedRemote?.url
+    .split("file://")
+    .join("")
+    .split("/")[6];
+
   const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
@@ -126,7 +144,15 @@ export default function ToolbarResourceSelected({
           onEdit={onEdit}
           metadata={metadata}
         />,
-        <ArrowMenu key="arrow" editing={editing} />,
+        <ArrowMenu
+          key="arrow"
+          editing={editing}
+          selected={hasLocalPath ? "local" : "downloaded"}
+          downloadedPath={downloadedPath}
+          localPath={localCopyPath}
+          isSelectable={selectableSource}
+          onSelect={onSelectSource}
+        />,
         <SaveButton key="save" unsavedChanges={unsavedChanges} />,
       ],
     },

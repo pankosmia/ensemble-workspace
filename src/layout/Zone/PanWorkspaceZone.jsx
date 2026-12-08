@@ -84,6 +84,15 @@ export default function PanWorkspaceZone({
     test();
   }, [zone]);
 
+  // the paired resource is derived from the path, only src changes
+  const switchTileSource = (tile, path) => {
+    onUpdateZone(zoneID, {
+      tiles: zone.tiles.map((t) =>
+        t.id === tile.id ? { ...t, src: path } : t,
+      ),
+    });
+  };
+
   const displayMode =
     zone.displayMode ?? (zone.orientation === "vertical" ? "Rows" : "Columns");
   const isRows = displayMode === "Rows";
@@ -142,108 +151,112 @@ export default function PanWorkspaceZone({
         style={{ flex: 1, minHeight: 0, width: "100%" }}
       >
         {tileUi &&
-          visibleTiles.flatMap((tile, index) => [
-            index > 0 && (
-              <Separator key={`sep-${tile.id}`} className="tiles-separator" />
-            ),
-            <Panel
-              minSize={30}
-              key={tile.id}
-              id={tile.id}
-              style={{
-                background: "white",
-                borderRadius: tileRadius(
-                  index === 0,
-                  index === visibleTiles.length - 1,
-                  isRows,
-                  displayMode === "Tabs",
-                ),
-              }}
-            >
-              {currentProjectRef.current && (
-                <div
-                  style={{
-                    height: "100%",
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                  }}
-                  data-workspace-zone-id={zoneID}
-                  data-workspace-tile-id={tile.id}
-                  onPointerDownCapture={() => setActiveTileId(tile.id)}
-                >
-                  {activeZoneId === zoneID && activeTileId === tile.id ? (
-                    <ToolbarResourceSelected
-                      active
-                      editing={
-                        editingTile?.zoneId === zoneID &&
-                        editingTile?.tileId === tile.id
-                      }
-                      onEdit={() => {
-                        if (
+          visibleTiles.flatMap((tile, index) => {
+            return [
+              index > 0 && (
+                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
+              ),
+              <Panel
+                minSize={30}
+                key={tile.id}
+                id={tile.id}
+                style={{
+                  background: "white",
+                  borderRadius: tileRadius(
+                    index === 0,
+                    index === visibleTiles.length - 1,
+                    isRows,
+                    displayMode === "Tabs",
+                  ),
+                }}
+              >
+                {currentProjectRef.current && (
+                  <div
+                    style={{
+                      height: "100%",
+                      width: "100%",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                    data-workspace-zone-id={zoneID}
+                    data-workspace-tile-id={tile.id}
+                    onPointerDownCapture={() => setActiveTileId(tile.id)}
+                  >
+                    {activeZoneId === zoneID && activeTileId === tile.id ? (
+                      <ToolbarResourceSelected
+                        active
+                        editing={
                           editingTile?.zoneId === zoneID &&
                           editingTile?.tileId === tile.id
-                        ) {
-                          setEditingTile(null);
-                        } else {
-                          setEditorZone(zoneID);
-                          setEditingTile({ zoneId: zoneID, tileId: tile.id });
                         }
-                      }}
-                      onMetadataSaved={onMetadataSaved}
-                      metadata={{
-                        ...summaries[tile.src],
-                        local_path: tile.src,
-                      }}
-                    />
-                  ) : (
-                    <ToolbarResourceNotSelected
-                      metadata={{
-                        ...summaries[tile.src],
-                        local_path: tile.src,
-                      }}
-                    />
-                  )}
-                  <div
-                    className={`tile-scroll${
-                      index === visibleTiles.length - 1
-                        ? " tile-scroll--menu"
-                        : ""
-                    }`}
-                    style={{
-                      flex: 1,
-                      minHeight: 0,
-                      overflowY: "auto",
-                    }}
-                  >
-                    <div
-                      style={{
-                        paddingBottom:
-                          index === visibleTiles.length - 1 ? 34 : 0,
-                      }}
-                    >
-                      <PanWorkspaceTile
-                        product={product}
-                        setModified={setModified}
+                        onEdit={() => {
+                          if (
+                            editingTile?.zoneId === zoneID &&
+                            editingTile?.tileId === tile.id
+                          ) {
+                            setEditingTile(null);
+                          } else {
+                            setEditorZone(zoneID);
+                            setEditingTile({ zoneId: zoneID, tileId: tile.id });
+                          }
+                        }}
+                        onMetadataSaved={onMetadataSaved}
+                        hasSummary={(path) => Boolean(summaries[path])}
+                        onSelectSource={(path) => switchTileSource(tile, path)}
                         metadata={{
                           ...summaries[tile.src],
                           local_path: tile.src,
                         }}
-                        bcvRef={bcvRef}
-                        debugRef={debugRef}
-                        i18nRef={i18nRef}
-                        currentProjectRef={currentProjectRef}
-                        isEditor={
-                          editingTile?.zoneId === zoneID &&
-                          editingTile?.tileId === tile.id
-                        }
                       />
+                    ) : (
+                      <ToolbarResourceNotSelected
+                        metadata={{
+                          ...summaries[tile.src],
+                          local_path: tile.src,
+                        }}
+                      />
+                    )}
+                    <div
+                      className={`tile-scroll${
+                        index === visibleTiles.length - 1
+                          ? " tile-scroll--menu"
+                          : ""
+                      }`}
+                      style={{
+                        flex: 1,
+                        minHeight: 0,
+                        overflowY: "auto",
+                      }}
+                    >
+                      <div
+                        style={{
+                          paddingBottom:
+                            index === visibleTiles.length - 1 ? 34 : 0,
+                        }}
+                      >
+                        <PanWorkspaceTile
+                          product={product}
+                          setModified={setModified}
+                          metadata={{
+                            ...summaries[tile.src],
+                            local_path: tile.src,
+                          }}
+                          bcvRef={bcvRef}
+                          debugRef={debugRef}
+                          i18nRef={i18nRef}
+                          currentProjectRef={currentProjectRef}
+                          isEditor={
+                            editingTile?.zoneId === zoneID &&
+                            editingTile?.tileId === tile.id
+                          }
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-            </Panel>,
-          ])}
+                )}
+              </Panel>,
+            ];
+          })}
       </Group>
       {currentProjectRef.current && (
         <MenuZone

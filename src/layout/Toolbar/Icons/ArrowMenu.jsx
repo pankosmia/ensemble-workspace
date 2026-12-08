@@ -17,7 +17,14 @@ import RadioButtonUnchecked from "@mui/icons-material/RadioButtonUnchecked";
 import { doI18n } from "pankosmia-lib/i18n";
 import { EditButtonPill, NoEditButtonPill } from "./EditButton";
 
-export default function ArrowMenu({ editing }) {
+export default function ArrowMenu({
+  editing,
+  selected,
+  downloadedPath,
+  localPath,
+  isSelectable,
+  onSelect,
+}) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
   const { i18nRef } = useContext(i18nContext);
@@ -28,19 +35,21 @@ export default function ArrowMenu({ editing }) {
 
   const option = [
     {
-      value: "Read-only publish copy",
+      value: "downloaded",
+      path: downloadedPath,
       labelKey: "pages:ensemble-workspace:read_only_publish_copy",
     },
     {
-      value: "Editable source",
+      value: "local",
+      path: localPath,
       labelKey: "pages:ensemble-workspace:editable_source",
     },
   ];
-  const onChangeDisplayMode = (value) => {
-    console.log("Selected display mode:", value);
-    setSelected(value);
+  const onChangeSource = (opt) => {
+    const target = isSelectable(opt.path);
+    if (target) onSelect(target);
+    setAnchorEl(null);
   };
-  const [selected, setSelected] = useState(option[0].value);
   return (
     <>
       <IconButton
@@ -90,8 +99,11 @@ export default function ArrowMenu({ editing }) {
             key={option.value}
             role="menuitemradio"
             selected={selected === option.value}
-            onClick={() => onChangeDisplayMode(option.value)}
-            disabled={editing}
+            onClick={() => onChangeSource(option)}
+            disabled={
+              editing ||
+              (selected !== option.value && !isSelectable(option.path))
+            }
           >
             <ListItemIcon>
               {selected === option.value ? (

@@ -1,14 +1,15 @@
-import { useState, useEffect, Fragment } from "react";
-import PanWorkspaceZone from "./Zone/PanWorkspaceZone";
+import { useState, useEffect, Fragment, useContext } from "react";
 import { Group, Panel } from "react-resizable-panels";
 import { Separator } from "react-resizable-panels";
 import { getJson } from "pankosmia-lib/http";
 import ZoneWithoutSeparator from "./Zone/ZoneWithoutSeparator";
 import ZoneWithSeparator from "./Zone/ZoneWithSeparator";
 import { useTheme } from "@mui/material";
-
+import { enqueueSnackbar } from "notistack";
+import { doI18n } from "pankosmia-lib/i18n";
 import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
+import { i18nContext } from "pankosmia-rcl";
 
 export default function PanWorkspaceManager({
   setModified,
@@ -16,6 +17,7 @@ export default function PanWorkspaceManager({
   currentLayout,
   setCurrentLayout,
 }) {
+  const { i18nRef } = useContext(i18nContext);
   const theme = useTheme();
 
   // Derived from the single source of truth, no local copies
@@ -33,6 +35,26 @@ export default function PanWorkspaceManager({
 
   const [metadataSummaries, setMetadataSummaries] = useState(null);
 
+  const handleMetadataSaved = async (updated) => {
+    // summaries are keyed by path, the entries don't carry local_path themselves
+    const newSummary = await getJson(
+      `/api/burrito/metadata/summary/${updated}`,
+    );
+    if (newSummary.ok) {
+      setMetadataSummaries((prev) => ({
+        ...prev,
+        [updated]: newSummary.json,
+      }));
+    } else {
+      enqueueSnackbar(
+        doI18n(
+          "pages:content:metadata_summary_reload_error",
+          i18nRef.current,
+        ).replace("{path}", updated),
+        { variant: "error" },
+      );
+    }
+  };
   const updateZone = (id, newZoneData) => {
     setCurrentLayout((prev) => ({
       ...prev,
@@ -138,6 +160,7 @@ export default function PanWorkspaceManager({
                               updateZone={updateZone}
                               setModified={setModified}
                               modified={modified}
+                              onMetadataSaved={handleMetadataSaved}
                             />
                           );
                         } else {
@@ -154,6 +177,7 @@ export default function PanWorkspaceManager({
                               updateZone={updateZone}
                               setModified={setModified}
                               modified={modified}
+                              onMetadataSaved={handleMetadataSaved}
                             />
                           );
                         }
@@ -180,6 +204,7 @@ export default function PanWorkspaceManager({
                     updateZone={updateZone}
                     setModified={setModified}
                     modified={modified}
+                    onMetadataSaved={handleMetadataSaved}
                   />
                 );
               } else {
@@ -196,6 +221,7 @@ export default function PanWorkspaceManager({
                     updateZone={updateZone}
                     setModified={setModified}
                     modified={modified}
+                    onMetadataSaved={handleMetadataSaved}
                   />
                 );
               }

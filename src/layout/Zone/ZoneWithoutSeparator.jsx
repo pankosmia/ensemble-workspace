@@ -12,6 +12,7 @@ export default function ZoneWithoutSeparator({
   setModified,
   activeZoneId,
   setActiveZoneId,
+  onMetadataSaved,
 }) {
   return (
     <Panel
@@ -31,6 +32,7 @@ export default function ZoneWithoutSeparator({
         modified={modified}
         activeZoneId={activeZoneId}
         setActiveZoneId={setActiveZoneId}
+        onMetadataSaved={onMetadataSaved}
       />
     </Panel>
   );

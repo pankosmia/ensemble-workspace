@@ -50,6 +50,7 @@ export default function PanWorkspaceZone({
   setModified,
   activeZoneId,
   setActiveZoneId,
+  onMetadataSaved,
 }) {
   const { bcvRef } = useContext(bcvContext);
   const { debugRef } = useContext(debugContext);
@@ -160,6 +161,7 @@ export default function PanWorkspaceZone({
                   {activeZoneId === zoneID && activeTileId === tile.id ? (
                     <ToolbarResourceSelected
                       active
+                      onMetadataSaved={onMetadataSaved}
                       metadata={{
                         ...summaries[tile.src],
                         local_path: tile.src,

@@ -102,6 +102,10 @@
     "remove_zone": {
       "en": "Remove zone",
       "fr": "Supprimer la zone"
+    },
+    "metadata_summary_reload_error": {
+      "en": "Metadata saved, but the summary for {path} could not be reloaded.",
+      "fr": "Métadonnées enregistrées, mais le résumé de {path} n'a pas pu être rechargé."
     }
   }
 }

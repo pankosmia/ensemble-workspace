@@ -5,7 +5,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext } from "react";
 
-function EditButton({ editing, onEdit, metadata }) {
+function EditButton({ editing, onEdit, metadata, disabled = false }) {
   const { i18nRef } = useContext(i18nContext);
   const flavorEditor = ["x-juxtalinear", "textTranslation"];
   return (
@@ -25,7 +25,7 @@ function EditButton({ editing, onEdit, metadata }) {
             border: "none",
           },
         }}
-        disabled={!flavorEditor.includes(metadata?.flavor)}
+        disabled={disabled || !flavorEditor.includes(metadata?.flavor)}
       >
         <EditOutlinedIcon sx={{ stroke: "none" }} />
       </ToggleButton>

@@ -1,118 +1,204 @@
 import { EditButton } from "./Icons/EditButton";
 import ArrowMenu from "./Icons/ArrowMenu";
 import { SaveButton, SaveButtonError } from "./Icons/SaveButton";
-import {
-  Box,
-  Divider,
-  Toolbar,
-  Tooltip,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Box, Toolbar, Tooltip, Typography, useTheme } from "@mui/material";
 import PrintButton from "./Icons/PrintButton";
 import ExportButton from "./Icons/ExportButton";
 import VersionManagerButton from "./Icons/VersionManagerButton";
 import AboutButton from "./Icons/AboutButton";
-import OverflowButton from "./Icons/OverflowButton";
 import BookButton from "./Icons/BookButton";
-import { useLayoutEffect, useRef, useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { enqueueSnackbar } from "notistack";
+import { postEmpty } from "pankosmia-lib/http";
+import { doI18n } from "pankosmia-lib/i18n";
+import { debugContext, i18nContext } from "pankosmia-rcl";
 import {
   useClients,
   useClientInterfaces,
   useGitRemotes,
 } from "../Navigation/AppBar/hooks";
-
-function ToolbarDivider() {
-  return (
-    <Divider
-      orientation="vertical"
-      variant="middle"
-      flexItem
-      sx={{ border: "1px solid rgba(0, 0, 0, 0.12)", mx: "7.5px" }}
-    />
-  );
-}
-
-function ToolbarGroup({ group, showDivider }) {
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        alignSelf: "stretch",
-        gap: "2px",
-      }}
-    >
-      {showDivider && <ToolbarDivider />}
-      {group.nodes}
-    </Box>
-  );
-}
-
-const overflowWidth = 32;
-const dividerWidth = 17;
-
-function countVisibleGroups(groups, availableWidth) {
-  const totalWidth = groups.reduce((width, group) => width + group.width, 0);
-  if (totalWidth <= availableWidth) return groups.length;
-
-  let usedWidth = 0;
-  for (let index = 0; index < groups.length; index++) {
-    const group = groups[index];
-    const groupFits =
-      usedWidth + group.width + dividerWidth + overflowWidth <= availableWidth;
-
-    if (!groupFits) {
-      return index;
-    }
-    usedWidth = usedWidth + group.width;
-  }
-  return groups.length;
-}
+import ResponsiveToolbarGroups from "./ResponsiveToolbarGroups";
+import {
+  getResourceSourcePaths,
+  isLocalResourcePath,
+} from "./getResourceSourcePaths";
+import DialogCreateLocalProject from "./DialogCreateLocalProject";
 
 export default function ToolbarResourceSelected({
   metadata,
   active,
   editing,
   onEdit,
+  isEditorTile,
   onMetadataSaved,
-  altSrc,
-  hasSummary,
+  summaries,
   onSelectSource,
 }) {
   const theme = useTheme();
-  const toolbarRef = useRef(null);
+  const { debugRef } = useContext(debugContext);
+  const { i18nRef } = useContext(i18nContext);
   const [unsavedChanges, setUnsavedChanges] = useState(true);
-  const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const clients = useClients();
   const gitRemotes = useGitRemotes(metadata?.local_path);
   const hasVersionManager = clients.find(
     (c) => c.id === "core-contenthandler_version_manager",
   );
-  const hasLocalPath = metadata?.local_path?.startsWith("_local_/_local_/");
-
-  // A local copy knows its downloaded repo through its "downloaded" remote
+  const hasLocalPath = isLocalResourcePath(metadata?.local_path);
   const downloadedRemote = gitRemotes.find(
     (r) => r.name === "downloaded" || r.name === "sideloaded",
   );
-  const downloadedUrl = downloadedRemote?.url
-    .split("file://")
-    .join("")
-    .split("/")[6];
-
+  const { downloadedPath, localCopyPath } = getResourceSourcePaths({
+    metadata,
+    summaries,
+    downloadedRemoteUrl: downloadedRemote?.url,
+    hasLocalPath,
+  });
   const showVersionManager = hasVersionManager && hasLocalPath;
   const [isTruncated, setIsTruncated] = useState(false);
   const [openAbout, setOpenAbout] = useState(false);
   const [openMenuBook, setOpenMenuBook] = useState(false);
-  const [availableWidth, setAvailableWidth] = useState(null);
   const [openExportMenu, setOpenExportMenu] = useState(false);
   const [openPreviewText, setOpenPreviewText] = useState(false);
+  const [createLocalProjectOpen, setCreateLocalProjectOpen] = useState(false);
+  const [creatingLocalProject, setCreatingLocalProject] = useState(false);
   const flavorPrintButton = metadata?.flavor === "textTranslation";
 
   useEffect(() => {
     setOpenMenuBook(false);
   }, [metadata?.local_path, metadata?.flavor]);
+
+  const getExistingLocalPath = () => {
+    const projectName = metadata?.local_path?.split("/").at(-1);
+    return (
+      localCopyPath ??
+      (projectName && summaries?.[`_local_/_local_/${projectName}`]
+        ? `_local_/_local_/${projectName}`
+        : undefined)
+    );
+  };
+
+  const enableEditing = async (localPath) => {
+    const currentProjectResponse = await postEmpty(
+      `/api/app-state/current-project/${localPath}`,
+      debugRef.current,
+    );
+    if (!currentProjectResponse.ok) {
+      throw new Error(
+        `Could not set the local project (${currentProjectResponse.status}).`,
+      );
+    }
+
+    if (localPath !== metadata?.local_path) onSelectSource(localPath);
+    onEdit();
+  };
+
+  const handleEdit = async () => {
+    if (editing) {
+      onEdit();
+      return;
+    }
+
+    const localPath = getExistingLocalPath();
+    if (!localPath) {
+      setCreateLocalProjectOpen(true);
+      return;
+    }
+
+    try {
+      await enableEditing(localPath);
+    } catch (error) {
+      console.error("Could not enable editing for this resource:", error);
+      enqueueSnackbar(
+        `${doI18n("pages:content:could_not_copy_repo", i18nRef.current)}: ${error instanceof Error ? error.message : String(error)}`,
+        { variant: "error" },
+      );
+    }
+  };
+
+  const createLocalProject = async () => {
+    setCreatingLocalProject(true);
+    let incompleteCopyPath;
+    try {
+      const sourcePath = metadata?.local_path;
+      const projectName = sourcePath?.split("/").at(-1);
+      if (!sourcePath || !projectName) {
+        throw new Error("Cannot determine the resource path to copy.");
+      }
+
+      const localPath = `_local_/_local_/${projectName}`;
+      const copyResponse = await postEmpty(
+        `/api/git/copy/${sourcePath}?target_path=${encodeURIComponent(localPath)}&add_ignore`,
+        debugRef.current,
+      );
+      if (!copyResponse.ok) {
+        throw new Error(
+          `Could not create a local copy (${copyResponse.status}).`,
+        );
+      }
+      incompleteCopyPath = localPath;
+
+      const downloadRemote = sourcePath.split("/").includes("_sideloaded_")
+        ? "sideloaded"
+        : "downloaded";
+      const remoteResponse = await postEmpty(
+        `/api/git/remote/add/${localPath}?remote_name=${downloadRemote}&remote_url=${encodeURIComponent(sourcePath)}`,
+        debugRef.current,
+      );
+      if (!remoteResponse.ok) {
+        throw new Error(
+          `Could not configure the local copy remote (${remoteResponse.status}).`,
+        );
+      }
+
+      const updatesPath = `_local_/_updates_/${projectName}`;
+      const updatesResponse = await postEmpty(
+        `/api/git/remote/add/${localPath}?remote_name=updates&remote_url=${encodeURIComponent(updatesPath)}`,
+        debugRef.current,
+      );
+      if (!updatesResponse.ok) {
+        throw new Error(
+          `Could not configure the updates remote (${updatesResponse.status}).`,
+        );
+      }
+
+      const summaryLoaded = await onMetadataSaved(localPath);
+      if (!summaryLoaded) {
+        throw new Error("Could not load the local copy metadata.");
+      }
+      incompleteCopyPath = undefined;
+
+      await enableEditing(localPath);
+      setCreateLocalProjectOpen(false);
+    } catch (error) {
+      if (incompleteCopyPath) {
+        try {
+          const cleanupResponse = await postEmpty(
+            `/api/git/delete/${incompleteCopyPath}`,
+            debugRef.current,
+          );
+          if (!cleanupResponse.ok) {
+            console.error(
+              "Could not remove the incomplete local copy:",
+              cleanupResponse.status,
+            );
+          }
+        } catch (cleanupError) {
+          console.error(
+            "Could not remove the incomplete local copy:",
+            cleanupError,
+          );
+        }
+      }
+      console.error("Could not create an editable local project:", error);
+      enqueueSnackbar(
+        `${doI18n("pages:content:could_not_copy_repo", i18nRef.current)}: ${error instanceof Error ? error.message : String(error)}`,
+        { variant: "error" },
+      );
+    } finally {
+      setCreatingLocalProject(false);
+    }
+  };
 
   const clientInterfaces = useClientInterfaces();
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
@@ -141,8 +227,9 @@ export default function ToolbarResourceSelected({
         <EditButton
           key="edit"
           editing={editing}
-          onEdit={onEdit}
+          onEdit={handleEdit}
           metadata={metadata}
+          disabled={!isEditorTile}
         />,
         <ArrowMenu
           key="arrow"
@@ -150,7 +237,7 @@ export default function ToolbarResourceSelected({
           selected={hasLocalPath ? "local" : "downloaded"}
           downloadedPath={downloadedPath}
           localPath={localCopyPath}
-          isSelectable={selectableSource}
+          isSelectable={(path) => (summaries?.[path] ? path : null)}
           onSelect={onSelectSource}
         />,
         <SaveButton key="save" unsavedChanges={unsavedChanges} />,
@@ -219,24 +306,6 @@ export default function ToolbarResourceSelected({
     },
   ].filter(Boolean);
 
-  useLayoutEffect(() => {
-    if (!active || !toolbarRef.current) return;
-    const observer = new ResizeObserver(([entry]) => {
-      setAvailableWidth(entry.contentRect.width);
-    });
-    observer.observe(toolbarRef.current);
-    return () => observer.disconnect();
-  }, [active]);
-
-  const visibleCount =
-    availableWidth === null
-      ? groups.length
-      : countVisibleGroups(groups, availableWidth);
-  const visibleGroups = groups.slice(0, visibleCount);
-  const hiddenGroups = groups.slice(visibleCount);
-  const hasVisibleGroups = visibleGroups.length > 0;
-  const hasHiddenGroups = hiddenGroups.length > 0;
-
   return (
     <Box
       sx={{
@@ -275,45 +344,16 @@ export default function ToolbarResourceSelected({
           </Typography>
         </Tooltip>
       </Toolbar>
-      {active && (
-        <Toolbar
-          ref={toolbarRef}
-          disableGutters
-          sx={{
-            height: 40,
-            minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[100],
-            px: 1,
-            borderBottom: `2px solid ${theme.palette.secondary.main}`,
-          }}
-        >
-          {visibleGroups.map((group) => (
-            <ToolbarGroup
-              key={group.key}
-              group={group}
-              showDivider={group.divider}
-            />
-          ))}
-
-          {hasHiddenGroups && (
-            <>
-              {hasVisibleGroups && <ToolbarDivider />}
-              <OverflowButton
-                overflowMenu={overflowMenu}
-                setOverflowMenu={setOverflowMenu}
-              >
-                {hiddenGroups.map((group, index) => (
-                  <ToolbarGroup
-                    key={group.key}
-                    group={group}
-                    showDivider={group.divider && index > 0}
-                  />
-                ))}
-              </OverflowButton>
-            </>
-          )}
-        </Toolbar>
-      )}
+      <ResponsiveToolbarGroups groups={groups} active={active} />
+      <DialogCreateLocalProject
+        open={createLocalProjectOpen}
+        projectName={metadata?.name ?? metadata?.local_path}
+        onClose={() => {
+          if (!creatingLocalProject) setCreateLocalProjectOpen(false);
+        }}
+        onConfirm={createLocalProject}
+        isLoading={creatingLocalProject}
+      />
       {!active && unsavedChanges && (
         <Toolbar
           disableGutters

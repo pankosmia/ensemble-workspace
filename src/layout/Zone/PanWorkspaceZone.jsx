@@ -189,6 +189,10 @@ export default function PanWorkspaceZone({
                           editingTile?.zoneId === zoneID &&
                           editingTile?.tileId === tile.id
                         }
+                        isEditorTile={
+                          layout?.editor === zoneID &&
+                          zone.tiles[0]?.id === tile.id
+                        }
                         onEdit={() => {
                           if (
                             editingTile?.zoneId === zoneID &&
@@ -196,17 +200,16 @@ export default function PanWorkspaceZone({
                           ) {
                             setEditingTile(null);
                           } else {
-                            setEditorZone(zoneID);
                             setEditingTile({ zoneId: zoneID, tileId: tile.id });
                           }
                         }}
                         onMetadataSaved={onMetadataSaved}
-                        hasSummary={(path) => Boolean(summaries[path])}
                         onSelectSource={(path) => switchTileSource(tile, path)}
                         metadata={{
                           ...summaries[tile.src],
                           local_path: tile.src,
                         }}
+                        summaries={summaries}
                       />
                     ) : (
                       <ToolbarResourceNotSelected

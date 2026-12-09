@@ -52,6 +52,7 @@ export default function PanWorkspaceManager({
         ...prev,
         [updated]: newSummary.json,
       }));
+      return true;
     } else {
       enqueueSnackbar(
         doI18n(
@@ -60,6 +61,7 @@ export default function PanWorkspaceManager({
         ).replace("{path}", updated),
         { variant: "error" },
       );
+      return false;
     }
   };
   const updateZone = (id, newZoneData) => {

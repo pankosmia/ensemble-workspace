@@ -7,11 +7,7 @@ import ExportButton from "./Icons/ExportButton";
 import VersionManagerButton from "./Icons/VersionManagerButton";
 import AboutButton from "./Icons/AboutButton";
 import BookButton from "./Icons/BookButton";
-import { useState, useEffect, useContext } from "react";
-import { enqueueSnackbar } from "notistack";
-import { postEmpty } from "pankosmia-lib/http";
-import { doI18n } from "pankosmia-lib/i18n";
-import { debugContext, i18nContext } from "pankosmia-rcl";
+import { useState, useEffect } from "react";
 import {
   useClients,
   useClientInterfaces,
@@ -23,8 +19,11 @@ import {
   isLocalResourcePath,
 } from "./getResourceSourcePaths";
 import DialogCreateLocalProject from "./DialogCreateLocalProject";
+import useEditableLocalProject from "./useEditableLocalProject";
 
 export default function ToolbarResourceSelected({
+  modified,
+  setModified,
   metadata,
   active,
   editing,
@@ -35,9 +34,6 @@ export default function ToolbarResourceSelected({
   onSelectSource,
 }) {
   const theme = useTheme();
-  const { debugRef } = useContext(debugContext);
-  const { i18nRef } = useContext(i18nContext);
-  const [unsavedChanges, setUnsavedChanges] = useState(true);
   const title = metadata?.name;
   const clients = useClients();
   const gitRemotes = useGitRemotes(metadata?.local_path);
@@ -60,145 +56,27 @@ export default function ToolbarResourceSelected({
   const [openMenuBook, setOpenMenuBook] = useState(false);
   const [openExportMenu, setOpenExportMenu] = useState(false);
   const [openPreviewText, setOpenPreviewText] = useState(false);
-  const [createLocalProjectOpen, setCreateLocalProjectOpen] = useState(false);
-  const [creatingLocalProject, setCreatingLocalProject] = useState(false);
   const flavorPrintButton = metadata?.flavor === "textTranslation";
 
   useEffect(() => {
     setOpenMenuBook(false);
   }, [metadata?.local_path, metadata?.flavor]);
 
-  const getExistingLocalPath = () => {
-    const projectName = metadata?.local_path?.split("/").at(-1);
-    return (
-      localCopyPath ??
-      (projectName && summaries?.[`_local_/_local_/${projectName}`]
-        ? `_local_/_local_/${projectName}`
-        : undefined)
-    );
-  };
-
-  const enableEditing = async (localPath) => {
-    const currentProjectResponse = await postEmpty(
-      `/api/app-state/current-project/${localPath}`,
-      debugRef.current,
-    );
-    if (!currentProjectResponse.ok) {
-      throw new Error(
-        `Could not set the local project (${currentProjectResponse.status}).`,
-      );
-    }
-
-    if (localPath !== metadata?.local_path) onSelectSource(localPath);
-    onEdit();
-  };
-
-  const handleEdit = async () => {
-    if (editing) {
-      onEdit();
-      return;
-    }
-
-    const localPath = getExistingLocalPath();
-    if (!localPath) {
-      setCreateLocalProjectOpen(true);
-      return;
-    }
-
-    try {
-      await enableEditing(localPath);
-    } catch (error) {
-      console.error("Could not enable editing for this resource:", error);
-      enqueueSnackbar(
-        `${doI18n("pages:content:could_not_copy_repo", i18nRef.current)}: ${error instanceof Error ? error.message : String(error)}`,
-        { variant: "error" },
-      );
-    }
-  };
-
-  const createLocalProject = async () => {
-    setCreatingLocalProject(true);
-    let incompleteCopyPath;
-    try {
-      const sourcePath = metadata?.local_path;
-      const projectName = sourcePath?.split("/").at(-1);
-      if (!sourcePath || !projectName) {
-        throw new Error("Cannot determine the resource path to copy.");
-      }
-
-      const localPath = `_local_/_local_/${projectName}`;
-      const copyResponse = await postEmpty(
-        `/api/git/copy/${sourcePath}?target_path=${encodeURIComponent(localPath)}&add_ignore`,
-        debugRef.current,
-      );
-      if (!copyResponse.ok) {
-        throw new Error(
-          `Could not create a local copy (${copyResponse.status}).`,
-        );
-      }
-      incompleteCopyPath = localPath;
-
-      const downloadRemote = sourcePath.split("/").includes("_sideloaded_")
-        ? "sideloaded"
-        : "downloaded";
-      const remoteResponse = await postEmpty(
-        `/api/git/remote/add/${localPath}?remote_name=${downloadRemote}&remote_url=${encodeURIComponent(sourcePath)}`,
-        debugRef.current,
-      );
-      if (!remoteResponse.ok) {
-        throw new Error(
-          `Could not configure the local copy remote (${remoteResponse.status}).`,
-        );
-      }
-
-      const updatesPath = `_local_/_updates_/${projectName}`;
-      const updatesResponse = await postEmpty(
-        `/api/git/remote/add/${localPath}?remote_name=updates&remote_url=${encodeURIComponent(updatesPath)}`,
-        debugRef.current,
-      );
-      if (!updatesResponse.ok) {
-        throw new Error(
-          `Could not configure the updates remote (${updatesResponse.status}).`,
-        );
-      }
-
-      const summaryLoaded = await onMetadataSaved(localPath);
-      if (!summaryLoaded) {
-        throw new Error("Could not load the local copy metadata.");
-      }
-      incompleteCopyPath = undefined;
-
-      await enableEditing(localPath);
-      setCreateLocalProjectOpen(false);
-    } catch (error) {
-      if (incompleteCopyPath) {
-        try {
-          const cleanupResponse = await postEmpty(
-            `/api/git/delete/${incompleteCopyPath}`,
-            debugRef.current,
-          );
-          if (!cleanupResponse.ok) {
-            console.error(
-              "Could not remove the incomplete local copy:",
-              cleanupResponse.status,
-            );
-          }
-        } catch (cleanupError) {
-          console.error(
-            "Could not remove the incomplete local copy:",
-            cleanupError,
-          );
-        }
-      }
-      console.error("Could not create an editable local project:", error);
-      enqueueSnackbar(
-        `${doI18n("pages:content:could_not_copy_repo", i18nRef.current)}: ${error instanceof Error ? error.message : String(error)}`,
-        { variant: "error" },
-      );
-    } finally {
-      setCreatingLocalProject(false);
-    }
-  };
+  const {
+    dialogOpen,
+    isCreating,
+    handleEdit,
+    createLocalProject,
+    closeDialog,
+  } = useEditableLocalProject({
+    metadata,
+    editing,
+    localCopyPath,
+    summaries,
+    onSelectSource,
+    onEdit,
+    onMetadataSaved,
+  });
 
   const clientInterfaces = useClientInterfaces();
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
@@ -240,7 +118,7 @@ export default function ToolbarResourceSelected({
           isSelectable={(path) => (summaries?.[path] ? path : null)}
           onSelect={onSelectSource}
         />,
-        <SaveButton key="save" unsavedChanges={unsavedChanges} />,
+        <SaveButton key="save" unsavedChanges={modified} />,
       ],
     },
     {
@@ -346,15 +224,13 @@ export default function ToolbarResourceSelected({
       </Toolbar>
       <ResponsiveToolbarGroups groups={groups} active={active} />
       <DialogCreateLocalProject
-        open={createLocalProjectOpen}
+        open={dialogOpen}
         projectName={metadata?.name ?? metadata?.local_path}
-        onClose={() => {
-          if (!creatingLocalProject) setCreateLocalProjectOpen(false);
-        }}
+        onClose={closeDialog}
         onConfirm={createLocalProject}
-        isLoading={creatingLocalProject}
+        isLoading={isCreating}
       />
-      {!active && unsavedChanges && (
+      {!active && modified && (
         <Toolbar
           disableGutters
           sx={{

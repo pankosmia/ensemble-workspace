@@ -122,6 +122,14 @@
     "metadata_summary_reload_error": {
       "en": "Metadata saved, but the summary for {path} could not be reloaded.",
       "fr": "Métadonnées enregistrées, mais le résumé de {path} n'a pas pu être rechargé."
+    },
+    "create_editable_copy": {
+      "en": "Create editable copy?",
+      "fr": "Créer une copie modifiable ?"
+    },
+    "duplicate_project": {
+      "en": "{document_name}will be duplicated as a new project you can edit.",
+      "fr": "Dupliquer le projet"
     }
   }
 }

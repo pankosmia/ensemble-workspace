@@ -48,7 +48,7 @@ export default function PanWorkspaceZone({
   onRemoveZone,
   onUpdateZone,
   setEditorZone,
-  setModified,
+  //setModified,
   activeZoneId,
   setActiveZoneId,
   editingTile,
@@ -63,7 +63,8 @@ export default function PanWorkspaceZone({
 
   const [tileUi, setTileUi] = useState(null);
   const [activeTileId, setActiveTileId] = useState(zone.tiles[0].id);
-
+  const [modified, setModified] = useState(false);
+  console.log("🚀 ~ PanWorkspaceZone ~ modified:", modified);
   const orderedTiles = useMemo(() => {
     const order = zone.order ?? zone.tiles.map((t) => t.id);
     const byId = new Map(zone.tiles.map((t) => [t.id, t]));
@@ -152,6 +153,7 @@ export default function PanWorkspaceZone({
       >
         {tileUi &&
           visibleTiles.flatMap((tile, index) => {
+            const active = activeZoneId === zoneID && activeTileId === tile.id;
             return [
               index > 0 && (
                 <Separator key={`sep-${tile.id}`} className="tiles-separator" />
@@ -182,9 +184,11 @@ export default function PanWorkspaceZone({
                     data-workspace-tile-id={tile.id}
                     onPointerDownCapture={() => setActiveTileId(tile.id)}
                   >
-                    {activeZoneId === zoneID && activeTileId === tile.id ? (
+                    {active || modified ? (
                       <ToolbarResourceSelected
-                        active
+                        modified={modified}
+                        setModified={setModified}
+                        active={active}
                         editing={
                           editingTile?.zoneId === zoneID &&
                           editingTile?.tileId === tile.id
@@ -239,6 +243,7 @@ export default function PanWorkspaceZone({
                       >
                         <PanWorkspaceTile
                           product={product}
+                          modified={modified}
                           setModified={setModified}
                           metadata={{
                             ...summaries[tile.src],

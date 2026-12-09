@@ -1,5 +1,11 @@
 import { Typography } from "@mui/material";
-import { PanBasicDialog, PanDialogActionsArray } from "pankosmia-rcl";
+import {
+  PanBasicDialog,
+  PanDialogActionsArray,
+  i18nContext,
+} from "pankosmia-rcl";
+import { doI18n } from "pankosmia-lib/i18n";
+import { useContext } from "react";
 
 export default function DialogCreateLocalProject({
   open,
@@ -8,22 +14,32 @@ export default function DialogCreateLocalProject({
   onConfirm,
   isLoading = false,
 }) {
+  const { i18nRef } = useContext(i18nContext);
   return (
     <PanBasicDialog
-      titleLabel="Create editable copy?"
+      titleLabel={doI18n(
+        "pages:ensemble-workspace:create_editable_copy",
+        i18nRef.current,
+      )}
       isOpen={open}
       closeFn={onClose}
       actionsButtonArray={PanDialogActionsArray({
-        actionLabel: "Create",
+        actionLabel: doI18n(
+          "pages:ensemble-workspace:create_editable_copy",
+          i18nRef.current,
+        ),
         closeFn: onClose,
-        closeLabel: "Cancel",
+        closeLabel: doI18n("pages:ensemble-workspace:cancel", i18nRef.current),
         closeOnAction: false,
         isDisabled: isLoading,
         actionFn: onConfirm,
       })}
     >
       <Typography variant="body1">
-        {`${projectName} will be duplicated as a local project you can edit.`}
+        {doI18n(
+          "pages:ensemble-workspace:duplicate_project",
+          i18nRef.current,
+        ).replace("{document_name}", projectName)}
       </Typography>
     </PanBasicDialog>
   );

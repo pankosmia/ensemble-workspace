@@ -1,6 +1,5 @@
-import { currentProjectContext, i18nContext } from "pankosmia-rcl";
+import { i18nContext } from "pankosmia-rcl";
 import PanWorkspaceManager from "../layout/PanWorkspaceManager";
-import config from "../layout/jsonV1.json";
 import AdvancedAppBar from "../layout/Navigation/AppBar/AdvancedAppBar";
 import { useContext, useState, useEffect } from "react";
 import { getJson, postEmpty } from "pankosmia-lib/http";
@@ -13,10 +12,13 @@ import jsonV1 from "../layout/jsonV1.json";
 function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
-  const { currentProjectRef } = useContext(currentProjectContext);
   const { i18nRef } = useContext(i18nContext);
 
   const [currentLayout, setCurrentLayout] = useState(jsonV1);
+  const editorZone = currentLayout.zones.find(
+    (zone) => zone.id === currentLayout.layout.editor,
+  );
+  const editorResourcePath = editorZone?.tiles[0]?.src;
   // const [storageId, setStorageId] = useState(null);
   // import("../../storage_id.json").then((r) => setStorageId(r.default.id));
 
@@ -34,53 +36,55 @@ function App() {
   // }, [storageId]);
 
   useEffect(() => {
-    async function currentProjetInit() {
-      let indexEditor = jsonV1.layout.editor;
-      let z = jsonV1.zones.find((z) => z.id === indexEditor);
-      await postEmpty(`/api/app-state/current-project/${z.tiles[0].src}`);
-    }
-    currentProjetInit();
-  }, []);
-  useEffect(() => {
-    async function getSummary() {
-      let indexEditor = jsonV1.layout.editor;
-      let z = jsonV1.zones.find((z) => z.id === indexEditor);
-      if (
-        currentProjectRef.current &&
-        `${currentProjectRef.current.source}/${currentProjectRef.current.organization}/${currentProjectRef.current.project}` ===
-          z.tiles[0].src
-      ) {
-        const projectPath = `${currentProjectRef.current.source}/${currentProjectRef.current.organization}/${currentProjectRef.current.project}`;
-        const fullMetadataResponse = await getJson(
-          `/api/burrito/metadata/summary/${projectPath}`,
+    let cancelled = false;
+    async function loadEditorResource() {
+      if (!editorResourcePath) {
+        setCurrentBurrito(null);
+        return;
+      }
+
+      setCurrentBurrito(null);
+      try {
+        const projectResponse = await postEmpty(
+          `/api/app-state/current-project/${editorResourcePath}`,
         );
-        if (fullMetadataResponse.ok) {
-          const entry = fullMetadataResponse.json;
-          setCurrentBurrito([projectPath, entry]);
-        } else {
+        if (!projectResponse.ok) {
+          throw new Error(
+            `Could not set the editor project (${projectResponse.status}).`,
+          );
+        }
+
+        const summaryResponse = await getJson(
+          `/api/burrito/metadata/summary/${editorResourcePath}`,
+        );
+        if (!summaryResponse.ok) {
+          throw new Error(
+            `Could not load editor metadata (${summaryResponse.status}).`,
+          );
+        }
+        if (!cancelled) {
+          setCurrentBurrito([editorResourcePath, summaryResponse.json]);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error("Could not load the editor resource:", error);
           enqueueSnackbar(
-            `${doI18n("pages:core-contenthandler_juxta:error", i18nRef.current)}:  ${responsePost.error.reason} ${fullMetadataResponse.status}`,
+            `${doI18n("pages:core-contenthandler_juxta:error", i18nRef.current)}: ${error instanceof Error ? error.message : String(error)}`,
             { variant: "error" },
           );
         }
       }
     }
 
-    getSummary();
-  }, [currentProjectRef.current]);
+    loadEditorResource();
+    return () => {
+      cancelled = true;
+    };
+  }, [editorResourcePath, i18nRef]);
   const metadata = currentBurrito && {
     local_path: currentBurrito[0],
     ...currentBurrito[1],
   };
-
-  //setCurrentProject
-  useEffect(() => {
-    async function setCurrentProject() {
-      const src = config.zones[config.layout.editor].tiles[0].src;
-      await postEmpty(`/api/app-state/current-project/${src}`);
-    }
-    setCurrentProject();
-  }, []);
 
   return (
     <Box sx={{ height: "100dvh", display: "flex", flexDirection: "column" }}>

@@ -30,9 +30,12 @@ export default function PanWorkspaceZone({
   layout,
   onRemoveZone,
   onUpdateZone,
+  setEditorResource,
   setModified,
   activeZoneId,
   setActiveZoneId,
+  editingTile,
+  setEditingTile,
   onMetadataSaved,
 }) {
   const { bcvRef } = useContext(bcvContext);
@@ -80,6 +83,21 @@ export default function PanWorkspaceZone({
     setTileUi([...zone.tiles]);
   }, [zone]);
 
+  useEffect(() => {
+    if (editingTile?.zoneId === zoneID) {
+      setActiveTileId(editingTile.tileId);
+    }
+  }, [editingTile, zoneID]);
+
+  // the paired resource is derived from the path, only src changes
+  const switchTileSource = (tile, path) => {
+    onUpdateZone(zoneID, {
+      tiles: zone.tiles.map((t) =>
+        t.id === tile.id ? { ...t, src: path } : t,
+      ),
+    });
+  };
+
   const displayMode =
     zone.displayMode ?? (zone.orientation === "vertical" ? "Rows" : "Columns");
   const isRows = displayMode === "Rows";
@@ -88,7 +106,6 @@ export default function PanWorkspaceZone({
     displayMode === "Tabs"
       ? orderedTiles.filter((t) => t.id === activeTileId)
       : orderedTiles;
-
   return (
     <div
       style={{
@@ -100,12 +117,31 @@ export default function PanWorkspaceZone({
         display: "flex",
         flexDirection: "column",
       }}
-      onPointerDownCapture={() => setActiveZoneId(zoneID)}
+      onPointerDownCapture={(event) => {
+        setActiveZoneId(zoneID);
+        const clickedTile = event.target.closest("[data-workspace-tile-id]");
+        if (
+          clickedTile &&
+          (clickedTile.dataset.workspaceZoneId !==
+            String(editingTile?.zoneId) ||
+            clickedTile.dataset.workspaceTileId !== String(editingTile?.tileId))
+        ) {
+          setEditingTile(null);
+        }
+      }}
     >
       {displayMode === "Tabs" && tileUi && (
         <Tabs
           value={activeTileId}
-          onChange={(_, value) => setActiveTileId(value)}
+          onChange={(_, value) => {
+            setActiveTileId(value);
+            if (
+              editingTile &&
+              (editingTile.zoneId !== zoneID || editingTile.tileId !== value)
+            ) {
+              setEditingTile(null);
+            }
+          }}
           variant="scrollable"
           sx={{
             minHeight: 36,
@@ -151,11 +187,27 @@ export default function PanWorkspaceZone({
                 <PanWorkspaceTileFrame
                   tile={tile}
                   summary={summaries[tile.src]}
+                  summaries={summaries}
                   isSelected={
                     activeZoneId === zoneID && activeTileId === tile.id
                   }
                   isLast={index === visibleTiles.length - 1}
-                  isEditor={isEditorZone}
+                  isEditor={isEditorZone && tile.id === zone.tiles[0]?.id}
+                  editing={
+                    editingTile?.zoneId === zoneID &&
+                    editingTile?.tileId === tile.id
+                  }
+                  onEdit={() => {
+                    if (
+                      editingTile?.zoneId === zoneID &&
+                      editingTile?.tileId === tile.id
+                    ) {
+                      setEditingTile(null);
+                    } else {
+                      setEditorResource(zoneID, tile.id);
+                    }
+                  }}
+                  onSelectSource={(path) => switchTileSource(tile, path)}
                   onSelect={() => setActiveTileId(tile.id)}
                   onModifiedChange={handleTileModifiedChange}
                   onMetadataSaved={onMetadataSaved}

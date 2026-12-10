@@ -27,6 +27,13 @@ export default function PanWorkspaceManager({
   const initLayout = currentLayout.layout.init;
 
   const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
+  const [editingTile, setEditingTile] = useState(() => {
+    const editorZone = currentLayout.zones.find(
+      (zone) => zone.id === currentLayout.layout.editor,
+    );
+    const firstTile = editorZone?.tiles[0];
+    return firstTile ? { zoneId: editorZone.id, tileId: firstTile.id } : null;
+  });
   // Only reset the active zone when the editor actually changes,
   // not on every layout edit (otherwise changing displayMode would reset it)
   useEffect(() => {
@@ -45,6 +52,7 @@ export default function PanWorkspaceManager({
         ...prev,
         [updated]: newSummary.json,
       }));
+      return true;
     } else {
       enqueueSnackbar(
         doI18n(
@@ -53,6 +61,7 @@ export default function PanWorkspaceManager({
         ).replace("{path}", updated),
         { variant: "error" },
       );
+      return false;
     }
   };
   const updateZone = (id, newZoneData) => {
@@ -62,6 +71,67 @@ export default function PanWorkspaceManager({
         zone.id === id ? { ...zone, ...newZoneData } : zone,
       ),
     }));
+  };
+
+  const setEditorResource = (zoneId, tileId) => {
+    const editorZone = currentLayout.zones.find(
+      (zone) => zone.id === currentLayout.layout.editor,
+    );
+    const editorTile = editorZone?.tiles[0];
+    if (!editorZone || !editorTile) {
+      throw new Error("Could not find the editor tile.");
+    }
+
+    setCurrentLayout((prev) => {
+      const previousEditorZone = prev.zones.find(
+        (zone) => zone.id === prev.layout.editor,
+      );
+      const previousEditorTile = previousEditorZone?.tiles[0];
+      const selectedZone = prev.zones.find((zone) => zone.id === zoneId);
+      const selectedTile = selectedZone?.tiles.find(
+        (tile) => tile.id === tileId,
+      );
+      if (!previousEditorZone || !previousEditorTile || !selectedTile) {
+        throw new Error("Could not find the selected or editor tile.");
+      }
+
+      if (
+        previousEditorZone.id === zoneId &&
+        previousEditorTile.id === tileId
+      ) {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        zones: prev.zones.map((zone) => {
+          if (
+            zone.id !== previousEditorZone.id &&
+            zone.id !== selectedZone.id
+          ) {
+            return zone;
+          }
+
+          return {
+            ...zone,
+            tiles: zone.tiles.map((tile) => {
+              if (
+                zone.id === previousEditorZone.id &&
+                tile.id === previousEditorTile.id
+              ) {
+                return { ...tile, src: selectedTile.src };
+              }
+              if (zone.id === selectedZone.id && tile.id === tileId) {
+                return { ...tile, src: previousEditorTile.src };
+              }
+              return tile;
+            }),
+          };
+        }),
+      };
+    });
+    setEditingTile({ zoneId: editorZone.id, tileId: editorTile.id });
+    setActiveZoneId(editorZone.id);
   };
 
   const removeZone = (id) => {
@@ -157,7 +227,10 @@ export default function PanWorkspaceManager({
                               removeZone={removeZone}
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
+                              editingTile={editingTile}
+                              setEditingTile={setEditingTile}
                               updateZone={updateZone}
+                              setEditorResource={setEditorResource}
                               setModified={setModified}
                               modified={modified}
                               onMetadataSaved={handleMetadataSaved}
@@ -174,7 +247,10 @@ export default function PanWorkspaceManager({
                               removeZone={removeZone}
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
+                              editingTile={editingTile}
+                              setEditingTile={setEditingTile}
                               updateZone={updateZone}
+                              setEditorResource={setEditorResource}
                               setModified={setModified}
                               modified={modified}
                               onMetadataSaved={handleMetadataSaved}
@@ -200,8 +276,11 @@ export default function PanWorkspaceManager({
                     layout={currentLayout.layout}
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}
+                    editingTile={editingTile}
+                    setEditingTile={setEditingTile}
                     removeZone={removeZone}
                     updateZone={updateZone}
+                    setEditorResource={setEditorResource}
                     setModified={setModified}
                     modified={modified}
                     onMetadataSaved={handleMetadataSaved}
@@ -218,7 +297,10 @@ export default function PanWorkspaceManager({
                     removeZone={removeZone}
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}
+                    editingTile={editingTile}
+                    setEditingTile={setEditingTile}
                     updateZone={updateZone}
+                    setEditorResource={setEditorResource}
                     setModified={setModified}
                     modified={modified}
                     onMetadataSaved={handleMetadataSaved}

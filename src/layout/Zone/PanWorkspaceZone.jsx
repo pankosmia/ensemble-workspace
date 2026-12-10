@@ -35,7 +35,6 @@ export default function PanWorkspaceZone({
   activeZoneId,
   setActiveZoneId,
   editingTile,
-  setEditingTile,
   onMetadataSaved,
 }) {
   const { bcvRef } = useContext(bcvContext);
@@ -117,31 +116,12 @@ export default function PanWorkspaceZone({
         display: "flex",
         flexDirection: "column",
       }}
-      onPointerDownCapture={(event) => {
-        setActiveZoneId(zoneID);
-        const clickedTile = event.target.closest("[data-workspace-tile-id]");
-        if (
-          clickedTile &&
-          (clickedTile.dataset.workspaceZoneId !==
-            String(editingTile?.zoneId) ||
-            clickedTile.dataset.workspaceTileId !== String(editingTile?.tileId))
-        ) {
-          setEditingTile(null);
-        }
-      }}
+      onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
       {displayMode === "Tabs" && tileUi && (
         <Tabs
           value={activeTileId}
-          onChange={(_, value) => {
-            setActiveTileId(value);
-            if (
-              editingTile &&
-              (editingTile.zoneId !== zoneID || editingTile.tileId !== value)
-            ) {
-              setEditingTile(null);
-            }
-          }}
+          onChange={(_, value) => setActiveTileId(value)}
           variant="scrollable"
           sx={{
             minHeight: 36,
@@ -197,16 +177,7 @@ export default function PanWorkspaceZone({
                     editingTile?.zoneId === zoneID &&
                     editingTile?.tileId === tile.id
                   }
-                  onEdit={() => {
-                    if (
-                      editingTile?.zoneId === zoneID &&
-                      editingTile?.tileId === tile.id
-                    ) {
-                      setEditingTile(null);
-                    } else {
-                      setEditorResource(zoneID, tile.id);
-                    }
-                  }}
+                  onEdit={() => setEditorResource(zoneID, tile.id)}
                   onSelectSource={(path) => switchTileSource(tile, path)}
                   onSelect={() => setActiveTileId(tile.id)}
                   onModifiedChange={handleTileModifiedChange}

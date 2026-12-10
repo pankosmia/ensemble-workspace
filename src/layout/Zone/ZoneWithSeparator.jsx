@@ -18,7 +18,6 @@ export default function ZoneWithSeparator({
   activeZoneId,
   setActiveZoneId,
   editingTile,
-  setEditingTile,
   onMetadataSaved,
 }) {
   const theme = useTheme();
@@ -67,7 +66,6 @@ export default function ZoneWithSeparator({
           activeZoneId={activeZoneId}
           setActiveZoneId={setActiveZoneId}
           editingTile={editingTile}
-          setEditingTile={setEditingTile}
           onMetadataSaved={onMetadataSaved}
         />
       </Panel>

@@ -228,7 +228,6 @@ export default function PanWorkspaceManager({
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
                               editingTile={editingTile}
-                              setEditingTile={setEditingTile}
                               updateZone={updateZone}
                               setEditorResource={setEditorResource}
                               setModified={setModified}
@@ -248,7 +247,6 @@ export default function PanWorkspaceManager({
                               activeZoneId={activeZoneId}
                               setActiveZoneId={setActiveZoneId}
                               editingTile={editingTile}
-                              setEditingTile={setEditingTile}
                               updateZone={updateZone}
                               setEditorResource={setEditorResource}
                               setModified={setModified}
@@ -277,7 +275,6 @@ export default function PanWorkspaceManager({
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}
                     editingTile={editingTile}
-                    setEditingTile={setEditingTile}
                     removeZone={removeZone}
                     updateZone={updateZone}
                     setEditorResource={setEditorResource}
@@ -298,7 +295,6 @@ export default function PanWorkspaceManager({
                     activeZoneId={activeZoneId}
                     setActiveZoneId={setActiveZoneId}
                     editingTile={editingTile}
-                    setEditingTile={setEditingTile}
                     updateZone={updateZone}
                     setEditorResource={setEditorResource}
                     setModified={setModified}

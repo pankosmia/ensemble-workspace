@@ -43,7 +43,6 @@ export default function useEditableLocalProject({
 
   const handleEdit = async () => {
     if (editing) {
-      onEdit();
       return;
     }
 

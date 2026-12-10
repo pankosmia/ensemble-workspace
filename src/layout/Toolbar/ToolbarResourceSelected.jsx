@@ -7,7 +7,7 @@ import ExportButton from "./Icons/ExportButton";
 import VersionManagerButton from "./Icons/VersionManagerButton";
 import AboutButton from "./Icons/AboutButton";
 import BookButton from "./Icons/BookButton";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   useClients,
   useClientInterfaces,
@@ -31,8 +31,12 @@ export default function ToolbarResourceSelected({
   onMetadataSaved,
   summaries,
   onSelectSource,
+  unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
+  onSave, // () => Promise<boolean>; undefined for viewer tiles
 }) {
   const theme = useTheme();
+  const toolbarRef = useRef(null);
+  const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const clients = useClients();
   const gitRemotes = useGitRemotes(metadata?.local_path);
@@ -116,7 +120,12 @@ export default function ToolbarResourceSelected({
           isSelectable={(path) => (summaries?.[path] ? path : null)}
           onSelect={onSelectSource}
         />,
-        <SaveButton key="save" unsavedChanges={modified} />,
+        <SaveButton
+          key="save"
+          unsavedChanges={unsavedChanges}
+          onClick={onSave}
+          disabled={!onSave || !unsavedChanges}
+        />,
       ],
     },
     {

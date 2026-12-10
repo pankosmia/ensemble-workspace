@@ -2,8 +2,8 @@ import PanWorkspaceTileEditor from "./PanWorkspaceTileEditor";
 import PanWorkspaceTileViewer from "./PanWorskpaceTileViewer";
 
 export default function PanWorkspaceTile({
-  modified,
-  setModified,
+  editorRef,
+  onModifiedChange,
   metadata,
   bcvRef,
   debugRef,
@@ -14,8 +14,8 @@ export default function PanWorkspaceTile({
 }) {
   return isEditor ? (
     <PanWorkspaceTileEditor
-      modified={modified}
-      setModified={setModified}
+      editorRef={editorRef}
+      onModifiedChange={onModifiedChange}
       metadata={metadata}
       bcvRef={bcvRef}
       product={product}

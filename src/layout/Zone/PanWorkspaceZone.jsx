@@ -1,11 +1,8 @@
 import { Group } from "react-resizable-panels";
 import { Tabs, Tab } from "@mui/material";
-import PanWorkspaceTile from "../Tile/PanWorkspaceTile";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
-import { useEffect, useState, useContext, useMemo } from "react";
-import ToolbarResourceNotSelected from "../Toolbar/ToolbarResourceNotSelected";
-import ToolbarResourceSelected from "../Toolbar/ToolbarResourceSelected";
+import { useEffect, useState, useContext, useMemo, useCallback } from "react";
 import {
   bcvContext,
   debugContext,
@@ -14,21 +11,7 @@ import {
   productContext,
 } from "pankosmia-rcl";
 import MenuZone from "./MenuZone";
-
-// function addTile() {
-//   setTileUi((prev) => [
-//     ...prev,
-//     { name: "bla", id: prev.length + 1, src: "local" },
-//   ]);
-// }
-// function removeTile(id) {
-//   let removeIndexTile = tileUi.findIndex((e) => e.id === id);
-//   setTileUi((prev) => {
-//     let prev2 = [...prev];
-//     prev2.splice(removeIndexTile, 1);
-//     return prev2;
-//   });
-// }
+import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
 
 // CSS order: top-left, top-right, bottom-right, bottom-left
 function tileRadius(isFirst, isLast, isVertical, isTabs) {
@@ -48,7 +31,7 @@ export default function PanWorkspaceZone({
   onRemoveZone,
   onUpdateZone,
   setEditorResource,
-  //setModified,
+  setModified,
   activeZoneId,
   setActiveZoneId,
   editingTile,
@@ -63,7 +46,27 @@ export default function PanWorkspaceZone({
 
   const [tileUi, setTileUi] = useState(null);
   const [activeTileId, setActiveTileId] = useState(zone.tiles[0].id);
-  const [modified, setModified] = useState(false);
+
+  const isEditorZone = layout.editor === zoneID;
+
+  // Unsaved state of each editor tile of this zone: { [tileId]: boolean }
+  const [modifiedTiles, setModifiedTiles] = useState({});
+
+  const handleTileModifiedChange = useCallback((tileId, isModified) => {
+    setModifiedTiles((prev) =>
+      prev[tileId] === isModified ? prev : { ...prev, [tileId]: isModified },
+    );
+  }, []);
+
+  const zoneModified = Object.values(modifiedTiles).some(Boolean);
+
+  // Report to the workspace: modified if ANY editor tile has unsaved changes
+  useEffect(() => {
+    if (isEditorZone) {
+      setModified?.(zoneModified);
+    }
+  }, [isEditorZone, zoneModified, setModified]);
+
   const orderedTiles = useMemo(() => {
     const order = zone.order ?? zone.tiles.map((t) => t.id);
     const byId = new Map(zone.tiles.map((t) => [t.id, t]));
@@ -77,11 +80,7 @@ export default function PanWorkspaceZone({
   }, [zone.tiles, zone.order]);
 
   useEffect(() => {
-    async function test() {
-      let { tiles } = zone;
-      setTileUi([...tiles]);
-    }
-    test();
+    setTileUi([...zone.tiles]);
   }, [zone]);
 
   useEffect(() => {
@@ -166,115 +165,61 @@ export default function PanWorkspaceZone({
         style={{ flex: 1, minHeight: 0, width: "100%" }}
       >
         {tileUi &&
-          visibleTiles.flatMap((tile, index) => {
-            const active = activeZoneId === zoneID && activeTileId === tile.id;
-            return [
-              index > 0 && (
-                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
-              ),
-              <Panel
-                minSize={30}
-                key={tile.id}
-                id={tile.id}
-                style={{
-                  background: "white",
-                  borderRadius: tileRadius(
-                    index === 0,
-                    index === visibleTiles.length - 1,
-                    isRows,
-                    displayMode === "Tabs",
-                  ),
-                }}
-              >
-                {currentProjectRef.current && (
-                  <div
-                    style={{
-                      height: "100%",
-                      width: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                    }}
-                    data-workspace-zone-id={zoneID}
-                    data-workspace-tile-id={tile.id}
-                    onPointerDownCapture={() => setActiveTileId(tile.id)}
-                  >
-                    {active || modified ? (
-                      <ToolbarResourceSelected
-                        modified={modified}
-                        setModified={setModified}
-                        active={active}
-                        editing={
-                          editingTile?.zoneId === zoneID &&
-                          editingTile?.tileId === tile.id
-                        }
-                        onEdit={() => {
-                          if (
-                            editingTile?.zoneId === zoneID &&
-                            editingTile?.tileId === tile.id
-                          ) {
-                            setEditingTile(null);
-                          } else {
-                            setEditorResource(zoneID, tile.id);
-                          }
-                        }}
-                        onMetadataSaved={onMetadataSaved}
-                        onSelectSource={(path) => switchTileSource(tile, path)}
-                        metadata={{
-                          ...summaries[tile.src],
-                          local_path: tile.src,
-                        }}
-                        summaries={summaries}
-                      />
-                    ) : (
-                      <ToolbarResourceNotSelected
-                        metadata={{
-                          ...summaries[tile.src],
-                          local_path: tile.src,
-                        }}
-                      />
-                    )}
-                    <div
-                      className={`tile-scroll${
-                        index === visibleTiles.length - 1
-                          ? " tile-scroll--menu"
-                          : ""
-                      }`}
-                      style={{
-                        flex: 1,
-                        minHeight: 0,
-                        overflowY: "auto",
-                      }}
-                    >
-                      <div
-                        style={{
-                          paddingBottom:
-                            index === visibleTiles.length - 1 ? 34 : 0,
-                        }}
-                      >
-                        <PanWorkspaceTile
-                          product={product}
-                          modified={modified}
-                          setModified={setModified}
-                          metadata={{
-                            ...summaries[tile.src],
-                            local_path: tile.src,
-                          }}
-                          bcvRef={bcvRef}
-                          debugRef={debugRef}
-                          i18nRef={i18nRef}
-                          currentProjectRef={currentProjectRef}
-                          isEditor={
-                            editingTile?.zoneId === zoneID &&
-                            editingTile?.tileId === tile.id
-                          }
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </Panel>,
-            ];
-          })}
+          visibleTiles.flatMap((tile, index) => [
+            index > 0 && (
+              <Separator key={`sep-${tile.id}`} className="tiles-separator" />
+            ),
+            <Panel
+              minSize={30}
+              key={tile.id}
+              id={tile.id}
+              style={{
+                background: "white",
+                borderRadius: tileRadius(
+                  index === 0,
+                  index === visibleTiles.length - 1,
+                  isRows,
+                  displayMode === "Tabs",
+                ),
+              }}
+            >
+              {currentProjectRef.current && (
+                <PanWorkspaceTileFrame
+                  tile={tile}
+                  summary={summaries[tile.src]}
+                  summaries={summaries}
+                  isSelected={
+                    activeZoneId === zoneID && activeTileId === tile.id
+                  }
+                  isLast={index === visibleTiles.length - 1}
+                  isEditor={isEditorZone && tile.id === zone.tiles[0]?.id}
+                  editing={
+                    editingTile?.zoneId === zoneID &&
+                    editingTile?.tileId === tile.id
+                  }
+                  onEdit={() => {
+                    if (
+                      editingTile?.zoneId === zoneID &&
+                      editingTile?.tileId === tile.id
+                    ) {
+                      setEditingTile(null);
+                    } else {
+                      setEditorResource(zoneID, tile.id);
+                    }
+                  }}
+                  onSelectSource={(path) => switchTileSource(tile, path)}
+                  onSelect={() => setActiveTileId(tile.id)}
+                  onModifiedChange={handleTileModifiedChange}
+                  onMetadataSaved={onMetadataSaved}
+                  product={product}
+                  bcvRef={bcvRef}
+                  debugRef={debugRef}
+                  i18nRef={i18nRef}
+                  currentProjectRef={currentProjectRef}
+                />
+              )}
+            </Panel>,
+          ])}
       </Group>
       {currentProjectRef.current && (
         <MenuZone

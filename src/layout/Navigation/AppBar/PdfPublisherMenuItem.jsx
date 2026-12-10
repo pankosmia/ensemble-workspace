@@ -1,9 +1,13 @@
 import { useContext, useState } from "react";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
-import { netContext, debugContext, i18nContext } from "pankosmia-rcl";
+import {
+  netContext,
+  debugContext,
+  i18nContext,
+  PanDialogInternetRequired,
+} from "pankosmia-rcl";
 import { postEmpty } from "pankosmia-lib/http";
 import { doI18n } from "pankosmia-lib/i18n";
-import PanDialogInternetRequired from "../DialogInternet";
 import NavMenuItem from "./NavMenuItem";
 import { useFirefoxInstalled } from "./hooks";
 

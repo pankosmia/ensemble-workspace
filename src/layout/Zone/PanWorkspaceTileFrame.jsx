@@ -28,6 +28,7 @@ export default function PanWorkspaceTileFrame({
 }) {
   const editorRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
+  const isEditing = isEditor && editing;
 
   const metadata = useMemo(
     () => ({ ...summary, local_path: tile.src }),
@@ -70,7 +71,7 @@ export default function PanWorkspaceTileFrame({
           summaries={summaries}
           onSelectSource={onSelectSource}
           unsavedChanges={unsavedChanges}
-          onSave={isEditor ? handleSave : undefined}
+          onSave={isEditing ? handleSave : undefined}
         />
       ) : (
         <ToolbarResourceNotSelected
@@ -97,7 +98,7 @@ export default function PanWorkspaceTileFrame({
             debugRef={debugRef}
             i18nRef={i18nRef}
             currentProjectRef={currentProjectRef}
-            isEditor={isEditor}
+            isEditor={isEditing}
           />
         </div>
       </div>

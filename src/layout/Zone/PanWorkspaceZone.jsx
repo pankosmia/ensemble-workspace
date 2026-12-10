@@ -64,7 +64,6 @@ export default function PanWorkspaceZone({
   const [tileUi, setTileUi] = useState(null);
   const [activeTileId, setActiveTileId] = useState(zone.tiles[0].id);
   const [modified, setModified] = useState(false);
-  console.log("🚀 ~ PanWorkspaceZone ~ modified:", modified);
   const orderedTiles = useMemo(() => {
     const order = zone.order ?? zone.tiles.map((t) => t.id);
     const byId = new Map(zone.tiles.map((t) => [t.id, t]));
@@ -117,9 +116,10 @@ export default function PanWorkspaceZone({
         setActiveZoneId(zoneID);
         const clickedTile = event.target.closest("[data-workspace-tile-id]");
         if (
-          !clickedTile ||
-          clickedTile.dataset.workspaceZoneId !== String(zoneID) ||
-          clickedTile.dataset.workspaceTileId !== String(editingTile?.tileId)
+          clickedTile &&
+          (clickedTile.dataset.workspaceZoneId !==
+            String(editingTile?.zoneId) ||
+            clickedTile.dataset.workspaceTileId !== String(editingTile?.tileId))
         ) {
           setEditingTile(null);
         }
@@ -128,7 +128,15 @@ export default function PanWorkspaceZone({
       {displayMode === "Tabs" && tileUi && (
         <Tabs
           value={activeTileId}
-          onChange={(_, value) => setActiveTileId(value)}
+          onChange={(_, value) => {
+            setActiveTileId(value);
+            if (
+              editingTile &&
+              (editingTile.zoneId !== zoneID || editingTile.tileId !== value)
+            ) {
+              setEditingTile(null);
+            }
+          }}
           variant="scrollable"
           sx={{
             minHeight: 36,

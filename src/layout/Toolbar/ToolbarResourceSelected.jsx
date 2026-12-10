@@ -70,10 +70,11 @@ export default function ToolbarResourceSelected({
   metadata,
   active,
   onMetadataSaved,
+  unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
+  onSave, // () => Promise<boolean>; undefined for viewer tiles
 }) {
   const theme = useTheme();
   const toolbarRef = useRef(null);
-  const [unsavedChanges, setUnsavedChanges] = useState(true);
   const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const clients = useClients();
@@ -120,7 +121,12 @@ export default function ToolbarResourceSelected({
       nodes: [
         <EditButton key="edit" />,
         <ArrowMenu key="arrow" />,
-        <SaveButton key="save" unsavedChanges={unsavedChanges} />,
+        <SaveButton
+          key="save"
+          unsavedChanges={unsavedChanges}
+          onClick={onSave}
+          disabled={!onSave || !unsavedChanges}
+        />,
       ],
     },
     {

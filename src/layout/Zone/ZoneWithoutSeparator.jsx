@@ -6,7 +6,7 @@ export default function ZoneWithoutSeparator({
   zoneID,
   removeZone,
   updateZone,
-  setEditorZone,
+  setEditorResource,
   summaries,
   layout,
   modified,
@@ -30,7 +30,7 @@ export default function ZoneWithoutSeparator({
         zoneID={zoneID}
         onRemoveZone={removeZone}
         onUpdateZone={updateZone}
-        setEditorZone={setEditorZone}
+        setEditorResource={setEditorResource}
         layout={layout}
         setModified={setModified}
         modified={modified}

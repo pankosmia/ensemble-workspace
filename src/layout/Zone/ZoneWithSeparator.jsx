@@ -11,7 +11,7 @@ export default function ZoneWithSeparator({
   orientation,
   removeZone,
   updateZone,
-  setEditorZone,
+  setEditorResource,
   summaries,
   setModified,
   modified,
@@ -60,7 +60,7 @@ export default function ZoneWithSeparator({
           summaries={summaries}
           onRemoveZone={removeZone}
           onUpdateZone={updateZone}
-          setEditorZone={setEditorZone}
+          setEditorResource={setEditorResource}
           layout={layout}
           setModified={setModified}
           modified={modified}

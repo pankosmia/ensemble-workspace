@@ -28,7 +28,6 @@ export default function ToolbarResourceSelected({
   active,
   editing,
   onEdit,
-  isEditorTile,
   onMetadataSaved,
   summaries,
   onSelectSource,
@@ -107,7 +106,6 @@ export default function ToolbarResourceSelected({
           editing={editing}
           onEdit={handleEdit}
           metadata={metadata}
-          disabled={!isEditorTile}
         />,
         <ArrowMenu
           key="arrow"

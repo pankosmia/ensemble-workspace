@@ -47,7 +47,7 @@ export default function PanWorkspaceZone({
   layout,
   onRemoveZone,
   onUpdateZone,
-  setEditorZone,
+  setEditorResource,
   //setModified,
   activeZoneId,
   setActiveZoneId,
@@ -83,6 +83,12 @@ export default function PanWorkspaceZone({
     }
     test();
   }, [zone]);
+
+  useEffect(() => {
+    if (editingTile?.zoneId === zoneID) {
+      setActiveTileId(editingTile.tileId);
+    }
+  }, [editingTile, zoneID]);
 
   // the paired resource is derived from the path, only src changes
   const switchTileSource = (tile, path) => {
@@ -201,10 +207,6 @@ export default function PanWorkspaceZone({
                           editingTile?.zoneId === zoneID &&
                           editingTile?.tileId === tile.id
                         }
-                        isEditorTile={
-                          layout?.editor === zoneID &&
-                          zone.tiles[0]?.id === tile.id
-                        }
                         onEdit={() => {
                           if (
                             editingTile?.zoneId === zoneID &&
@@ -212,7 +214,7 @@ export default function PanWorkspaceZone({
                           ) {
                             setEditingTile(null);
                           } else {
-                            setEditingTile({ zoneId: zoneID, tileId: tile.id });
+                            setEditorResource(zoneID, tile.id);
                           }
                         }}
                         onMetadataSaved={onMetadataSaved}

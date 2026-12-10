@@ -4,36 +4,43 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext, useLayoutEffect, useRef, useState } from "react";
 
-function SaveButton({ unsavedChanges }) {
+function SaveButton({ unsavedChanges = false, onClick, disabled = false }) {
   const { i18nRef } = useContext(i18nContext);
 
   return (
     <Tooltip
       title={doI18n("pages:ensemble-workspace:save_button", i18nRef.current)}
     >
-      <IconButton
-        sx={{
-          padding: "4px",
-          borderRadius: "4px",
-        }}
-      >
-        <Badge
-          invisible={!unsavedChanges}
-          color="error"
-          variant="dot"
+      {/* span: a Tooltip needs a non-disabled child to work on a disabled button */}
+      <span>
+        <IconButton
+          onClick={() => {
+            onClick?.();
+          }}
+          disabled={disabled}
           sx={{
-            transform: (theme) =>
-              theme.direction === "rtl" ? "scaleX(-1)" : "none",
+            padding: "4px",
+            borderRadius: "4px",
           }}
         >
-          <SaveOutlinedIcon
+          <Badge
+            invisible={!unsavedChanges}
+            color="error"
+            variant="dot"
             sx={{
               transform: (theme) =>
                 theme.direction === "rtl" ? "scaleX(-1)" : "none",
             }}
-          />
-        </Badge>
-      </IconButton>
+          >
+            <SaveOutlinedIcon
+              sx={{
+                transform: (theme) =>
+                  theme.direction === "rtl" ? "scaleX(-1)" : "none",
+              }}
+            />
+          </Badge>
+        </IconButton>
+      </span>
     </Tooltip>
   );
 }

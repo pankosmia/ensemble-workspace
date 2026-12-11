@@ -3,6 +3,8 @@ import { TextTranslationViewerMuncher } from "pankosmia-text_translation-muncher
 import { useContext } from "react";
 import { snippetContext, wordContext, bcvContext } from "pankosmia-rcl";
 import { Box } from "@mui/system";
+import { OBSViewerMuncher } from "pankosmia-obs-muncher";
+import OBSContext from "../Navigation/Context/obsContext";
 
 export default function PanWorkspaceTileViewer({
   metadata,
@@ -14,6 +16,7 @@ export default function PanWorkspaceTileViewer({
   const { snippet } = useContext(snippetContext);
   const { word } = useContext(wordContext);
   const { systemBcv } = useContext(bcvContext);
+  const { obs, setObs } = useContext(OBSContext);
   if (metadata) {
     if (metadata.flavor === "textTranslation") {
       return (
@@ -37,6 +40,18 @@ export default function PanWorkspaceTileViewer({
           debugRef={debugRef}
           i18nRef={i18nRef}
           currentProjectRef={currentProjectRef}
+        />
+      );
+    }
+    if (metadata.flavor === "textStories") {
+      return (
+        <OBSViewerMuncher
+          metadata={metadata}
+          bcvRef={bcvRef}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          obs={obs}
+          setObs={setObs}
         />
       );
     }

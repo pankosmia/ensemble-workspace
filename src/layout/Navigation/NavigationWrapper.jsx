@@ -11,8 +11,13 @@ import {
 } from "pankosmia-rcl";
 import { useContext, useState } from "react";
 import { TextTranslationNavigation } from "pankosmia-text_translation-muncher";
+import { ObsNavigation } from "pankosmia-obs-muncher";
+import OBSContext from "./Context/obsContext";
+
 export default function NavigationWrapper({ metadata, modified }) {
   const navigationJuxta = useJuxtaNavigationContext();
+  const { obs, setObs } = useContext(OBSContext);
+
   const { bcvRef, systemBcv } = useContext(bcvContext);
   const { debugRef } = useContext(debugContext);
   const { i18nRef } = useContext(i18nContext);
@@ -45,5 +50,8 @@ export default function NavigationWrapper({ metadata, modified }) {
         bcvRef={bcvRef}
       />
     );
+  }
+  if (metadata.flavor === "textStories") {
+    return <ObsNavigation obs={obs} setObs={setObs} />;
   }
 }

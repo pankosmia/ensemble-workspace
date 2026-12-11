@@ -72,7 +72,7 @@ export default function PanWorkspaceTileEditor({
   if (metadata.flavor === "textStories") {
     return (
       <OBSEditorMuncher
-        ref={currentProjectRef}
+        ref={editorRef}
         key={metadata.local_path}
         onModifiedChange={onModifiedChange}
         metadata={metadata}

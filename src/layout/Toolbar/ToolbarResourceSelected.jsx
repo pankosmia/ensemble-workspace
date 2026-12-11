@@ -33,10 +33,9 @@ export default function ToolbarResourceSelected({
   onSelectSource,
   unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
   onSave, // () => Promise<boolean>; undefined for viewer tiles
+  EditorMuncher,
 }) {
   const theme = useTheme();
-  const toolbarRef = useRef(null);
-  const [overflowMenu, setOverflowMenu] = useState(false);
   const title = metadata?.name;
   const clients = useClients();
   const gitRemotes = useGitRemotes(metadata?.local_path);
@@ -110,6 +109,7 @@ export default function ToolbarResourceSelected({
           editing={editing}
           onEdit={handleEdit}
           metadata={metadata}
+          EditorMuncher={EditorMuncher}
         />,
         <ArrowMenu
           key="arrow"

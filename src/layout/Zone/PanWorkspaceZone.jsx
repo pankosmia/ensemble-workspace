@@ -36,6 +36,7 @@ export default function PanWorkspaceZone({
   setActiveZoneId,
   editingTile,
   onMetadataSaved,
+  EditorMuncher,
 }) {
   const { bcvRef } = useContext(bcvContext);
   const { debugRef } = useContext(debugContext);
@@ -187,6 +188,7 @@ export default function PanWorkspaceZone({
                   debugRef={debugRef}
                   i18nRef={i18nRef}
                   currentProjectRef={currentProjectRef}
+                  EditorMuncher={EditorMuncher}
                 />
               )}
             </Panel>,

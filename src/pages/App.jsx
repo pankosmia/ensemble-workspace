@@ -1,14 +1,14 @@
 import { i18nContext } from "pankosmia-rcl";
 import PanWorkspaceManager from "../layout/PanWorkspaceManager";
 import AdvancedAppBar from "../layout/Navigation/AppBar/AdvancedAppBar";
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect, useMemo } from "react";
 import { getJson, postEmpty } from "pankosmia-lib/http";
 import { enqueueSnackbar } from "notistack";
 import { doI18n } from "pankosmia-lib/i18n";
 import NavigationWrapper from "../layout/Navigation/NavigationWrapper";
 import { Box } from "@mui/system";
 import jsonV1 from "../layout/jsonV1.json";
-
+import { useClientInterfaces } from "../layout/Navigation/AppBar/hooks";
 function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
@@ -19,6 +19,7 @@ function App() {
     (zone) => zone.id === currentLayout.layout.editor,
   );
   const editorResourcePath = editorZone?.tiles[0]?.src;
+
   // const [storageId, setStorageId] = useState(null);
   // import("../../storage_id.json").then((r) => setStorageId(r.default.id));
 
@@ -85,7 +86,22 @@ function App() {
     local_path: currentBurrito[0],
     ...currentBurrito[1],
   };
-
+  const clientInterfaces = useClientInterfaces();
+  const EditorMuncher = useMemo(() => {
+    if (!clientInterfaces) return [];
+    return Object.entries(clientInterfaces ?? {}).flatMap(
+      ([clientId, client]) =>
+        Object.entries(client?.endpoints ?? {})
+          .filter(
+            ([, endpoint]) =>
+              Array.isArray(endpoint?.edit) && endpoint.edit.length > 0,
+          )
+          .map(([flavor]) => ({
+            clientId,
+            flavor,
+          })),
+    );
+  }, [clientInterfaces]);
   return (
     <Box sx={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
       <AdvancedAppBar
@@ -103,6 +119,7 @@ function App() {
           setCurrentLayout={setCurrentLayout}
           setModified={setModified}
           modified={modified}
+          EditorMuncher={EditorMuncher}
         />
       </Box>
     </Box>

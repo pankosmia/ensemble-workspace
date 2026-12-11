@@ -5,9 +5,8 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext } from "react";
 
-function EditButton({ editing, onEdit, metadata, disabled = false }) {
+function EditButton({ editing, onEdit, metadata, EditorMuncher }) {
   const { i18nRef } = useContext(i18nContext);
-  const flavorEditor = ["x-juxtalinear", "textTranslation"];
   return (
     <Tooltip
       title={doI18n("pages:ensemble-workspace:edit_button", i18nRef.current)}
@@ -25,7 +24,9 @@ function EditButton({ editing, onEdit, metadata, disabled = false }) {
             border: "none",
           },
         }}
-        disabled={disabled || !flavorEditor.includes(metadata?.flavor)}
+        disabled={
+          !EditorMuncher.some((item) => item.flavor === metadata?.flavor)
+        }
       >
         <EditOutlinedIcon sx={{ stroke: "none" }} />
       </ToggleButton>

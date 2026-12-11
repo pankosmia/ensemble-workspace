@@ -25,6 +25,7 @@ export default function PanWorkspaceTileFrame({
   debugRef,
   i18nRef,
   currentProjectRef,
+  EditorMuncher,
 }) {
   const editorRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
@@ -72,6 +73,7 @@ export default function PanWorkspaceTileFrame({
           onSelectSource={onSelectSource}
           unsavedChanges={unsavedChanges}
           onSave={isEditing ? handleSave : undefined}
+          EditorMuncher={EditorMuncher}
         />
       ) : (
         <ToolbarResourceNotSelected

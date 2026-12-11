@@ -15,6 +15,7 @@ export default function ZoneWithoutSeparator({
   setActiveZoneId,
   editingTile,
   onMetadataSaved,
+  EditorMuncher,
 }) {
   return (
     <Panel
@@ -37,6 +38,7 @@ export default function ZoneWithoutSeparator({
         setActiveZoneId={setActiveZoneId}
         editingTile={editingTile}
         onMetadataSaved={onMetadataSaved}
+        EditorMuncher={EditorMuncher}
       />
     </Panel>
   );

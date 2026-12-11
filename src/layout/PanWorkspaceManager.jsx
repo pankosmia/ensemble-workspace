@@ -16,6 +16,7 @@ export default function PanWorkspaceManager({
   modified,
   currentLayout,
   setCurrentLayout,
+  EditorMuncher,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const theme = useTheme();
@@ -233,6 +234,7 @@ export default function PanWorkspaceManager({
                               setModified={setModified}
                               modified={modified}
                               onMetadataSaved={handleMetadataSaved}
+                              EditorMuncher={EditorMuncher}
                             />
                           );
                         } else {
@@ -252,6 +254,7 @@ export default function PanWorkspaceManager({
                               setModified={setModified}
                               modified={modified}
                               onMetadataSaved={handleMetadataSaved}
+                              EditorMuncher={EditorMuncher}
                             />
                           );
                         }
@@ -281,6 +284,7 @@ export default function PanWorkspaceManager({
                     setModified={setModified}
                     modified={modified}
                     onMetadataSaved={handleMetadataSaved}
+                    EditorMuncher={EditorMuncher}
                   />
                 );
               } else {
@@ -300,6 +304,7 @@ export default function PanWorkspaceManager({
                     setModified={setModified}
                     modified={modified}
                     onMetadataSaved={handleMetadataSaved}
+                    EditorMuncher={EditorMuncher}
                   />
                 );
               }

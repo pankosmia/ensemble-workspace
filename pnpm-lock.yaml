@@ -28,9 +28,24 @@ importers:
       notistack:
         specifier: ^3.0.2
         version: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-audio_translation-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(6a87f5d32fd2c9f2cc406be232e67ff6)
       pankosmia-bcv-muncher:
         specifier: 0.2.25
         version: 0.2.25(692ffb20ca1203df94f4df6b6f115d62)
+      pankosmia-bcv_articles-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-bcv_images-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-bcv_videos-muncher:
+        specifier: 0.1.2
+        version: 0.1.2(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-book_intro-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(11eabd80c1f4cce69d61b12029c96411)
       pankosmia-juxta-muncher:
         specifier: ^0.2.20
         version: 0.2.20(3f262a39e1836f10b4b0b822f73eb555)
@@ -40,12 +55,24 @@ importers:
       pankosmia-obs-muncher:
         specifier: 0.2.11
         version: 0.2.11(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-obs_articles-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-obs_notes-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(b13126cc031b0d988c6f99159657a89c)
+      pankosmia-obs_questions-muncher:
+        specifier: 0.1.1
+        version: 0.1.1(b13126cc031b0d988c6f99159657a89c)
       pankosmia-rcl:
         specifier: 0.8.23
         version: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
       pankosmia-text_translation-muncher:
         specifier: 0.2.13
         version: 0.2.13(bfdaec3bc3622c823570ceb5d5dd38fc)
+      pankosmia-translation_plan-muncher:
+        specifier: 0.3.8
+        version: 0.3.8(538b051d2d63ff259526a67b5d7a4119)
       proskomma-core:
         specifier: ^0.11.5
         version: 0.11.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
@@ -82,6 +109,16 @@ importers:
         version: 6.4.6
 
 packages:
+  "@babel/cli@7.29.17":
+    resolution:
+      {
+        integrity: sha512-gpMFi4PcwSeoODgv5Ed2Gxbz8EhTJoOzSSNsgZHgHQRbz1Shm7jMSHAsMHyM29bBQDOZ0xbvgnzIqZ4A1qxuQw==,
+      }
+    engines: { node: ">=6.9.0" }
+    hasBin: true
+    peerDependencies:
+      "@babel/core": ^7.0.0-0
+
   "@babel/code-frame@7.29.7":
     resolution:
       {
@@ -1648,11 +1685,31 @@ packages:
         integrity: sha512-W6CLUJ2eBMw3Rec70qrsEW0jOm/3twwJv21mrmj2yORiaVmVYGS4sSS5yUwvQc1ZlDLYGPnClVWmUUMagKNsfA==,
       }
 
+  "@mui/core-downloads-tracker@6.5.0":
+    resolution:
+      {
+        integrity: sha512-LGb8t8i6M2ZtS3Drn3GbTI1DVhDY6FJ9crEey2lZ0aN2EMZo8IZBZj9wRf4vqbZHaWjsYgtbOnJw5V8UWbmK2Q==,
+      }
+
   "@mui/core-downloads-tracker@9.5.0":
     resolution:
       {
         integrity: sha512-PErEpl3Lp+1ZqWYKI7GQU8XSiciAFmLbUAZ7IoaUL598HLy1UAFuEUMEJu8yAS1v8vkXYzWprMVZzky4UwXoOA==,
       }
+
+  "@mui/icons-material@6.5.0":
+    resolution:
+      {
+        integrity: sha512-VPuPqXqbBPlcVSA0BmnoE4knW4/xG6Thazo8vCLWkOKusko6DtwFV6B665MMWJ9j0KFohTIf3yx2zYtYacvG1g==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@mui/material": ^6.5.0
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
 
   "@mui/icons-material@9.5.0":
     resolution:
@@ -1665,6 +1722,29 @@ packages:
       "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
+      "@types/react":
+        optional: true
+
+  "@mui/material@6.5.0":
+    resolution:
+      {
+        integrity: sha512-yjvtXoFcrPLGtgKRxFaH6OQPtcLPhkloC0BML6rBG5UeldR0nPULR/2E2BfXdo5JNV7j7lOzrrLX2Qf/iSidow==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@emotion/react": ^11.5.0
+      "@emotion/styled": ^11.3.0
+      "@mui/material-pigment-css": ^6.5.0
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@emotion/react":
+        optional: true
+      "@emotion/styled":
+        optional: true
+      "@mui/material-pigment-css":
+        optional: true
       "@types/react":
         optional: true
 
@@ -1691,6 +1771,19 @@ packages:
       "@types/react":
         optional: true
 
+  "@mui/private-theming@6.4.9":
+    resolution:
+      {
+        integrity: sha512-LktcVmI5X17/Q5SkwjCcdOLBzt1hXuc14jYa7NPShog0GBDCDvKtcnP0V7a2s6EiVRlv7BzbWEJzH6+l/zaCxw==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+
   "@mui/private-theming@9.5.0":
     resolution:
       {
@@ -1702,6 +1795,22 @@ packages:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       "@types/react":
+        optional: true
+
+  "@mui/styled-engine@6.5.0":
+    resolution:
+      {
+        integrity: sha512-8woC2zAqF4qUDSPIBZ8v3sakj+WgweolpyM/FXf8jAx6FMls+IE4Y8VDZc+zS805J7PRz31vz73n2SovKGaYgw==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@emotion/react": ^11.4.1
+      "@emotion/styled": ^11.3.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@emotion/react":
+        optional: true
+      "@emotion/styled":
         optional: true
 
   "@mui/styled-engine@9.5.0":
@@ -1729,6 +1838,25 @@ packages:
     peerDependencies:
       stylis: 4.x
 
+  "@mui/system@6.5.0":
+    resolution:
+      {
+        integrity: sha512-XcbBYxDS+h/lgsoGe78ExXFZXtuIlSBpn/KsZq8PtZcIkUNJInkuDqcLd2rVBQrDC1u+rvVovdaWPf2FHKJf3w==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@emotion/react": ^11.5.0
+      "@emotion/styled": ^11.3.0
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@emotion/react":
+        optional: true
+      "@emotion/styled":
+        optional: true
+      "@types/react":
+        optional: true
+
   "@mui/system@9.5.0":
     resolution:
       {
@@ -1748,6 +1876,17 @@ packages:
       "@types/react":
         optional: true
 
+  "@mui/types@7.2.24":
+    resolution:
+      {
+        integrity: sha512-3c8tRt/CbWZ+pEg7QpSwbdxOk36EfmhbKf6AGZsD1EcLDLTSZoxxJ86FVtcjxvjuhdyBiWKSTGZFaXCnidO2kw==,
+      }
+    peerDependencies:
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+
   "@mui/types@9.5.0":
     resolution:
       {
@@ -1755,6 +1894,19 @@ packages:
       }
     peerDependencies:
       "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+
+  "@mui/utils@6.4.9":
+    resolution:
+      {
+        integrity: sha512-Y12Q9hbK9g+ZY0T3Rxrx9m2m10gaphDuUMgWxyV5kNJevVxXYCLclYUCC9vXaIk1/NdNDTcW2Yfr2OGvNFNmHg==,
+      }
+    engines: { node: ">=14.0.0" }
+    peerDependencies:
+      "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       "@types/react":
         optional: true
@@ -1771,6 +1923,12 @@ packages:
     peerDependenciesMeta:
       "@types/react":
         optional: true
+
+  "@nicolo-ribaudo/chokidar-2@2.1.8-no-fsevents.3":
+    resolution:
+      {
+        integrity: sha512-s88O1aVtXftvp5bCPB7WnmXc5IwOZZ7YPuwNPt+GtOOXpPvad1LfbmjYv+qII7zP6RU2QGnqve27dnLycEnyEQ==,
+      }
 
   "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
     resolution:
@@ -2502,6 +2660,13 @@ packages:
       }
     engines: { node: ">=8" }
 
+  anymatch@3.1.3:
+    resolution:
+      {
+        integrity: sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==,
+      }
+    engines: { node: ">= 8" }
+
   argparse@2.0.1:
     resolution:
       {
@@ -2701,6 +2866,13 @@ packages:
     engines: { node: ">=6.0.0" }
     hasBin: true
 
+  binary-extensions@2.3.0:
+    resolution:
+      {
+        integrity: sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==,
+      }
+    engines: { node: ">=8" }
+
   bitset@5.3.0:
     resolution:
       {
@@ -2830,6 +3002,13 @@ packages:
       }
     engines: { node: ">=20.18.1" }
 
+  chokidar@3.6.0:
+    resolution:
+      {
+        integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==,
+      }
+    engines: { node: ">= 8.10.0" }
+
   clsx@1.2.1:
     resolution:
       {
@@ -2890,6 +3069,13 @@ packages:
       {
         integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==,
       }
+
+  commander@6.2.1:
+    resolution:
+      {
+        integrity: sha512-U7VdrJFnJgo4xjrHpTzu0yrHPGImdsmD95ZlgYSEajAn2JKzDhDTPG9kBTefmObL2w/ngeZnilk+OV9CG3d7UA==,
+      }
+    engines: { node: ">= 6" }
 
   concat-map@0.0.1:
     resolution:
@@ -3646,6 +3832,12 @@ packages:
       }
     engines: { node: ">=14.14" }
 
+  fs-readdir-recursive@1.1.0:
+    resolution:
+      {
+        integrity: sha512-GNanXlVr2pf02+sPN40XN8HG+ePaNcvM0q5mZBd668Obwb0yD5GiUbZOFgwn8kGMY6I3mdyDJzieUy3PTYyTRA==,
+      }
+
   fs.realpath@1.0.0:
     resolution:
       {
@@ -3741,6 +3933,13 @@ packages:
         integrity: sha512-AhO5QUcj8llrbG09iWhPU2B204J1xnPeL8kQmVorSsy+Sjj1sk8gIyh6cUocGmH4L0UuhAJy+hJMRA4mgA4mFQ==,
       }
     engines: { node: ">=8" }
+
+  globals@17.15.0:
+    resolution:
+      {
+        integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==,
+      }
+    engines: { node: ">=18" }
 
   globalthis@1.0.4:
     resolution:
@@ -3993,6 +4192,13 @@ packages:
         integrity: sha512-n4ZT37wG78iz03xPRKJrHTdZbe3IicyucEtdRsV5yglwc3GyUfbAfpSeD0FJ41NbUNSt5wbhqfp1fS+BgnvDFQ==,
       }
     engines: { node: ">= 0.4" }
+
+  is-binary-path@2.1.0:
+    resolution:
+      {
+        integrity: sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==,
+      }
+    engines: { node: ">=8" }
 
   is-boolean-object@1.2.2:
     resolution:
@@ -4397,6 +4603,13 @@ packages:
         integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==,
       }
 
+  make-dir@2.1.0:
+    resolution:
+      {
+        integrity: sha512-LS9X+dc8KLxXCb8dni79fLIIUA5VyZoyjSMCwTluaXA0o27cCK0bhXkpgw+sTXVpPy/lSO57ilRixqk0vDmtRA==,
+      }
+    engines: { node: ">=6" }
+
   math-intrinsics@1.1.0:
     resolution:
       {
@@ -4656,6 +4869,13 @@ packages:
       }
     engines: { node: ">=18" }
 
+  normalize-path@3.0.0:
+    resolution:
+      {
+        integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==,
+      }
+    engines: { node: ">=0.10.0" }
+
   notistack@3.0.2:
     resolution:
       {
@@ -4775,6 +4995,23 @@ packages:
         integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==,
       }
 
+  pankosmia-audio_translation-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-fkoO9C65hRkgnCOyFory4TOybApZf1vOOePnJ76E4dlYLfRDn393Wb4IZ5EAw17nQSRY8DB949kGeR/zQipn+Q==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      proskomma-core: 0.11.2
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
   pankosmia-bcv-muncher@0.2.25:
     resolution:
       {
@@ -4793,6 +5030,71 @@ packages:
       react-dom: ^19.2.8
       react-router-dom: ^6.27.0
 
+  pankosmia-bcv_articles-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-7iGeEou3rihCdWia9IufDx0JGkN7NIoNu2xIn5NoOFGWSge0E2garafmN65wbYKSBqioZdGDWxIsve3kW+2RdQ==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-bcv_images-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-FuVai5P/U/knq0QUSZOQbNr9fnfF9ohNpyXPXRMLNHP+yzHQ9a9G13kYnXpAnpKXQMV+zZMA50qdSo+ltfxY6g==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-bcv_videos-muncher@0.1.2:
+    resolution:
+      {
+        integrity: sha512-5OafDZlXxydamYC3y6IdKe0cN/l5UO+Mt3cXzuM5KgxJy+geMuO6Re8rSq8NjWUZ3/G7d4q1cSC+hzUlChcZCw==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-book_intro-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-tSHnM2jufiwpV5QD03EVm+lqxeXPAhH4shtN9+76VdqtvLR+R24zRKoHFF8gaxcxsYghsyhcBzEKQ6Hk5jWoTw==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      proskomma-core: 0.11.2
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
   pankosmia-juxta-muncher@0.2.20:
     resolution:
       {
@@ -4807,6 +5109,12 @@ packages:
       pankosmia-rcl: ^0.8.4
       react: ^19.0.0
       react-dom: ^19.0.0
+
+  pankosmia-lib@0.0.3:
+    resolution:
+      {
+        integrity: sha512-aOANGTQvag5anAadz7Jn52wQYhJiDlEDPT6pRBXzEf9JecKyvW1sQL82wTFdeRU8PRJghIl1oMW9AhFBocPr9g==,
+      }
 
   pankosmia-lib@0.0.5:
     resolution:
@@ -4827,6 +5135,54 @@ packages:
       "@mui/material": 9.3.1
       notistack: 3.0.2
       pankosmia-rcl: 0.8.8
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-obs_articles-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-Ft9mQRqGCWvzabkU3ApggfN0ksb8qm8P+blTAHcvkzBzOZ9yV7mnIeLLbT6xNjRrmAPidjFYy6htHSJJLjNy+g==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-obs_notes-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-/R2G3GfylcKeyDXdrTDjUQKrxBahMDo9TNbgE1nNqaAR8geEHZ1aKskIX2m/bqu0/O0b4bA0DixuDP69WTrK0w==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-obs_questions-muncher@0.1.1:
+    resolution:
+      {
+        integrity: sha512-8cLPQgJe50h39KlK6YJfWkdvw0AfynY93Mcr5xUtf81y64/xIhA2NONEmr1A+BbPy7dhPIRHGfpSxwBe8obIyA==,
+      }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.0
       react: 19.2.8
       react-dom: 19.2.8
       react-router-dom: 7.9.4
@@ -4858,6 +5214,23 @@ packages:
       notistack: 3.0.2
       pankosmia-rcl: 0.8.8
       proskomma-core: 0.11.2
+      react: 19.2.8
+      react-dom: 19.2.8
+      react-router-dom: 7.9.4
+
+  pankosmia-translation_plan-muncher@0.3.8:
+    resolution:
+      {
+        integrity: sha512-DNLOgRY2t/+U2ozDmRkwl/8zwtR5S1haHGqWH2Ih5uqI58iwTl1eNi9Q663nQtEnmfFI/5Nz6FUGb9HJ3LPKag==,
+      }
+    engines: { node: ">=24", pnpm: 11.20.0 }
+    peerDependencies:
+      "@emotion/react": 11.14.0
+      "@emotion/styled": 11.14.1
+      "@mui/icons-material": 9.3.1
+      "@mui/material": 9.3.1
+      notistack: 3.0.2
+      pankosmia-rcl: 0.8.6
       react: 19.2.8
       react-dom: 19.2.8
       react-router-dom: 7.9.4
@@ -4961,6 +5334,19 @@ packages:
       }
     engines: { node: ">=12" }
 
+  pify@4.0.1:
+    resolution:
+      {
+        integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==,
+      }
+    engines: { node: ">=6" }
+
+  pithekos-lib@0.11.20:
+    resolution:
+      {
+        integrity: sha512-dxQjpuBKCDJZLuAASl5NrYrDeJ1WffJDsGoqY+VaEwdc6LLqn/4f//0Uz8F7TiaiPCKJkajLvxHFJ2Jyn7gCVg==,
+      }
+
   possible-typed-array-names@1.1.0:
     resolution:
       {
@@ -5006,6 +5392,12 @@ packages:
     resolution:
       {
         integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==,
+      }
+
+  proskomma-core@0.11.2:
+    resolution:
+      {
+        integrity: sha512-hyGW7wzCHWZ7d5ULnnTA58lcAzjqupTMCinfq+4QDSTvZ9aqbMG4m+1AFdSg2844kgmIjaJDKff9XZmvljXS0Q==,
       }
 
   proskomma-core@0.11.5:
@@ -5058,6 +5450,14 @@ packages:
       {
         integrity: sha512-tQkJl2GRWh83ui2DiPTJz9wEiMN20syf+5oKfB03yYP7ioZcJwsIK8FjrtLwH1m7C7e+Tt2yYBlrOpdT+dyeIQ==,
       }
+
+  react-dom@18.3.1:
+    resolution:
+      {
+        integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==,
+      }
+    peerDependencies:
+      react: ^18.3.1
 
   react-dom@19.3.1:
     resolution:
@@ -5164,6 +5564,13 @@ packages:
       react: ">=16.6.0"
       react-dom: ">=16.6.0"
 
+  react@18.3.1:
+    resolution:
+      {
+        integrity: sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==,
+      }
+    engines: { node: ">=0.10.0" }
+
   react@19.3.1:
     resolution:
       {
@@ -5176,6 +5583,13 @@ packages:
       {
         integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==,
       }
+
+  readdirp@3.6.0:
+    resolution:
+      {
+        integrity: sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==,
+      }
+    engines: { node: ">=8.10.0" }
 
   redux@5.0.1:
     resolution:
@@ -5353,11 +5767,24 @@ packages:
       }
     engines: { node: ">=11.0.0" }
 
+  scheduler@0.23.2:
+    resolution:
+      {
+        integrity: sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==,
+      }
+
   scheduler@0.28.0:
     resolution:
       {
         integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==,
       }
+
+  semver@5.7.3:
+    resolution:
+      {
+        integrity: sha512-kM18BPOqTi0+TB68703/GJRpAML5Me+IDQsR1J26YB3EFKKNEyHIVZuWDX7+WKQB3tHwDwgk24BfhdpWUbytvQ==,
+      }
+    hasBin: true
 
   semver@6.3.2:
     resolution:
@@ -5449,12 +5876,26 @@ packages:
       }
     engines: { node: ">= 0.4" }
 
+  slash@2.0.0:
+    resolution:
+      {
+        integrity: sha512-ZYKh3Wh2z1PpEXWr0MpSBZ0V6mZHAQfYevttO11c51CaWjGTaadiKZ+wVt1PbMlDV5qhMFslpZCemhwOK7C89A==,
+      }
+    engines: { node: ">=6" }
+
   slash@3.0.0:
     resolution:
       {
         integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==,
       }
     engines: { node: ">=8" }
+
+  snowball-stemmer.jsx@0.2.3:
+    resolution:
+      {
+        integrity: sha512-9XxyGgB1eLtU1hses7ggusDhj5gjJ/QzhlBLDFta2Brp4K4/EiEolvDX1GVYWOGy11nYpwFDehkaJOlhWf2zQw==,
+      }
+    engines: { node: ">=0.8.0" }
 
   source-map-js@1.2.4:
     resolution:
@@ -6090,6 +6531,20 @@ packages:
       }
 
 snapshots:
+  "@babel/cli@7.29.17(@babel/core@7.29.13(supports-color@7.2.0))":
+    dependencies:
+      "@babel/core": 7.29.13(supports-color@7.2.0)
+      "@jridgewell/trace-mapping": 0.3.31
+      commander: 6.2.1
+      convert-source-map: 2.0.0
+      fs-readdir-recursive: 1.1.0
+      glob: 7.2.3
+      make-dir: 2.1.0
+      slash: 2.0.0
+    optionalDependencies:
+      "@nicolo-ribaudo/chokidar-2": 2.1.8-no-fsevents.3
+      chokidar: 3.6.0
+
   "@babel/code-frame@7.29.7":
     dependencies:
       "@babel/helper-validator-identifier": 7.29.7
@@ -7255,7 +7710,17 @@ snapshots:
 
   "@microsoft/fetch-event-source@2.0.1": {}
 
+  "@mui/core-downloads-tracker@6.5.0": {}
+
   "@mui/core-downloads-tracker@9.5.0": {}
+
+  "@mui/icons-material@6.5.0(@mui/material@6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@19.3.0)(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@mui/material": 6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react: 18.3.1
+    optionalDependencies:
+      "@types/react": 19.3.0
 
   "@mui/icons-material@9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)":
     dependencies:
@@ -7263,6 +7728,27 @@ snapshots:
       "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
+      "@types/react": 19.3.0
+
+  "@mui/material@6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@mui/core-downloads-tracker": 6.5.0
+      "@mui/system": 6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@18.3.1)
+      "@mui/types": 7.2.24(@types/react@19.3.0)
+      "@mui/utils": 6.4.9(@types/react@19.3.0)(react@18.3.1)
+      "@popperjs/core": 2.11.8
+      "@types/react-transition-group": 4.4.12(@types/react@19.3.0)
+      clsx: 2.1.1
+      csstype: 3.2.4
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      react-is: 19.3.1
+      react-transition-group: 4.4.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    optionalDependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@types/react": 19.3.0
 
   "@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)":
@@ -7286,6 +7772,15 @@ snapshots:
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@types/react": 19.3.0
 
+  "@mui/private-theming@6.4.9(@types/react@19.3.0)(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@mui/utils": 6.4.9(@types/react@19.3.0)(react@18.3.1)
+      prop-types: 15.8.1
+      react: 18.3.1
+    optionalDependencies:
+      "@types/react": 19.3.0
+
   "@mui/private-theming@9.5.0(@types/react@19.3.0)(react@19.3.1)":
     dependencies:
       "@babel/runtime": 8.1.2
@@ -7294,6 +7789,19 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       "@types/react": 19.3.0
+
+  "@mui/styled-engine@6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@emotion/cache": 11.14.0
+      "@emotion/serialize": 1.3.3
+      "@emotion/sheet": 1.4.0
+      csstype: 3.2.4
+      prop-types: 15.8.1
+      react: 18.3.1
+    optionalDependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
 
   "@mui/styled-engine@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(react@19.3.1)":
     dependencies:
@@ -7314,6 +7822,22 @@ snapshots:
       cssjanus: 2.3.1
       stylis: 4.4.0
 
+  "@mui/system@6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@mui/private-theming": 6.4.9(@types/react@19.3.0)(react@18.3.1)
+      "@mui/styled-engine": 6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(react@18.3.1)
+      "@mui/types": 7.2.24(@types/react@19.3.0)
+      "@mui/utils": 6.4.9(@types/react@19.3.0)(react@18.3.1)
+      clsx: 2.1.1
+      csstype: 3.2.4
+      prop-types: 15.8.1
+      react: 18.3.1
+    optionalDependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@types/react": 19.3.0
+
   "@mui/system@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)":
     dependencies:
       "@babel/runtime": 8.1.2
@@ -7330,9 +7854,25 @@ snapshots:
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@types/react": 19.3.0
 
+  "@mui/types@7.2.24(@types/react@19.3.0)":
+    optionalDependencies:
+      "@types/react": 19.3.0
+
   "@mui/types@9.5.0(@types/react@19.3.0)":
     dependencies:
       "@babel/runtime": 8.1.2
+    optionalDependencies:
+      "@types/react": 19.3.0
+
+  "@mui/utils@6.4.9(@types/react@19.3.0)(react@18.3.1)":
+    dependencies:
+      "@babel/runtime": 7.29.14
+      "@mui/types": 7.2.24(@types/react@19.3.0)
+      "@types/prop-types": 15.7.15
+      clsx: 2.1.1
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-is: 19.3.1
     optionalDependencies:
       "@types/react": 19.3.0
 
@@ -7347,6 +7887,9 @@ snapshots:
       react-is: 19.3.1
     optionalDependencies:
       "@types/react": 19.3.0
+
+  "@nicolo-ribaudo/chokidar-2@2.1.8-no-fsevents.3":
+    optional: true
 
   "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
     dependencies:
@@ -7711,6 +8254,12 @@ snapshots:
     dependencies:
       color-convert: 2.0.1
 
+  anymatch@3.1.3:
+    dependencies:
+      normalize-path: 3.0.0
+      picomatch: 2.3.2
+    optional: true
+
   argparse@2.0.1: {}
 
   aria-query@5.3.2: {}
@@ -7872,6 +8421,9 @@ snapshots:
 
   baseline-browser-mapping@2.11.38: {}
 
+  binary-extensions@2.3.0:
+    optional: true
+
   bitset@5.3.0: {}
 
   boolbase@1.0.0: {}
@@ -7959,6 +8511,19 @@ snapshots:
       undici: 7.30.2
       whatwg-mimetype: 4.0.0
 
+  chokidar@3.6.0:
+    dependencies:
+      anymatch: 3.1.3
+      braces: 3.0.3
+      glob-parent: 5.1.2
+      is-binary-path: 2.1.0
+      is-glob: 4.0.3
+      normalize-path: 3.0.0
+      readdirp: 3.6.0
+    optionalDependencies:
+      fsevents: 2.3.3
+    optional: true
+
   clsx@1.2.1: {}
 
   clsx@2.1.1: {}
@@ -7985,6 +8550,8 @@ snapshots:
       color-string: 2.1.4
 
   comma-separated-tokens@2.0.3: {}
+
+  commander@6.2.1: {}
 
   concat-map@0.0.1: {}
 
@@ -8635,6 +9202,8 @@ snapshots:
       jsonfile: 6.2.1
       universalify: 2.0.1
 
+  fs-readdir-recursive@1.1.0: {}
+
   fs.realpath@1.0.0: {}
 
   fsevents@2.3.3:
@@ -8704,6 +9273,8 @@ snapshots:
   globals@13.24.0:
     dependencies:
       type-fest: 0.20.2
+
+  globals@17.15.0: {}
 
   globalthis@1.0.4:
     dependencies:
@@ -8859,6 +9430,11 @@ snapshots:
   is-bigint@1.1.0:
     dependencies:
       has-bigints: 1.1.0
+
+  is-binary-path@2.1.0:
+    dependencies:
+      binary-extensions: 2.3.0
+    optional: true
 
   is-boolean-object@1.2.2:
     dependencies:
@@ -9073,6 +9649,11 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  make-dir@2.1.0:
+    dependencies:
+      pify: 4.0.1
+      semver: 5.7.3
 
   math-intrinsics@1.1.0: {}
 
@@ -9342,6 +9923,17 @@ snapshots:
 
   node-releases@2.0.65: {}
 
+  normalize-path@3.0.0:
+    optional: true
+
+  notistack@3.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      clsx: 1.2.1
+      csstype: 3.2.4
+      goober: 2.1.19(csstype@3.2.4)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
   notistack@3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       clsx: 1.2.1
@@ -9431,6 +10023,38 @@ snapshots:
 
   pako@1.0.11: {}
 
+  pankosmia-audio_translation-muncher@0.1.1(6a87f5d32fd2c9f2cc406be232e67ff6):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      color: 5.0.3
+      eslint-plugin-react: 7.37.5(eslint@8.57.1(supports-color@7.2.0))
+      file-saver: 2.0.5
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      globals: 17.15.0
+      interactjs: 1.10.29
+      js-yaml: 4.3.2
+      jszip: 3.10.2
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      prop-types: 15.8.1
+      proskomma-core: 0.11.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      proskomma-json-tools: 0.9.3(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      use-file-picker: 2.1.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react@19.3.1)
+      zip-project: 1.0.0(@types/react@19.3.0)(prop-types@15.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - "@types/react"
+      - "@types/react-dom"
+      - eslint
+      - immer
+      - supports-color
+
   pankosmia-bcv-muncher@0.2.25(692ffb20ca1203df94f4df6b6f115d62):
     dependencies:
       "@base-ui/react": 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -9456,6 +10080,97 @@ snapshots:
       - "@types/react"
       - supports-color
 
+  pankosmia-bcv_articles-muncher@0.1.1(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      snowball-stemmer.jsx: 0.2.3
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
+  pankosmia-bcv_images-muncher@0.1.1(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      snowball-stemmer.jsx: 0.2.3
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
+  pankosmia-bcv_videos-muncher@0.1.2(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      snowball-stemmer.jsx: 0.2.3
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
+  pankosmia-book_intro-muncher@0.1.1(11eabd80c1f4cce69d61b12029c96411):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      proskomma-core: 0.11.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      snowball-stemmer.jsx: 0.2.3
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
   pankosmia-juxta-muncher@0.2.20(3f262a39e1836f10b4b0b822f73eb555):
     dependencies:
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
@@ -9472,6 +10187,8 @@ snapshots:
       react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - "@types/react"
+
+  pankosmia-lib@0.0.3: {}
 
   pankosmia-lib@0.0.5: {}
 
@@ -9491,6 +10208,69 @@ snapshots:
       react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
+      - "@types/react"
+      - supports-color
+
+  pankosmia-obs_articles-muncher@0.1.1(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
+  pankosmia-obs_notes-muncher@0.1.1(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
+  pankosmia-obs_questions-muncher@0.1.1(b13126cc031b0d988c6f99159657a89c):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      interactjs: 1.10.29
+      md5: 2.3.0
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.3
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      pithekos-lib: 0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - "@mui/material-pigment-css"
       - "@types/react"
       - supports-color
 
@@ -9557,6 +10337,25 @@ snapshots:
       - immer
       - supports-color
 
+  pankosmia-translation_plan-muncher@0.3.8(538b051d2d63ff259526a67b5d7a4119):
+    dependencies:
+      "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
+      "@mui/icons-material": 9.5.0(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
+      "@mui/material": 9.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      font-detect-rhl: 1.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      notistack: 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      pankosmia-lib: 0.0.5
+      pankosmia-rcl: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
+      prop-types: 15.8.1
+      proskomma-core: 0.11.2(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-router-dom: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - "@babel/core"
+      - supports-color
+
   pankosmia-usfm-editor-utils@0.0.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       fs-extra: 11.4.1
@@ -9615,6 +10414,28 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  pify@4.0.1: {}
+
+  pithekos-lib@0.11.20(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(supports-color@7.2.0):
+    dependencies:
+      "@babel/cli": 7.29.17(@babel/core@7.29.13(supports-color@7.2.0))
+      "@babel/core": 7.29.13(supports-color@7.2.0)
+      "@babel/preset-env": 7.29.14(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      "@babel/preset-react": 7.29.7(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      "@microsoft/fetch-event-source": 2.0.1
+      "@mui/icons-material": 6.5.0(@mui/material@6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@19.3.0)(react@18.3.1)
+      "@mui/material": 6.5.0(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      deep-copy: 1.4.2
+      notistack: 3.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+    transitivePeerDependencies:
+      - "@emotion/react"
+      - "@emotion/styled"
+      - "@mui/material-pigment-css"
+      - "@types/react"
+      - supports-color
+
   possible-typed-array-names@1.1.0: {}
 
   postcss@8.5.33:
@@ -9636,6 +10457,32 @@ snapshots:
       react-is: 16.13.1
 
   property-information@7.2.0: {}
+
+  proskomma-core@0.11.2(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0):
+    dependencies:
+      "@babel/preset-env": 7.29.14(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0)
+      "@graphql-tools/schema": 9.0.19(graphql@16.15.0)
+      async-mutex: 0.4.1
+      base-64: 1.0.0
+      base64-js: 1.5.1
+      bitset: 5.3.0
+      buffer: 6.0.3
+      deep-copy-all: 1.3.4
+      deep-equal: 2.2.3
+      easy-crc32: 0.0.2
+      fs-extra: 11.4.1
+      graphql: 16.15.0
+      proskomma-json-tools: 0.9.3(supports-color@7.2.0)
+      pure-uuid: 1.8.1
+      sax: 1.6.1
+      stream: 0.0.2
+      string_decoder: 1.3.0
+      utf8-string-bytes: 1.0.3
+      util: 0.12.5
+      xregexp: 5.1.3
+    transitivePeerDependencies:
+      - "@babel/core"
+      - supports-color
 
   proskomma-core@0.11.5(@babel/core@7.29.13(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
@@ -9689,6 +10536,12 @@ snapshots:
   queue-microtask@1.2.3: {}
 
   raf-schd@4.0.3: {}
+
+  react-dom@18.3.1(react@18.3.1):
+    dependencies:
+      loose-envify: 1.4.0
+      react: 18.3.1
+      scheduler: 0.23.2
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
@@ -9767,6 +10620,15 @@ snapshots:
     optionalDependencies:
       react-dom: 19.3.1(react@19.3.1)
 
+  react-transition-group@4.4.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      "@babel/runtime": 7.29.14
+      dom-helpers: 5.2.1
+      loose-envify: 1.4.0
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
   react-transition-group@4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       "@babel/runtime": 7.29.14
@@ -9775,6 +10637,10 @@ snapshots:
       prop-types: 15.8.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  react@18.3.1:
+    dependencies:
+      loose-envify: 1.4.0
 
   react@19.3.1: {}
 
@@ -9787,6 +10653,11 @@ snapshots:
       safe-buffer: 5.1.2
       string_decoder: 1.1.1
       util-deprecate: 1.0.2
+
+  readdirp@3.6.0:
+    dependencies:
+      picomatch: 2.3.2
+    optional: true
 
   redux@5.0.1: {}
 
@@ -9939,7 +10810,13 @@ snapshots:
 
   sax@1.6.1: {}
 
+  scheduler@0.23.2:
+    dependencies:
+      loose-envify: 1.4.0
+
   scheduler@0.28.0: {}
+
+  semver@5.7.3: {}
 
   semver@6.3.2: {}
 
@@ -10005,7 +10882,11 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
+  slash@2.0.0: {}
+
   slash@3.0.0: {}
+
+  snowball-stemmer.jsx@0.2.3: {}
 
   source-map-js@1.2.4: {}
 

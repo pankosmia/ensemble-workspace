@@ -9,6 +9,7 @@ import "./index.css";
 import { JuxtaNavigationProvider } from "pankosmia-juxta-muncher";
 import OBSContext from "./layout/Navigation/Context/obsContext";
 import { useState } from "react";
+import { BCVNavigationProvider } from "pankosmia-bcv-muncher";
 
 const CustomSnackbarContent = styled(MaterialDesignContent)(() => ({
   "&.notistack-MuiContent-error": {
@@ -33,26 +34,28 @@ function AppLayout() {
   const [obs, setObs] = useState([1, 0]);
 
   return (
-    <OBSContext.Provider value={{ obs, setObs }}>
-      <SnackbarProvider
-        Components={{
-          error: CustomSnackbarContent,
-          info: CustomSnackbarContent,
-          warning: CustomSnackbarContent,
-          success: CustomSnackbarContent,
-        }}
-        maxSnack={6}
+    <SnackbarProvider
+      Components={{
+        error: CustomSnackbarContent,
+        info: CustomSnackbarContent,
+        warning: CustomSnackbarContent,
+        success: CustomSnackbarContent,
+      }}
+      maxSnack={6}
+    >
+      <Spa
+        titleKey="pages:ensemble-workspace:title"
+        currentId="ensemble-workspace"
       >
-        <Spa
-          titleKey="pages:ensemble-workspace:title"
-          currentId="ensemble-workspace"
-        >
-          <Box sx={{ height: "100%" }}>
-            <App />
-          </Box>
-        </Spa>
-      </SnackbarProvider>
-    </OBSContext.Provider>
+        <OBSContext.Provider value={{ obs, setObs }}>
+          <BCVNavigationProvider>
+            <Box sx={{ height: "100%" }}>
+              <App />
+            </Box>
+          </BCVNavigationProvider>
+        </OBSContext.Provider>
+      </Spa>
+    </SnackbarProvider>
   );
 }
 

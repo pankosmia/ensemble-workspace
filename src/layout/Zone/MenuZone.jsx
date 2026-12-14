@@ -43,10 +43,6 @@ export default function MenuZone({
         right: 0,
         bottom: 0,
         display: "inline-flex",
-        ":hover": {
-          background: (theme) => theme.palette.primary.dark,
-        },
-
         borderStartStartRadius: "4px",
       }}
     >
@@ -58,6 +54,9 @@ export default function MenuZone({
           borderStartEndRadius: "0",
           borderEndStartRadius: "0",
           background: (theme) => theme.palette.primary.main,
+          ":hover": {
+            background: (theme) => theme.palette.primary.dark,
+          },
         }}
         onClick={(e) => setAnchorEl(e.currentTarget)}
       >

@@ -5,6 +5,8 @@ minimumReleaseAgeExclude:
   - pankosmia-rcl@0.8.12 || 0.8.13 || 0.8.19 || 0.8.20 || 0.8.21 || 0.8.23
   - pankosmia-juxta-muncher@0.2.19 || 0.2.20
   - pankosmia-text_translation-muncher@0.2.8 || 0.2.9 || 0.2.13
+  - pankosmia-obs-muncher@0.2.10 || 0.2.11
+  - pankosmia-bcv-muncher@0.2.25
 supportedArchitectures:
   os:
     - win32

@@ -2,26 +2,35 @@ import {
   JuxtaDraftingEditor,
   useJuxtaNavigationContext,
 } from "pankosmia-juxta-muncher";
-
+import { OBSEditorMuncher } from "pankosmia-obs-muncher";
 import { TextTranslationEditorMuncher } from "pankosmia-text_translation-muncher";
 import { useContext } from "react";
-
-import { typographyContext, bcvContext } from "pankosmia-rcl";
+import {
+  typographyContext,
+  bcvContext,
+  currentProjectContext,
+  i18nContext,
+  debugContext,
+} from "pankosmia-rcl";
 import { Box } from "@mui/system";
+import OBSContext from "../Navigation/Context/obsContext";
+import { useBCVNavigation, BcvNotesEditorMuncher } from "pankosmia-bcv-muncher";
 
 export default function PanWorkspaceTileEditor({
   editorRef,
   onModifiedChange,
   metadata,
-  bcvRef,
   product,
-  debugRef,
-  i18nRef,
-  currentProjectRef,
 }) {
   const { typographyRef } = useContext(typographyContext);
-  const { systemBcv } = useContext(bcvContext);
-  const navigation = useJuxtaNavigationContext();
+  const { systemBcv, bcvRef } = useContext(bcvContext);
+  const { currentProjectRef } = useContext(currentProjectContext);
+  const { i18nRef } = useContext(i18nContext);
+  const { debugRef } = useContext(debugContext);
+  const { obs, setObs } = useContext(OBSContext);
+
+  const navigationJuxta = useJuxtaNavigationContext();
+  const navigationBCV = useBCVNavigation();
 
   if (!metadata) return null;
 
@@ -52,7 +61,7 @@ export default function PanWorkspaceTileEditor({
           key={metadata.local_path}
           onModifiedChange={onModifiedChange}
           showSaveButton={false}
-          navigation={navigation}
+          navigation={navigationJuxta}
           metadata={metadata}
           bcvRef={bcvRef}
           debugRef={debugRef}
@@ -64,5 +73,44 @@ export default function PanWorkspaceTileEditor({
     );
   }
 
+  // This component has TW and MUI lineHeights and fonts interfering!
+  if (metadata.flavor === "textStories") {
+    return (
+      <OBSEditorMuncher
+        ref={editorRef}
+        key={metadata.local_path}
+        onModifiedChange={onModifiedChange}
+        metadata={metadata}
+        debugRef={debugRef}
+        i18nRef={i18nRef}
+        obs={obs}
+        setObs={setObs}
+        navigationEnable={false}
+        showSaveButton={false}
+      />
+    );
+  }
+  if (
+    metadata.flavor === "x-bcvnotes" ||
+    metadata.flavor === "x-notes" ||
+    metadata.flavor === "x-bcvquestions" ||
+    metadata.flavor === "x-questions"
+  ) {
+    return (
+      <BcvNotesEditorMuncher
+        ref={editorRef}
+        onModifiedChange={onModifiedChange}
+        showSaveButton={false}
+        metadata={metadata}
+        debugRef={debugRef}
+        systemBcv={systemBcv}
+        i18nRef={i18nRef}
+        bcvRef={bcvRef}
+        currentProjectRef={currentProjectRef}
+        navigation={navigationBCV}
+        showNavigation={false}
+      />
+    );
+  }
   return null;
 }

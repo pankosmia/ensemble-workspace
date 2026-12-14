@@ -7,6 +7,9 @@ import { SnackbarProvider, MaterialDesignContent } from "notistack";
 import App from "./pages/App";
 import "./index.css";
 import { JuxtaNavigationProvider } from "pankosmia-juxta-muncher";
+import OBSContext from "./layout/Navigation/Context/obsContext";
+import { useState } from "react";
+import { BCVNavigationProvider } from "pankosmia-bcv-muncher";
 
 const CustomSnackbarContent = styled(MaterialDesignContent)(() => ({
   "&.notistack-MuiContent-error": {
@@ -28,6 +31,8 @@ const CustomSnackbarContent = styled(MaterialDesignContent)(() => ({
 }));
 
 function AppLayout() {
+  const [obs, setObs] = useState([1, 0]);
+
   return (
     <SnackbarProvider
       Components={{
@@ -42,9 +47,13 @@ function AppLayout() {
         titleKey="pages:ensemble-workspace:title"
         currentId="ensemble-workspace"
       >
-        <Box sx={{ height: "100%" }}>
-          <App />
-        </Box>
+        <OBSContext.Provider value={{ obs, setObs }}>
+          <BCVNavigationProvider>
+            <Box sx={{ height: "100%" }}>
+              <App />
+            </Box>
+          </BCVNavigationProvider>
+        </OBSContext.Provider>
       </Spa>
     </SnackbarProvider>
   );

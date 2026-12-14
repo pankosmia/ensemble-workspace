@@ -21,10 +21,6 @@ export default function PanWorkspaceTileFrame({
   onModifiedChange,
   onMetadataSaved,
   product,
-  bcvRef,
-  debugRef,
-  i18nRef,
-  currentProjectRef,
   EditorMuncher,
 }) {
   const editorRef = useRef(null);

@@ -3,13 +3,7 @@ import { Tabs, Tab } from "@mui/material";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
 import { useEffect, useState, useContext, useMemo, useCallback } from "react";
-import {
-  bcvContext,
-  debugContext,
-  i18nContext,
-  currentProjectContext,
-  productContext,
-} from "pankosmia-rcl";
+import { currentProjectContext, productContext } from "pankosmia-rcl";
 import MenuZone from "./MenuZone";
 import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
 
@@ -38,9 +32,6 @@ export default function PanWorkspaceZone({
   onMetadataSaved,
   EditorMuncher,
 }) {
-  const { bcvRef } = useContext(bcvContext);
-  const { debugRef } = useContext(debugContext);
-  const { i18nRef } = useContext(i18nContext);
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
 
@@ -184,10 +175,6 @@ export default function PanWorkspaceZone({
                   onModifiedChange={handleTileModifiedChange}
                   onMetadataSaved={onMetadataSaved}
                   product={product}
-                  bcvRef={bcvRef}
-                  debugRef={debugRef}
-                  i18nRef={i18nRef}
-                  currentProjectRef={currentProjectRef}
                   EditorMuncher={EditorMuncher}
                 />
               )}

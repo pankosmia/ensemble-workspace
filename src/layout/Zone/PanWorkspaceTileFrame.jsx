@@ -92,10 +92,6 @@ export default function PanWorkspaceTileFrame({
             editorRef={editorRef}
             onModifiedChange={handleModifiedChange}
             metadata={metadata}
-            bcvRef={bcvRef}
-            debugRef={debugRef}
-            i18nRef={i18nRef}
-            currentProjectRef={currentProjectRef}
             isEditor={isEditing}
           />
         </div>

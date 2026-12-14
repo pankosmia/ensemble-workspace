@@ -52,3 +52,21 @@ export function useMenu() {
   const close = () => setIsOpen(false);
   return { anchorEl, isOpen, setIsOpen, open, close };
 }
+
+export function useGitRemotes(localPath) {
+  const [remotes, setRemotes] = useState([]);
+  useEffect(() => {
+    setRemotes([]);
+    if (!localPath) return;
+    let active = true;
+    fetchJson(`/api/git/remotes/${localPath}`)
+      .then((data) => {
+        if (active) setRemotes(data?.payload?.remotes ?? []);
+      })
+      .catch((err) => console.error("Error :", err));
+    return () => {
+      active = false;
+    };
+  }, [localPath]);
+  return remotes;
+}

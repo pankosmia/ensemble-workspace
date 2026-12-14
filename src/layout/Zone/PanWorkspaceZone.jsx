@@ -6,6 +6,7 @@ import { useEffect, useState, useContext, useMemo, useCallback } from "react";
 import { currentProjectContext, productContext } from "pankosmia-rcl";
 import MenuZone from "./MenuZone";
 import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
+import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
 
 // CSS order: top-left, top-right, bottom-right, bottom-left
 function tileRadius(isFirst, isLast, isVertical, isTabs) {
@@ -32,8 +33,14 @@ export default function PanWorkspaceZone({
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
 
+  // Loaded once per zone (the zone stays mounted), then passed down to the
+  // toolbars. If each toolbar loaded them itself, a freshly mounted toolbar
+  // would render once without the version-manager and book buttons → jitter.
+  const clients = useClients();
+  const clientInterfaces = useClientInterfaces();
+
   const [tileUi, setTileUi] = useState(null);
-  const [activeTileId, setActiveTileId] = useState(zone.tiles[0].id);
+  const [activeTileId, setActiveTileId] = useState(zone.tiles[0]?.id);
 
   const isEditorZone = layout.editor === zoneID;
 
@@ -71,14 +78,33 @@ export default function PanWorkspaceZone({
     setTileUi([...zone.tiles]);
   }, [zone]);
 
+  // Add a resource to this zone as a new tile (called from MenuZone's dialog)
+  const handleAddToZone = useCallback(
+    (src) => {
+      if (!src) return;
+      // tile ids are only unique inside a zone → next id = max + 1
+      const newId = zone.tiles.length
+        ? Math.max(...zone.tiles.map((t) => t.id)) + 1
+        : 0;
+      const currentOrder = zone.order ?? zone.tiles.map((t) => t.id);
+
+      onUpdateZone(zoneID, {
+        tiles: [...zone.tiles, { id: newId, src }],
+        order: [...currentOrder, newId],
+      });
+      setActiveTileId(newId); // in Tabs mode, show the tile just added
+    },
+    [zone.tiles, zone.order, zoneID, onUpdateZone],
+  );
+
   const displayMode =
     zone.displayMode ?? (zone.orientation === "vertical" ? "Rows" : "Columns");
   const isRows = displayMode === "Rows";
+  const isTabs = displayMode === "Tabs";
   // Tabs shows only the active tile; order still comes from orderedTiles
-  const visibleTiles =
-    displayMode === "Tabs"
-      ? orderedTiles.filter((t) => t.id === activeTileId)
-      : orderedTiles;
+  const visibleTiles = isTabs
+    ? orderedTiles.filter((t) => t.id === activeTileId)
+    : orderedTiles;
 
   return (
     <div
@@ -93,7 +119,7 @@ export default function PanWorkspaceZone({
       }}
       onPointerDownCapture={() => setActiveZoneId(zoneID)}
     >
-      {displayMode === "Tabs" && tileUi && (
+      {isTabs && tileUi && (
         <Tabs
           value={activeTileId}
           onChange={(_, value) => setActiveTileId(value)}
@@ -134,7 +160,7 @@ export default function PanWorkspaceZone({
                   index === 0,
                   index === visibleTiles.length - 1,
                   isRows,
-                  displayMode === "Tabs",
+                  isTabs,
                 ),
               }}
             >
@@ -151,6 +177,8 @@ export default function PanWorkspaceZone({
                   onModifiedChange={handleTileModifiedChange}
                   onMetadataSaved={onMetadataSaved}
                   product={product}
+                  clients={clients}
+                  clientInterfaces={clientInterfaces}
                 />
               )}
             </Panel>,
@@ -160,6 +188,8 @@ export default function PanWorkspaceZone({
         <MenuZone
           tiles={orderedTiles}
           displayMode={displayMode}
+          isEditor={isEditorZone}
+          onAddToZone={handleAddToZone}
           onChangeDisplayMode={(mode) =>
             onUpdateZone(zoneID, { displayMode: mode })
           }

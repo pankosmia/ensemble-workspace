@@ -1,6 +1,15 @@
 import OBSContext from "../Navigation/Context/obsContext";
 import { useContext } from "react";
-import { snippetContext, wordContext, bcvContext } from "pankosmia-rcl";
+import {
+  snippetContext,
+  currentProjectContext,
+  debugContext,
+  wordContext,
+  bcvContext,
+  typographyContext,
+  netContext,
+  i18nContext,
+} from "pankosmia-rcl";
 import { Box } from "@mui/system";
 import { JuxtalinearViewerMuncher } from "pankosmia-juxta-muncher";
 import { TextTranslationViewerMuncher } from "pankosmia-text_translation-muncher";
@@ -18,17 +27,17 @@ import { BcvImagesViewerMuncher } from "pankosmia-bcv_images-muncher";
 import { BcvVideosViewerMuncher } from "pankosmia-bcv_videos-muncher";
 import { BookIntroViewerMuncher } from "pankosmia-book_intro-muncher";
 
-export default function PanWorkspaceTileViewer({
-  metadata,
-  bcvRef,
-  debugRef,
-  i18nRef,
-  currentProjectRef,
-}) {
+export default function PanWorkspaceTileViewer({ metadata }) {
   const { snippet } = useContext(snippetContext);
   const { word } = useContext(wordContext);
-  const { systemBcv } = useContext(bcvContext);
+  const { debugRef } = useContext(debugContext);
+  const { i18nRef } = useContext(i18nContext);
+  const { systemBcv, bcvRef } = useContext(bcvContext);
+  const { currentProjectRef } = useContext(currentProjectContext);
   const { obs, setObs } = useContext(OBSContext);
+  const { typographyRef } = useContext(typographyContext);
+  const { enabledRef } = useContext(netContext);
+
   if (metadata) {
     if (metadata.flavor === "textTranslation") {
       return (

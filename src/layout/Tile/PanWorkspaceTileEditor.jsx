@@ -2,12 +2,16 @@ import {
   JuxtaDraftingEditor,
   useJuxtaNavigationContext,
 } from "pankosmia-juxta-muncher";
-import { OBSViewerMuncher, OBSEditorMuncher } from "pankosmia-obs-muncher";
-
+import { OBSEditorMuncher } from "pankosmia-obs-muncher";
 import { TextTranslationEditorMuncher } from "pankosmia-text_translation-muncher";
 import { useContext } from "react";
-
-import { typographyContext, bcvContext } from "pankosmia-rcl";
+import {
+  typographyContext,
+  bcvContext,
+  currentProjectContext,
+  i18nContext,
+  debugContext,
+} from "pankosmia-rcl";
 import { Box } from "@mui/system";
 import OBSContext from "../Navigation/Context/obsContext";
 import { useBCVNavigation, BcvNotesEditorMuncher } from "pankosmia-bcv-muncher";
@@ -16,14 +20,13 @@ export default function PanWorkspaceTileEditor({
   editorRef,
   onModifiedChange,
   metadata,
-  bcvRef,
   product,
-  debugRef,
-  i18nRef,
-  currentProjectRef,
 }) {
   const { typographyRef } = useContext(typographyContext);
-  const { systemBcv } = useContext(bcvContext);
+  const { systemBcv, bcvRef } = useContext(bcvContext);
+  const { currentProjectRef } = useContext(currentProjectContext);
+  const { i18nRef } = useContext(i18nContext);
+  const { debugRef } = useContext(debugContext);
   const { obs, setObs } = useContext(OBSContext);
 
   const navigationJuxta = useJuxtaNavigationContext();

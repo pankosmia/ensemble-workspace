@@ -17,10 +17,6 @@ export default function PanWorkspaceTileFrame({
   onModifiedChange,
   onMetadataSaved,
   product,
-  bcvRef,
-  debugRef,
-  i18nRef,
-  currentProjectRef,
 }) {
   const editorRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
@@ -79,10 +75,6 @@ export default function PanWorkspaceTileFrame({
             editorRef={editorRef}
             onModifiedChange={handleModifiedChange}
             metadata={metadata}
-            bcvRef={bcvRef}
-            debugRef={debugRef}
-            i18nRef={i18nRef}
-            currentProjectRef={currentProjectRef}
             isEditor={isEditor}
           />
         </div>

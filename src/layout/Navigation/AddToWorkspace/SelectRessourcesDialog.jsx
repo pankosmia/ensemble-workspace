@@ -46,6 +46,9 @@ const hiddenFlavors = [
   "x-peripheralArticles",
 ];
 
+// Stable empty array, so a missing `excludeSources` doesn't change identity each render
+const NO_EXCLUDED = [];
+
 /* ------------------------------------------------------------------ */
 /* Each getter returns an ARRAY of values for one record               */
 /* ------------------------------------------------------------------ */
@@ -93,7 +96,7 @@ function FilterChip({
     : label;
 
   const visibleOptions = options.filter((o) =>
-    o.label.toLowerCase().includes(query.trim().toLowerCase()),
+    String(o.label).toLowerCase().includes(query.trim().toLowerCase()),
   );
 
   const toggle = (value) =>
@@ -207,13 +210,21 @@ function FilterChip({
 
 /* ------------------------------------------------------------------ */
 /* Dialog                                                              */
+/*                                                                     */
+/* Two ways to use it:                                                 */
+/*  - Workspace (AddRessourceWrapper): pass setLayoutDialogOpen →      */
+/*    picking a resource opens the layout dialog, and the "Add" Fab    */
+/*    is shown.                                                        */
+/*  - Zone menu (MenuZone): omit setLayoutDialogOpen → picking a       */
+/*    resource only calls setNewRessource(path) and closes; no Fab.    */
 /* ------------------------------------------------------------------ */
 export default function SelectRessourceDialog({
   selectDialogRessourceOpen,
   setSelectDialogRessourceOpen,
-  setLayoutDialogOpen,
-  setNewRessource,
+  setLayoutDialogOpen, // optional
+  setNewRessource, // optional
   obsMode = false,
+  excludeSources, // optional: local paths to hide (e.g. already in the zone)
 }) {
   const [summaries, setSummaries] = useState(null);
   const [search, setSearch] = useState("");
@@ -223,38 +234,54 @@ export default function SelectRessourceDialog({
   const [myProjectsOnly, setMyProjectsOnly] = useState(false);
   const { i18nRef } = useContext(i18nContext);
 
+  const excluded = Array.isArray(excludeSources) ? excludeSources : NO_EXCLUDED;
+  const hasLayoutStep = typeof setLayoutDialogOpen === "function";
+
+  const closeDialog = () => setSelectDialogRessourceOpen?.(false);
+
   const handleItemClick = (entry) => {
-    setNewRessource(entry.local_path);
-    setSelectDialogRessourceOpen(false);
-    setLayoutDialogOpen(true);
+    if (!entry?.local_path) return;
+    setNewRessource?.(entry.local_path);
+    closeDialog();
+    if (hasLayoutStep) setLayoutDialogOpen(true);
   };
 
   useEffect(() => {
+    if (!selectDialogRessourceOpen) return;
+    let cancelled = false;
+
     async function getSummaries() {
-      let sum = await getJson("/api/burrito/metadata/summaries");
-      if (sum.ok) {
-        setSummaries(
-          Object.entries(sum.json).map(([path, content]) => ({
-            ...content,
-            local_path: path,
-          })),
-        );
+      try {
+        const sum = await getJson("/api/burrito/metadata/summaries");
+        if (!cancelled && sum?.ok && sum.json) {
+          setSummaries(
+            Object.entries(sum.json).map(([path, content]) => ({
+              ...content,
+              local_path: path,
+            })),
+          );
+        }
+      } catch (err) {
+        console.error("SelectRessourceDialog: could not load summaries", err);
       }
     }
-    if (selectDialogRessourceOpen) {
-      getSummaries();
-    }
+
+    getSummaries();
+    return () => {
+      cancelled = true;
+    };
   }, [selectDialogRessourceOpen]);
 
   const modeSummaries = useMemo(
     () =>
       (summaries ?? []).filter((r) => {
         if (hiddenFlavors.includes(r.flavor)) return false;
+        if (excluded.includes(r.local_path)) return false;
         return obsMode
           ? obsFlavors.includes(r.flavor)
           : !obsFlavors.includes(r.flavor);
       }),
-    [summaries, obsMode],
+    [summaries, obsMode, excluded],
   );
 
   // Build the menu options from the data
@@ -274,7 +301,7 @@ export default function SelectRessourceDialog({
         ...new Set(modeSummaries.flatMap(getter).filter(Boolean)),
       ];
       return values
-        .map((value) => ({ value, label: labelFn(value) }))
+        .map((value) => ({ value, label: String(labelFn(value) ?? value) }))
         .sort((a, b) => a.label.localeCompare(b.label));
     };
 
@@ -316,19 +343,21 @@ export default function SelectRessourceDialog({
   /* Fixed at the top of the dialog: add button, search and filters */
   const header = (
     <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
-      <Fab
-        color="primary"
-        variant="extended"
-        onClick={() => {
-          setLayoutDialogOpen(true);
-          setSelectDialogRessourceOpen(false);
-        }}
-      >
-        <AddIcon />
-        <Typography>
-          {doI18n("pages:ensemble-workspace:add", i18nRef.current)}
-        </Typography>
-      </Fab>
+      {hasLayoutStep && (
+        <Fab
+          color="primary"
+          variant="extended"
+          onClick={() => {
+            setLayoutDialogOpen(true);
+            closeDialog();
+          }}
+        >
+          <AddIcon />
+          <Typography>
+            {doI18n("pages:ensemble-workspace:add", i18nRef.current)}
+          </Typography>
+        </Fab>
+      )}
 
       <Box
         sx={{
@@ -389,13 +418,13 @@ export default function SelectRessourceDialog({
         "pages:ensemble-workspace:add_to_workspacer",
         i18nRef.current,
       )}
-      isOpen={selectDialogRessourceOpen}
-      closeFn={() => setSelectDialogRessourceOpen(false)}
+      isOpen={Boolean(selectDialogRessourceOpen)}
+      closeFn={closeDialog}
       fullHeight
       header={header}
       actionsButtonArray={PanDialogActionsArray({
         onlyCloseButton: true,
-        closeFn: () => setSelectDialogRessourceOpen(false),
+        closeFn: closeDialog,
         closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
       })}
     >

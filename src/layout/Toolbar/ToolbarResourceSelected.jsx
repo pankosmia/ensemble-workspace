@@ -33,11 +33,19 @@ export default function ToolbarResourceSelected({
   onSelectSource,
   unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
   onSave, // () => Promise<boolean>; undefined for viewer tiles
+  // Loaded once by the zone and passed down, so the toolbar is complete on its
+  // first render (no buttons popping in → no jitter). When they are not passed,
+  // the toolbar falls back to loading them itself, as before.
+  clients: clientsProp,
+  clientInterfaces: clientInterfacesProp,
   EditorMuncher,
 }) {
   const theme = useTheme();
   const title = metadata?.name;
-  const clients = useClients();
+  const fetchedClients = useClients();
+  const fetchedClientInterfaces = useClientInterfaces();
+  const clients = clientsProp ?? fetchedClients ?? [];
+  const clientInterfaces = clientInterfacesProp ?? fetchedClientInterfaces;
   const gitRemotes = useGitRemotes(metadata?.local_path);
   const hasVersionManager = clients.find(
     (c) => c.id === "core-contenthandler_version_manager",
@@ -80,7 +88,6 @@ export default function ToolbarResourceSelected({
     onMetadataSaved,
   });
 
-  const clientInterfaces = useClientInterfaces();
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
     ([clientId, categoryValue]) =>
       Object.entries(categoryValue?.endpoints || {})

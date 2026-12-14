@@ -6,6 +6,8 @@ import ToolbarResourceSelected from "../Toolbar/ToolbarResourceSelected";
 /**
  * One tile: its toolbar + its content.
  * Owns the editor ref, so the toolbar's save button can call editorRef.current.save().
+ * `clients` / `clientInterfaces` are loaded once by the zone and passed to the
+ * toolbar, so a newly selected toolbar renders complete on its first frame.
  */
 export default function PanWorkspaceTileFrame({
   tile,
@@ -21,6 +23,8 @@ export default function PanWorkspaceTileFrame({
   onModifiedChange,
   onMetadataSaved,
   product,
+  clients,
+  clientInterfaces,
   EditorMuncher,
 }) {
   const editorRef = useRef(null);
@@ -69,6 +73,8 @@ export default function PanWorkspaceTileFrame({
           onSelectSource={onSelectSource}
           unsavedChanges={unsavedChanges}
           onSave={isEditing ? handleSave : undefined}
+          clients={clients}
+          clientInterfaces={clientInterfaces}
           EditorMuncher={EditorMuncher}
         />
       ) : (

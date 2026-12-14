@@ -13,7 +13,7 @@ import {
 import MenuZone from "./MenuZone";
 import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
 import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
-
+import { alpha } from "@mui/material/styles";
 // CSS order: top-left, top-right, bottom-right, bottom-left
 function tileRadius(isFirst, isLast, isVertical, isTabs) {
   const r = (on) => (on ? 4 : 0);
@@ -250,22 +250,36 @@ export default function PanWorkspaceZone({
           size="large"
           startIcon={<MoveDownOutlinedIcon />}
           onClick={() => onSwapWith?.(zoneID)}
-          sx={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 2, // above the tiles, the tab bar and the zone menu
-            borderRadius: "4px",
-            backgroundColor: "action.active",
-            textTransform: "none",
-            color: "common.white",
+          sx={(theme) => {
+            // même voile secondary que le survol d'un bouton outlined de base,
+            // posé PAR-DESSUS le gris au lieu de le remplacer
+            const tint = (opacity) => {
+              const c = alpha(theme.palette.secondary.main, opacity);
+              return `linear-gradient(${c}, ${c})`;
+            };
+            return {
+              position: "absolute",
+              inset: 0,
+              zIndex: 2, // au-dessus des tuiles, de la barre d'onglets et du menu de zone
+              borderRadius: "4px",
+              borderWidth: 5,
+              textTransform: "none",
+              color: "common.white",
+              backgroundColor: theme.palette.action.active,
+              "&:hover": {
+                backgroundColor: theme.palette.action.active, // on garde le gris
+                backgroundImage: tint(theme.palette.action.hoverOpacity),
+              },
+              "&.Mui-focusVisible": {
+                backgroundImage: tint(theme.palette.action.focusOpacity),
+              },
+            };
           }}
         >
           {doI18n("pages:ensemble-workspace:swap", i18nRef.current)}
         </Button>
       )}
 
-      {/* Swap source: "Swapping…" message with Cancel (Escape cancels too).
-          Clicking elsewhere does NOT cancel: that click is how you pick the target. */}
       {isSwapSource && (
         <Snackbar
           open

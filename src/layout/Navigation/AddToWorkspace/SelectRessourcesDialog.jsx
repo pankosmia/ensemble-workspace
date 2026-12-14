@@ -39,7 +39,12 @@ const obsFlavors = [
 /* ------------------------------------------------------------------ */
 /* Which flavors are not shown in any mode                            */
 /* ------------------------------------------------------------------ */
-const hiddenFlavors = ["x-obsimages", "x-printspec", "?"];
+const hiddenFlavors = [
+  "x-obsimages",
+  "x-printspec",
+  "?",
+  "x-peripheralArticles",
+];
 
 /* ------------------------------------------------------------------ */
 /* Each getter returns an ARRAY of values for one record               */

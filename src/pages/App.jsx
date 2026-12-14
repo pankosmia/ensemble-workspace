@@ -19,7 +19,7 @@ function App() {
     (zone) => zone.id === currentLayout.layout.editor,
   );
   const editorResourcePath = editorZone?.tiles[0]?.src;
-
+  console.log(currentLayout);
   // const [storageId, setStorageId] = useState(null);
   // import("../../storage_id.json").then((r) => setStorageId(r.default.id));
 

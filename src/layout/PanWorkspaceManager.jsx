@@ -1,4 +1,4 @@
-import { useState, useEffect, Fragment, useContext } from "react";
+import { useState, useEffect, Fragment, useContext, useMemo } from "react";
 import { Group, Panel } from "react-resizable-panels";
 import { Separator } from "react-resizable-panels";
 import { getJson } from "pankosmia-lib/http";
@@ -10,6 +10,14 @@ import { doI18n } from "pankosmia-lib/i18n";
 import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import { i18nContext } from "pankosmia-rcl";
+
+// Swap two zone ids wherever they appear in layout.zoneId, at any depth
+function swapIdsIn(node, a, b) {
+  if (Array.isArray(node)) return node.map((n) => swapIdsIn(n, a, b));
+  if (node === a) return b;
+  if (node === b) return a;
+  return node;
+}
 
 export default function PanWorkspaceManager({
   setModified,
@@ -28,13 +36,24 @@ export default function PanWorkspaceManager({
   const initLayout = currentLayout.layout.init;
 
   const [activeZoneId, setActiveZoneId] = useState(currentLayout.layout.editor);
-  const [editingTile, setEditingTile] = useState(() => {
-    const editorZone = currentLayout.zones.find(
-      (zone) => zone.id === currentLayout.layout.editor,
-    );
-    const firstTile = editorZone?.tiles[0];
-    return firstTile ? { zoneId: editorZone.id, tileId: firstTile.id } : null;
-  });
+  // The editing tile is always the first tile of the editor zone, so it is
+  // DERIVED from the layout instead of being kept in state. A state copy went
+  // stale whenever the layout was rebuilt from outside (e.g. adding a zone
+  // from the "Add to workspace" dialog): it kept pointing at the old
+  // zone/tile, no tile matched it any more, and the editor disappeared.
+  const editorZoneId = currentLayout.layout.editor;
+  const editorTileId = currentLayout.zones.find(
+    (zone) => zone.id === editorZoneId,
+  )?.tiles[0]?.id;
+  const editingTile = useMemo(
+    () =>
+      editorZoneId !== undefined &&
+      editorZoneId !== null &&
+      editorTileId !== undefined
+        ? { zoneId: editorZoneId, tileId: editorTileId }
+        : null,
+    [editorZoneId, editorTileId],
+  );
   // Only reset the active zone when the editor actually changes,
   // not on every layout edit (otherwise changing displayMode would reset it)
   useEffect(() => {
@@ -42,6 +61,56 @@ export default function PanWorkspaceManager({
   }, [currentLayout.layout.editor]);
 
   const [metadataSummaries, setMetadataSummaries] = useState(null);
+
+  /* ---------------------------------------------------------------- */
+  /* Swap zone                                                          */
+  /* ---------------------------------------------------------------- */
+  // id of the zone the user started swapping from, or null.
+  // Zone ids start at 0: always compare with null, never test truthiness.
+  const [swappingZoneId, setSwappingZoneId] = useState(null);
+
+  // Moving a zone remounts it, which would throw away the editor's unsaved
+  // changes: while there are some, the editor zone can't be swapped.
+  const isSwapLocked = (zoneId) =>
+    Boolean(modified) && zoneId === currentLayout.layout.editor;
+  const canSwap = zones.length > 1;
+
+  const startSwap = (zoneId) => setSwappingZoneId(zoneId);
+  const cancelSwap = () => setSwappingZoneId(null);
+
+  const swapWith = (targetId) => {
+    const sourceId = swappingZoneId;
+    setSwappingZoneId(null);
+    if (sourceId === null || sourceId === targetId) return;
+    setCurrentLayout((prev) => ({
+      ...prev,
+      layout: {
+        ...prev.layout,
+        // positions are swapped; each zone keeps its tiles, display mode
+        // and editor role (layout.editor / editingTile follow the zone id)
+        zoneId: swapIdsIn(prev.layout.zoneId, sourceId, targetId),
+      },
+    }));
+  };
+
+  // Leave swap mode if the source zone disappears, or becomes locked
+  useEffect(() => {
+    if (swappingZoneId === null) return;
+    const sourceExists = zones.some((z) => z.id === swappingZoneId);
+    if (!sourceExists || isSwapLocked(swappingZoneId)) {
+      setSwappingZoneId(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zones, swappingZoneId, modified, currentLayout.layout.editor]);
+
+  const swapPropsFor = (zoneId) => ({
+    swappingZoneId,
+    onStartSwap: canSwap && !isSwapLocked(zoneId) ? startSwap : undefined,
+    onSwapWith: isSwapLocked(zoneId) ? undefined : swapWith,
+    onCancelSwap: cancelSwap,
+  });
+
+  /* ---------------------------------------------------------------- */
 
   const handleMetadataSaved = async (updated) => {
     // summaries are keyed by path, the entries don't carry local_path themselves
@@ -65,6 +134,7 @@ export default function PanWorkspaceManager({
       return false;
     }
   };
+
   const updateZone = (id, newZoneData) => {
     setCurrentLayout((prev) => ({
       ...prev,
@@ -131,7 +201,7 @@ export default function PanWorkspaceManager({
         }),
       };
     });
-    setEditingTile({ zoneId: editorZone.id, tileId: editorTile.id });
+    // editingTile follows automatically (derived from the layout)
     setActiveZoneId(editorZone.id);
   };
 
@@ -150,6 +220,7 @@ export default function PanWorkspaceManager({
   };
 
   const getZone = (id) => zones.find((z) => z.id === id);
+
   useEffect(() => {
     async function getSummaries() {
       const fullMetadataResponse = await getJson(
@@ -163,6 +234,26 @@ export default function PanWorkspaceManager({
     }
     getSummaries();
   }, []);
+
+  // Props shared by every zone, whichever wrapper renders it
+  const zonePropsFor = (zone) => ({
+    summaries: metadataSummaries,
+    zone,
+    zoneID: zone.id,
+    layout: currentLayout.layout,
+    removeZone,
+    activeZoneId,
+    setActiveZoneId,
+    editingTile,
+    updateZone,
+    setEditorResource,
+    setModified,
+    modified,
+    onMetadataSaved: handleMetadataSaved,
+    EditorMuncher,
+    ...swapPropsFor(zone.id),
+  });
+
   return (
     metadataSummaries && (
       <div
@@ -220,95 +311,41 @@ export default function PanWorkspaceManager({
                           return (
                             <ZoneWithSeparator
                               key={`zone-${zone.id}`}
-                              summaries={metadataSummaries}
-                              zone={zone}
-                              zoneID={zone.id}
-                              layout={currentLayout.layout}
                               orientation={layoutOrder[idArr] ?? "horizontal"}
-                              removeZone={removeZone}
-                              activeZoneId={activeZoneId}
-                              setActiveZoneId={setActiveZoneId}
-                              editingTile={editingTile}
-                              updateZone={updateZone}
-                              setEditorResource={setEditorResource}
-                              setModified={setModified}
-                              modified={modified}
-                              onMetadataSaved={handleMetadataSaved}
-                              EditorMuncher={EditorMuncher}
-                            />
-                          );
-                        } else {
-                          return (
-                            <ZoneWithoutSeparator
-                              key={`zone-${zone.id}`}
-                              summaries={metadataSummaries}
-                              zone={zone}
-                              zoneID={zone.id}
-                              layout={currentLayout.layout}
-                              removeZone={removeZone}
-                              activeZoneId={activeZoneId}
-                              setActiveZoneId={setActiveZoneId}
-                              editingTile={editingTile}
-                              updateZone={updateZone}
-                              setEditorResource={setEditorResource}
-                              setModified={setModified}
-                              modified={modified}
-                              onMetadataSaved={handleMetadataSaved}
-                              EditorMuncher={EditorMuncher}
+                              {...zonePropsFor(zone)}
                             />
                           );
                         }
+                        return (
+                          <ZoneWithoutSeparator
+                            key={`zone-${zone.id}`}
+                            {...zonePropsFor(zone)}
+                          />
+                        );
                       })}
                     </Group>
                   </Panel>
                 </Fragment>
               );
-            } else {
-              const zone = getZone(arrayIds[0]);
-              if (!zone) return null;
-              if (idArr > 0) {
-                return (
-                  <ZoneWithSeparator
-                    key={`zone-${zone.id}`}
-                    summaries={metadataSummaries}
-                    zone={zone}
-                    zoneID={zone.id}
-                    orientation={initLayout}
-                    layout={currentLayout.layout}
-                    activeZoneId={activeZoneId}
-                    setActiveZoneId={setActiveZoneId}
-                    editingTile={editingTile}
-                    removeZone={removeZone}
-                    updateZone={updateZone}
-                    setEditorResource={setEditorResource}
-                    setModified={setModified}
-                    modified={modified}
-                    onMetadataSaved={handleMetadataSaved}
-                    EditorMuncher={EditorMuncher}
-                  />
-                );
-              } else {
-                return (
-                  <ZoneWithoutSeparator
-                    key={`zone-${zone.id}`}
-                    summaries={metadataSummaries}
-                    zone={zone}
-                    layout={currentLayout.layout}
-                    zoneID={zone.id}
-                    removeZone={removeZone}
-                    activeZoneId={activeZoneId}
-                    setActiveZoneId={setActiveZoneId}
-                    editingTile={editingTile}
-                    updateZone={updateZone}
-                    setEditorResource={setEditorResource}
-                    setModified={setModified}
-                    modified={modified}
-                    onMetadataSaved={handleMetadataSaved}
-                    EditorMuncher={EditorMuncher}
-                  />
-                );
-              }
             }
+
+            const zone = getZone(arrayIds[0]);
+            if (!zone) return null;
+            if (idArr > 0) {
+              return (
+                <ZoneWithSeparator
+                  key={`zone-${zone.id}`}
+                  orientation={initLayout}
+                  {...zonePropsFor(zone)}
+                />
+              );
+            }
+            return (
+              <ZoneWithoutSeparator
+                key={`zone-${zone.id}`}
+                {...zonePropsFor(zone)}
+              />
+            );
           })}
         </Group>
       </div>

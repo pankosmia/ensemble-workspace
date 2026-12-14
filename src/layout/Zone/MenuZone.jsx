@@ -36,6 +36,7 @@ export default function MenuZone({
   isEditor = false,
   obsMode = false,
   onAddToZone,
+  onSwapZone, // undefined → "Swap zone" is disabled (e.g. only one zone)
   onChangeDisplayMode,
   onRemoveZone,
 }) {
@@ -96,7 +97,13 @@ export default function MenuZone({
           </ListItemText>
         </MenuItem>
 
-        <MenuItem>
+        <MenuItem
+          disabled={!onSwapZone}
+          onClick={() => {
+            closeMenu();
+            onSwapZone?.();
+          }}
+        >
           <ListItemIcon>
             <MoveDownOutlinedIcon />
           </ListItemIcon>

@@ -4,6 +4,7 @@ import PanWorkspaceZone from "./PanWorkspaceZone";
 import { useTheme } from "@mui/material";
 import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
+
 export default function ZoneWithSeparator({
   zone,
   zoneID,
@@ -20,33 +21,27 @@ export default function ZoneWithSeparator({
   editingTile,
   onMetadataSaved,
   EditorMuncher,
+  swappingZoneId,
+  onStartSwap,
+  onSwapWith,
+  onCancelSwap,
 }) {
   const theme = useTheme();
+  const SeparatorIcon =
+    orientation === "vertical" ? MoreHorizOutlinedIcon : MoreVertOutlinedIcon;
+
   return (
     <>
-      {orientation === "vertical" ? (
-        <Separator
-          key={`sep-${zoneID}`}
-          className="workspace-separator"
-          style={{ background: theme.palette.primary.light }}
-        >
-          <MoreHorizOutlinedIcon
-            fontSize="small"
-            sx={{ color: theme.palette.primary.contrastText }}
-          />
-        </Separator>
-      ) : (
-        <Separator
-          key={`sep-${zoneID}`}
-          className="workspace-separator"
-          style={{ background: theme.palette.primary.light }}
-        >
-          <MoreVertOutlinedIcon
-            fontSize="small"
-            sx={{ color: theme.palette.primary.contrastText }}
-          />
-        </Separator>
-      )}
+      <Separator
+        key={`sep-${zoneID}`}
+        className="workspace-separator"
+        style={{ background: theme.palette.primary.light }}
+      >
+        <SeparatorIcon
+          fontSize="small"
+          sx={{ color: theme.palette.primary.contrastText }}
+        />
+      </Separator>
 
       <Panel
         key={zoneID}
@@ -69,6 +64,10 @@ export default function ZoneWithSeparator({
           editingTile={editingTile}
           onMetadataSaved={onMetadataSaved}
           EditorMuncher={EditorMuncher}
+          swappingZoneId={swappingZoneId}
+          onStartSwap={onStartSwap}
+          onSwapWith={onSwapWith}
+          onCancelSwap={onCancelSwap}
         />
       </Panel>
     </>

@@ -2,19 +2,23 @@
   "layout": {
     "init": "horizontal",
     "order": [null, null],
-    "zoneId": [[0], [1]],
+    "zoneId": [[1], [0]],
     "editor": 1
   },
   "zones": [
     {
       "id": 0,
       "displayMode": "Columns",
-      "order": [0],
+      "order": [1, 0],
       "tiles": [
         {
           "id": 0,
+          "src": "_local_/_local_/en_bsb"
+        },
+        {
+          "id": 1,
           "name": "Tile 2",
-          "src": "_local_/_local_/en_sq"
+          "src": "_local_/_local_/en_ust"
         }
       ]
     },
@@ -25,7 +29,6 @@
       "tiles": [
         {
           "id": 0,
-          "name": "Tile 1",
           "src": "_local_/_local_/en_sq"
         }
       ]

@@ -6,13 +6,16 @@ export default function ZoneWithoutSeparator({
   zoneID,
   removeZone,
   updateZone,
+  setEditorResource,
   summaries,
   layout,
   modified,
   setModified,
   activeZoneId,
   setActiveZoneId,
+  editingTile,
   onMetadataSaved,
+  EditorMuncher,
 }) {
   return (
     <Panel
@@ -27,12 +30,15 @@ export default function ZoneWithoutSeparator({
         zoneID={zoneID}
         onRemoveZone={removeZone}
         onUpdateZone={updateZone}
+        setEditorResource={setEditorResource}
         layout={layout}
         setModified={setModified}
         modified={modified}
         activeZoneId={activeZoneId}
         setActiveZoneId={setActiveZoneId}
+        editingTile={editingTile}
         onMetadataSaved={onMetadataSaved}
+        EditorMuncher={EditorMuncher}
       />
     </Panel>
   );

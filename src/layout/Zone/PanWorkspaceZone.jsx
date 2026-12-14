@@ -24,10 +24,13 @@ export default function PanWorkspaceZone({
   layout,
   onRemoveZone,
   onUpdateZone,
+  setEditorResource,
   setModified,
   activeZoneId,
   setActiveZoneId,
+  editingTile,
   onMetadataSaved,
+  EditorMuncher,
 }) {
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
@@ -71,6 +74,21 @@ export default function PanWorkspaceZone({
     setTileUi([...zone.tiles]);
   }, [zone]);
 
+  useEffect(() => {
+    if (editingTile?.zoneId === zoneID) {
+      setActiveTileId(editingTile.tileId);
+    }
+  }, [editingTile, zoneID]);
+
+  // the paired resource is derived from the path, only src changes
+  const switchTileSource = (tile, path) => {
+    onUpdateZone(zoneID, {
+      tiles: zone.tiles.map((t) =>
+        t.id === tile.id ? { ...t, src: path } : t,
+      ),
+    });
+  };
+
   const displayMode =
     zone.displayMode ?? (zone.orientation === "vertical" ? "Rows" : "Columns");
   const isRows = displayMode === "Rows";
@@ -79,7 +97,6 @@ export default function PanWorkspaceZone({
     displayMode === "Tabs"
       ? orderedTiles.filter((t) => t.id === activeTileId)
       : orderedTiles;
-
   return (
     <div
       style={{
@@ -142,15 +159,23 @@ export default function PanWorkspaceZone({
                 <PanWorkspaceTileFrame
                   tile={tile}
                   summary={summaries[tile.src]}
+                  summaries={summaries}
                   isSelected={
                     activeZoneId === zoneID && activeTileId === tile.id
                   }
                   isLast={index === visibleTiles.length - 1}
-                  isEditor={isEditorZone}
+                  isEditor={isEditorZone && tile.id === zone.tiles[0]?.id}
+                  editing={
+                    editingTile?.zoneId === zoneID &&
+                    editingTile?.tileId === tile.id
+                  }
+                  onEdit={() => setEditorResource(zoneID, tile.id)}
+                  onSelectSource={(path) => switchTileSource(tile, path)}
                   onSelect={() => setActiveTileId(tile.id)}
                   onModifiedChange={handleTileModifiedChange}
                   onMetadataSaved={onMetadataSaved}
                   product={product}
+                  EditorMuncher={EditorMuncher}
                 />
               )}
             </Panel>,

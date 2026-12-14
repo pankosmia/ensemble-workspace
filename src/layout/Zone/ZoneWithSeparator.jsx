@@ -11,12 +11,15 @@ export default function ZoneWithSeparator({
   orientation,
   removeZone,
   updateZone,
+  setEditorResource,
   summaries,
   setModified,
   modified,
   activeZoneId,
   setActiveZoneId,
+  editingTile,
   onMetadataSaved,
+  EditorMuncher,
 }) {
   const theme = useTheme();
   return (
@@ -57,12 +60,15 @@ export default function ZoneWithSeparator({
           summaries={summaries}
           onRemoveZone={removeZone}
           onUpdateZone={updateZone}
+          setEditorResource={setEditorResource}
           layout={layout}
           setModified={setModified}
           modified={modified}
           activeZoneId={activeZoneId}
           setActiveZoneId={setActiveZoneId}
+          editingTile={editingTile}
           onMetadataSaved={onMetadataSaved}
+          EditorMuncher={EditorMuncher}
         />
       </Panel>
     </>

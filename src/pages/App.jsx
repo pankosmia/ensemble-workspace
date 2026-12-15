@@ -1,40 +1,75 @@
 import { i18nContext } from "pankosmia-rcl";
 import PanWorkspaceManager from "../layout/PanWorkspaceManager";
 import AdvancedAppBar from "../layout/Navigation/AppBar/AdvancedAppBar";
-import { useContext, useState, useEffect, useMemo } from "react";
+import { useContext, useState, useEffect, useMemo, useRef } from "react";
 import { getJson, postEmpty } from "pankosmia-lib/http";
 import { enqueueSnackbar } from "notistack";
 import { doI18n } from "pankosmia-lib/i18n";
 import NavigationWrapper from "../layout/Navigation/NavigationWrapper";
 import { Box } from "@mui/system";
-import jsonV1 from "../layout/jsonV1.json";
+import { CircularProgress } from "@mui/material";
 import { useClientInterfaces } from "../layout/Navigation/AppBar/hooks";
+import {
+  EMPTY_LAYOUT,
+  isLayout,
+  useSavedWorkspaces,
+} from "../layout/Navigation/Workspaces/workspaces";
+
 function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
   const { i18nRef } = useContext(i18nContext);
 
-  const [currentLayout, setCurrentLayout] = useState(jsonV1);
-  const editorZone = currentLayout.zones.find(
+  // Saved workspaces + the one open last time (client settings on the server)
+  const savedWorkspaces = useSavedWorkspaces();
+
+  // null until the saved workspaces are loaded
+  const [currentLayout, setCurrentLayout] = useState(null);
+
+  // On arrival (once): what was on screen last time, saved or not;
+  // else the saved version of the open workspace; else empty
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (!savedWorkspaces.loaded || restoredRef.current) return;
+    restoredRef.current = true;
+
+    if (savedWorkspaces.loadError) {
+      enqueueSnackbar(
+        doI18n(
+          "pages:ensemble-workspace:workspace_load_error",
+          i18nRef.current,
+        ),
+        { variant: "error" },
+      );
+    }
+
+    const openWorkspace = savedWorkspaces.workspaces.find(
+      (w) => w.id === savedWorkspaces.currentWorkspaceId,
+    );
+    const restored = isLayout(savedWorkspaces.lastLayout)
+      ? savedWorkspaces.lastLayout
+      : (openWorkspace?.layout ?? EMPTY_LAYOUT);
+    setCurrentLayout(structuredClone(restored));
+  }, [
+    savedWorkspaces.loaded,
+    savedWorkspaces.loadError,
+    savedWorkspaces.lastLayout,
+    savedWorkspaces.workspaces,
+    savedWorkspaces.currentWorkspaceId,
+    i18nRef,
+  ]);
+
+  // Store the layout on screen at every change (debounced in the hook),
+  // so a reload never loses it, even if it was never saved as a workspace
+  const { autosaveLayout } = savedWorkspaces;
+  useEffect(() => {
+    if (currentLayout) autosaveLayout(currentLayout);
+  }, [currentLayout, autosaveLayout]);
+
+  const editorZone = currentLayout?.zones.find(
     (zone) => zone.id === currentLayout.layout.editor,
   );
   const editorResourcePath = editorZone?.tiles[0]?.src;
-  console.log(currentLayout);
-  // const [storageId, setStorageId] = useState(null);
-  // import("../../storage_id.json").then((r) => setStorageId(r.default.id));
-
-  // useEffect(() => {
-  //   if (storageId) {
-  //     const payload = JSON.stringify({ settings: myJson });
-  //     postJson(`/api/client-settings/${storageId}`, payload, false);
-  //   }
-  // }, [storageId]);
-
-  //  useEffect(() => {
-  //   if (storageId) {
-  //     let reponse = getJson(`/api/client-settings/${storageId}`, false).then(e => console.log(e));
-  //   }
-  // }, [storageId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -102,6 +137,23 @@ function App() {
           })),
     );
   }, [clientInterfaces]);
+
+  // Waiting for the saved workspaces
+  if (!currentLayout) {
+    return (
+      <Box
+        sx={{
+          height: "100dvh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
+
   return (
     <Box sx={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
       <AdvancedAppBar
@@ -112,15 +164,20 @@ function App() {
         }
         currentLayout={currentLayout}
         setCurrentLayout={setCurrentLayout}
+        modified={modified}
+        savedWorkspaces={savedWorkspaces}
       />
       <Box sx={{ flex: 1, minHeight: 0 }}>
-        <PanWorkspaceManager
-          currentLayout={currentLayout}
-          setCurrentLayout={setCurrentLayout}
-          setModified={setModified}
-          modified={modified}
-          EditorMuncher={EditorMuncher}
-        />
+        {/* no zone (first visit, New): nothing to show until a resource is added */}
+        {currentLayout.zones.length > 0 && (
+          <PanWorkspaceManager
+            currentLayout={currentLayout}
+            setCurrentLayout={setCurrentLayout}
+            setModified={setModified}
+            modified={modified}
+            EditorMuncher={EditorMuncher}
+          />
+        )}
       </Box>
     </Box>
   );

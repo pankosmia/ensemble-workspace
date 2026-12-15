@@ -97,6 +97,14 @@ export default function PanWorkspaceZone({
     return [...sorted, ...missing];
   }, [zone.tiles, zone.order]);
 
+  // keep a valid active tile when the tiles change (tile removed, workspace
+  // opened or started anew): otherwise Tabs mode would show nothing
+  useEffect(() => {
+    if (!orderedTiles.some((t) => t.id === activeTileId)) {
+      setActiveTileId(orderedTiles[0]?.id);
+    }
+  }, [orderedTiles, activeTileId]);
+
   useEffect(() => {
     setTileUi([...zone.tiles]);
   }, [zone]);

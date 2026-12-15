@@ -16,6 +16,8 @@ export default function AdvancedAppBar({
   navigation,
   currentLayout,
   setCurrentLayout,
+  modified = false, // unsaved changes in the editor
+  savedWorkspaces, // from useSavedWorkspaces(), owned by App
 }) {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
@@ -61,6 +63,8 @@ export default function AdvancedAppBar({
           menu={layoutMenu}
           currentLayout={currentLayout}
           setCurrentLayout={setCurrentLayout}
+          modified={modified}
+          savedWorkspaces={savedWorkspaces}
         />
 
         {!isSmallScreen && (

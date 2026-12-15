@@ -5,10 +5,14 @@ import {
 } from "pankosmia-rcl";
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
-import layoutLib from "./LayoutLib.json";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
-import { layouts } from "./LayoutSelectionUtils";
+import {
+  layouts,
+  findLayoutKey,
+  getLayoutTemplate,
+  layoutCountKey,
+} from "./LayoutSelectionUtils";
 import { ToggleButtonGroup } from "@mui/material";
 
 // Accepts a src string, a tile-like object, or an array of either
@@ -20,25 +24,6 @@ function toTiles(res) {
     );
 }
 
-// What defines a layout: main orientation, zones per slot,
-// and the orientation inside a slot (only when it holds 2+ zones)
-const layoutShape = (l) =>
-  JSON.stringify({
-    init: l.init,
-    slots: l.zoneId.map((slot) => slot.length),
-    order: l.zoneId.map((slot, i) =>
-      slot.length > 1 ? (l.order?.[i] ?? "horizontal") : null,
-    ),
-  });
-
-function findLayoutKey(layout) {
-  const target = layoutShape(layout);
-  const count = String(layout.zoneId.flat().length - 1);
-  const i = (layoutLib[count] ?? []).findIndex(
-    (t) => layoutShape(t.layout) === target,
-  );
-  return i === -1 ? null : `${count}-${i}`;
-}
 export default function LayoutSelectionDialog({
   setCurrentLayout,
   currentLayout,
@@ -52,10 +37,13 @@ export default function LayoutSelectionDialog({
   const hasNew = newTiles.length > 0;
   const iconSelected = hasNew ? null : findLayoutKey(currentLayout.layout);
   const targetCount = currentLayout.zones.length + (hasNew ? 1 : 0);
-  function goToNewLayout([count, variant]) {
-    const template = structuredClone(layoutLib[count][variant]);
+
+  function goToNewLayout(key) {
+    const template = getLayoutTemplate(key);
+    if (!template) return;
     const editorId = template.layout.editor;
 
+    // undefined when the workspace is empty (first resource)
     const oldEditor = currentLayout.zones.find(
       (z) => z.id === currentLayout.layout.editor,
     );
@@ -67,13 +55,14 @@ export default function LayoutSelectionDialog({
       .filter((id) => id !== editorId);
 
     const zones = [
-      { ...oldEditor, id: editorId },
+      ...(oldEditor ? [{ ...oldEditor, id: editorId }] : []),
       ...others.map((z, i) => ({ ...z, id: freeIds[i] })),
     ];
 
-    // The new zone takes the last free id of the template
     if (hasNew) {
-      const newId = freeIds[others.length];
+      // no editor yet: the new resource becomes the editor zone;
+      // otherwise it takes the next free id of the template
+      const newId = oldEditor ? freeIds[others.length] : editorId;
       const shell = template.zones.find((z) => z.id === newId);
 
       zones.push({
@@ -90,9 +79,9 @@ export default function LayoutSelectionDialog({
     setLayoutDialogOpen(false);
   }
 
-  const availableLayouts = layouts.filter(
-    ({ key }) => key[0] === String(targetCount - 1),
-  );
+  // layouts for the number of zones we will have ("-1" for a single zone)
+  const countKey = layoutCountKey(targetCount);
+  const availableLayouts = layouts.filter(({ key }) => key[0] === countKey);
   const groups = Object.entries(
     Object.groupBy(availableLayouts, ({ group }) => group),
   );
@@ -123,7 +112,12 @@ export default function LayoutSelectionDialog({
             <ToggleButtonGroup
               value={iconSelected}
               exclusive
-              onChange={(_, value) => value && goToNewLayout(value.split("-"))}
+              onChange={(_, value) => {
+                if (!value) return;
+                // "-1-0".split("-") would break the "-1": split on the last dash
+                const cut = value.lastIndexOf("-");
+                goToNewLayout([value.slice(0, cut), value.slice(cut + 1)]);
+              }}
             >
               {items.map(({ key, Icon }) => (
                 <ToggleButton key={key.join("-")} value={key.join("-")}>

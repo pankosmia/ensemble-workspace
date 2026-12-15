@@ -132,6 +132,90 @@
       "fr": "Dupliquer le projet"
     },
     "swap": { "en": "Swap", "fr": "Permuter" },
-    "swapping": { "en": "Swapping…", "fr": "Permutation…" }
+    "swapping": { "en": "Swapping…", "fr": "Permutation…" },
+    "remove_tile": {
+      "en": "Remove resource",
+      "fr": "Retirer la ressource"
+    },
+    "new_workspace": {
+      "en": "New workspace",
+      "fr": "Nouvel espace de travail"
+    },
+    "open_workspace": {
+      "en": "Open workspace",
+      "fr": "Ouvrir un espace de travail"
+    },
+    "save_workspace": {
+      "en": "Save workspace",
+      "fr": "Enregistrer l'espace de travail"
+    },
+    "new_workspace_title": {
+      "en": "Start new workspace?",
+      "fr": "Démarrer un nouvel espace de travail ?"
+    },
+    "new_workspace_text": {
+      "en": "The current workspace will be closed. Save it first if you want to reopen it later. This only impacts the layout on your device and won't delete any resource.",
+      "fr": "L'espace de travail actuel sera fermé. Enregistrez-le d'abord si vous voulez le rouvrir plus tard. Cela ne concerne que la disposition sur votre appareil et ne supprime aucune ressource."
+    },
+    "start": {
+      "en": "Start",
+      "fr": "Démarrer"
+    },
+    "no_saved_workspace": {
+      "en": "No saved workspace yet.",
+      "fr": "Aucun espace de travail enregistré pour l'instant."
+    },
+    "delete_workspace_title": {
+      "en": "Delete?",
+      "fr": "Supprimer ?"
+    },
+    "delete_workspace_text": {
+      "en": "The workspace will be permanently deleted. This only impacts what is opened and the layout. Associated files will remain intact.",
+      "fr": "L'espace de travail sera définitivement supprimé. Cela ne concerne que ce qui est ouvert et la disposition. Les fichiers associés restent intacts."
+    },
+    "delete": {
+      "en": "Delete",
+      "fr": "Supprimer"
+    },
+    "save": {
+      "en": "Save",
+      "fr": "Enregistrer"
+    },
+    "update_workspace_title": {
+      "en": "Update existing workspace?",
+      "fr": "Mettre à jour l'espace de travail existant ?"
+    },
+    "update_workspace_text": {
+      "en": "This workspace already exists and will be updated with the current resources, layout and state of the zones.",
+      "fr": "Cet espace de travail existe déjà et sera mis à jour avec les ressources, la disposition et l'état des zones actuels."
+    },
+    "update": {
+      "en": "Update",
+      "fr": "Mettre à jour"
+    },
+    "resource": {
+      "en": "resource",
+      "fr": "ressource"
+    },
+    "resources": {
+      "en": "resources",
+      "fr": "ressources"
+    },
+    "workspace_saved": {
+      "en": "Workspace saved",
+      "fr": "Espace de travail enregistré"
+    },
+    "workspace_load_error": {
+      "en": "Could not load your workspaces. Changes won't be saved until the page is reloaded.",
+      "fr": "Impossible de charger vos espaces de travail. Les modifications ne seront pas enregistrées avant le rechargement de la page."
+    },
+    "workspace_storage_error": {
+      "en": "Could not save the workspaces",
+      "fr": "Impossible d'enregistrer les espaces de travail"
+    },
+    "save_changes_first": {
+      "en": "Save your changes before changing workspace",
+      "fr": "Enregistrez vos modifications avant de changer d'espace de travail"
+    }
   }
 }

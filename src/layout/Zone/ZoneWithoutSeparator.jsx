@@ -16,6 +16,10 @@ export default function ZoneWithoutSeparator({
   editingTile,
   onMetadataSaved,
   EditorMuncher,
+  swappingZoneId,
+  onStartSwap,
+  onSwapWith,
+  onCancelSwap,
 }) {
   return (
     <Panel
@@ -39,6 +43,10 @@ export default function ZoneWithoutSeparator({
         editingTile={editingTile}
         onMetadataSaved={onMetadataSaved}
         EditorMuncher={EditorMuncher}
+        swappingZoneId={swappingZoneId}
+        onStartSwap={onStartSwap}
+        onSwapWith={onSwapWith}
+        onCancelSwap={onCancelSwap}
       />
     </Panel>
   );

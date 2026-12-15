@@ -1,13 +1,19 @@
 import { Group } from "react-resizable-panels";
-import { Tabs, Tab } from "@mui/material";
+import { Alert, Button, Snackbar, Tabs, Tab } from "@mui/material";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
 import { useEffect, useState, useContext, useMemo, useCallback } from "react";
-import { currentProjectContext, productContext } from "pankosmia-rcl";
+import MoveDownOutlinedIcon from "@mui/icons-material/MoveDownOutlined";
+import { doI18n } from "pankosmia-lib/i18n";
+import {
+  currentProjectContext,
+  productContext,
+  i18nContext,
+} from "pankosmia-rcl";
 import MenuZone from "./MenuZone";
 import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
 import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
-
+import { alpha } from "@mui/material/styles";
 // CSS order: top-left, top-right, bottom-right, bottom-left
 function tileRadius(isFirst, isLast, isVertical, isTabs) {
   const r = (on) => (on ? 4 : 0);
@@ -32,9 +38,15 @@ export default function PanWorkspaceZone({
   editingTile,
   onMetadataSaved,
   EditorMuncher,
+  // Swap zone: owned by the workspace, because it involves two zones
+  swappingZoneId = null, // id of the zone the user started swapping from, or null
+  onStartSwap, // (zoneId) => void; undefined → swap disabled in the menu
+  onSwapWith, // (targetZoneId) => void; undefined → this zone can't be a target
+  onCancelSwap, // () => void
 }) {
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
+  const { i18nRef } = useContext(i18nContext);
 
   // Loaded once per zone (the zone stays mounted), then passed down to the
   // toolbars. If each toolbar loaded them itself, a freshly mounted toolbar
@@ -46,6 +58,14 @@ export default function PanWorkspaceZone({
   const [activeTileId, setActiveTileId] = useState(zone.tiles[0]?.id);
 
   const isEditorZone = layout.editor === zoneID;
+
+  // zone ids start at 0, so compare with null instead of testing truthiness
+  const isSwapping = swappingZoneId !== null && swappingZoneId !== undefined;
+  const isSwapSource = isSwapping && swappingZoneId === zoneID;
+  // onSwapWith is left undefined for a zone that can't be swapped right now
+  // (the editor zone with unsaved changes), so it gets no overlay
+  const isSwapTarget =
+    isSwapping && swappingZoneId !== zoneID && typeof onSwapWith === "function";
 
   // Unsaved state of each editor tile of this zone: { [tileId]: boolean }
   const [modifiedTiles, setModifiedTiles] = useState({});
@@ -216,11 +236,74 @@ export default function PanWorkspaceZone({
           displayMode={displayMode}
           isEditor={isEditorZone}
           onAddToZone={handleAddToZone}
+          onSwapZone={onStartSwap ? () => onStartSwap(zoneID) : undefined}
           onChangeDisplayMode={(mode) =>
             onUpdateZone(zoneID, { displayMode: mode })
           }
           onRemoveZone={() => onRemoveZone(zoneID)}
         />
+      )}
+      {isSwapTarget && (
+        <Button
+          variant="outlined"
+          color="secondary"
+          size="large"
+          startIcon={<MoveDownOutlinedIcon />}
+          onClick={() => onSwapWith?.(zoneID)}
+          sx={(theme) => {
+            // même voile secondary que le survol d'un bouton outlined de base,
+            // posé PAR-DESSUS le gris au lieu de le remplacer
+            const tint = (opacity) => {
+              const c = alpha(theme.palette.secondary.main, opacity);
+              return `linear-gradient(${c}, ${c})`;
+            };
+            return {
+              position: "absolute",
+              inset: 0,
+              zIndex: 2, // au-dessus des tuiles, de la barre d'onglets et du menu de zone
+              borderRadius: "4px",
+              borderWidth: 5,
+              textTransform: "none",
+              color: "common.white",
+              backgroundColor: theme.palette.action.active,
+              "&:hover": {
+                backgroundColor: theme.palette.action.active, // on garde le gris
+                backgroundImage: tint(theme.palette.action.hoverOpacity),
+              },
+              "&.Mui-focusVisible": {
+                backgroundImage: tint(theme.palette.action.focusOpacity),
+              },
+            };
+          }}
+        >
+          {doI18n("pages:ensemble-workspace:swap", i18nRef.current)}
+        </Button>
+      )}
+
+      {isSwapSource && (
+        <Snackbar
+          open
+          anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+          onClose={(_, reason) => {
+            if (reason === "escapeKeyDown") onCancelSwap?.();
+          }}
+        >
+          <Alert
+            severity="info"
+            action={
+              <Button
+                size="small"
+                variant="outlined"
+                color="info"
+                onClick={() => onCancelSwap?.()}
+              >
+                {doI18n("library:pankosmia-rcl:cancel", i18nRef.current)}
+              </Button>
+            }
+          >
+            {doI18n("pages:ensemble-workspace:swapping", i18nRef.current)}
+          </Alert>
+        </Snackbar>
       )}
     </div>
   );

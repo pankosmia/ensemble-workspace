@@ -8,6 +8,7 @@ import ToolbarResourceSelected from "../Toolbar/ToolbarResourceSelected";
  * Owns the editor ref, so the toolbar's save button can call editorRef.current.save().
  * `clients` / `clientInterfaces` are loaded once by the zone and passed to the
  * toolbar, so a newly selected toolbar renders complete on its first frame.
+ * `onRemove` is undefined when the zone doesn't allow removing this tile.
  */
 export default function PanWorkspaceTileFrame({
   tile,
@@ -20,6 +21,7 @@ export default function PanWorkspaceTileFrame({
   onEdit,
   onSelectSource,
   onSelect,
+  onRemove,
   onModifiedChange,
   onMetadataSaved,
   product,
@@ -60,7 +62,11 @@ export default function PanWorkspaceTileFrame({
         display: "flex",
         flexDirection: "column",
       }}
-      onPointerDownCapture={onSelect}
+      onPointerDownCapture={(e) => {
+        // the X must not select the tile, or its toolbar swaps and the click is lost
+        if (e.target.closest?.("[data-no-select]")) return;
+        onSelect?.();
+      }}
     >
       {isSelected ? (
         <ToolbarResourceSelected
@@ -73,6 +79,7 @@ export default function PanWorkspaceTileFrame({
           onSelectSource={onSelectSource}
           unsavedChanges={unsavedChanges}
           onSave={isEditing ? handleSave : undefined}
+          onRemove={onRemove}
           clients={clients}
           clientInterfaces={clientInterfaces}
           EditorMuncher={EditorMuncher}
@@ -81,6 +88,7 @@ export default function PanWorkspaceTileFrame({
         <ToolbarResourceNotSelected
           metadata={metadata}
           unsavedChanges={unsavedChanges}
+          onRemove={onRemove}
         />
       )}
       <div

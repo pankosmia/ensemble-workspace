@@ -120,6 +120,39 @@ export default function PanWorkspaceZone({
     [zone.tiles, zone.order, zoneID, onUpdateZone],
   );
 
+  // Remove a tile from this zone (called from the X in the tile's toolbar)
+  const handleRemoveTile = useCallback(
+    (tileId) => {
+      // last tile → remove the whole zone instead of leaving it empty
+      if (zone.tiles.length <= 1) {
+        onRemoveZone(zoneID);
+        return;
+      }
+
+      const currentOrder = zone.order ?? zone.tiles.map((t) => t.id);
+      onUpdateZone(zoneID, {
+        tiles: zone.tiles.filter((t) => t.id !== tileId),
+        order: currentOrder.filter((id) => id !== tileId),
+      });
+
+      // forget its unsaved flag (the frame unmounts without reporting false)
+      setModifiedTiles((prev) => {
+        if (!(tileId in prev)) return prev;
+        const { [tileId]: _removed, ...rest } = prev;
+        return rest;
+      });
+
+      // if it was the active tile (always the case in Tabs), select a neighbour
+      setActiveTileId((prev) => {
+        if (prev !== tileId) return prev;
+        const ids = orderedTiles.map((t) => t.id);
+        const i = ids.indexOf(tileId);
+        return ids[i + 1] ?? ids[i - 1];
+      });
+    },
+    [zone.tiles, zone.order, zoneID, onUpdateZone, onRemoveZone, orderedTiles],
+  );
+
   useEffect(() => {
     if (editingTile?.zoneId === zoneID) {
       setActiveTileId(editingTile.tileId);
@@ -155,7 +188,12 @@ export default function PanWorkspaceZone({
         display: "flex",
         flexDirection: "column",
       }}
-      onPointerDownCapture={() => setActiveZoneId(zoneID)}
+      onPointerDownCapture={(e) => {
+        // same as in the tile frame: activating the zone can swap the toolbar
+        // under the X (when its tile is already the zone's active tile)
+        if (e.target.closest?.("[data-no-select]")) return;
+        setActiveZoneId(zoneID);
+      }}
     >
       {isTabs && tileUi && (
         <Tabs
@@ -184,51 +222,62 @@ export default function PanWorkspaceZone({
         style={{ flex: 1, minHeight: 0, width: "100%" }}
       >
         {tileUi &&
-          visibleTiles.flatMap((tile, index) => [
-            index > 0 && (
-              <Separator key={`sep-${tile.id}`} className="tiles-separator" />
-            ),
-            <Panel
-              minSize={30}
-              key={tile.id}
-              id={tile.id}
-              style={{
-                background: "white",
-                borderRadius: tileRadius(
-                  index === 0,
-                  index === visibleTiles.length - 1,
-                  isRows,
-                  isTabs,
-                ),
-              }}
-            >
-              {currentProjectRef.current && (
-                <PanWorkspaceTileFrame
-                  tile={tile}
-                  summary={summaries[tile.src]}
-                  summaries={summaries}
-                  isSelected={
-                    activeZoneId === zoneID && activeTileId === tile.id
-                  }
-                  isLast={index === visibleTiles.length - 1}
-                  isEditor={isEditorZone && tile.id === zone.tiles[0]?.id}
-                  editing={
-                    editingTile?.zoneId === zoneID &&
-                    editingTile?.tileId === tile.id
-                  }
-                  onEdit={() => setEditorResource(zoneID, tile.id)}
-                  onSelectSource={(path) => switchTileSource(tile, path)}
-                  onSelect={() => setActiveTileId(tile.id)}
-                  onModifiedChange={handleTileModifiedChange}
-                  onMetadataSaved={onMetadataSaved}
-                  product={product}
-                  clients={clients}
-                  clientInterfaces={clientInterfaces}
-                  EditorMuncher={EditorMuncher}
-                />
-              )}
-            </Panel>,
-          ])}
+          visibleTiles.flatMap((tile, index) => {
+            // the editor is the first tile of the editor zone
+            const isEditorTile = isEditorZone && tile.id === zone.tiles[0]?.id;
+            // not the editor tile, nothing unsaved
+            // (removing the last tile removes the zone, see handleRemoveTile)
+            const canRemove = !isEditorTile && !modifiedTiles[tile.id];
+
+            return [
+              index > 0 && (
+                <Separator key={`sep-${tile.id}`} className="tiles-separator" />
+              ),
+              <Panel
+                minSize={30}
+                key={tile.id}
+                id={tile.id}
+                style={{
+                  background: "white",
+                  borderRadius: tileRadius(
+                    index === 0,
+                    index === visibleTiles.length - 1,
+                    isRows,
+                    isTabs,
+                  ),
+                }}
+              >
+                {currentProjectRef.current && (
+                  <PanWorkspaceTileFrame
+                    tile={tile}
+                    summary={summaries[tile.src]}
+                    summaries={summaries}
+                    isSelected={
+                      activeZoneId === zoneID && activeTileId === tile.id
+                    }
+                    isLast={index === visibleTiles.length - 1}
+                    isEditor={isEditorTile}
+                    editing={
+                      editingTile?.zoneId === zoneID &&
+                      editingTile?.tileId === tile.id
+                    }
+                    onEdit={() => setEditorResource(zoneID, tile.id)}
+                    onSelectSource={(path) => switchTileSource(tile, path)}
+                    onSelect={() => setActiveTileId(tile.id)}
+                    onRemove={
+                      canRemove ? () => handleRemoveTile(tile.id) : undefined
+                    }
+                    onModifiedChange={handleTileModifiedChange}
+                    onMetadataSaved={onMetadataSaved}
+                    product={product}
+                    clients={clients}
+                    clientInterfaces={clientInterfaces}
+                    EditorMuncher={EditorMuncher}
+                  />
+                )}
+              </Panel>,
+            ];
+          })}
       </Group>
       {currentProjectRef.current && (
         <MenuZone

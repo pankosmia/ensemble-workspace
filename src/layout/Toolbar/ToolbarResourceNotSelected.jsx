@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Typography, Box, Toolbar, Tooltip, useTheme } from "@mui/material";
 import { Stack } from "@mui/system";
 import { SaveButtonError } from "./Icons/SaveButton";
+import RemoveTileButton from "./RemoveTileButton";
 
 export default function ToolbarResourceNotSelected({
   metadata,
   unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
+  onRemove, // () => void; undefined → no X (tile can't be removed right now)
 }) {
   const theme = useTheme();
   const [isTruncated, setIsTruncated] = useState(false);
@@ -65,6 +67,12 @@ export default function ToolbarResourceNotSelected({
           }}
         >
           <SaveButtonError />
+          {onRemove && (
+            <>
+              <Box sx={{ flexGrow: 1 }} />
+              <RemoveTileButton onRemove={onRemove} />
+            </>
+          )}
         </Toolbar>
       </Box>
     );
@@ -73,12 +81,14 @@ export default function ToolbarResourceNotSelected({
   return (
     <Toolbar
       sx={{
+        position: "relative",
         height: 60,
         minHeight: "60px !important",
         backgroundColor: theme.palette.grey[200],
         justifyContent: "center",
-        paddingLeft: 1,
-        paddingRight: 1,
+        // symmetric padding keeps the title centred and clear of the X
+        paddingLeft: onRemove ? 5 : 1,
+        paddingRight: onRemove ? 5 : 1,
       }}
     >
       <Stack
@@ -112,6 +122,17 @@ export default function ToolbarResourceNotSelected({
           </Typography>
         </Tooltip>
       </Stack>
+      {onRemove && (
+        <RemoveTileButton
+          onRemove={onRemove}
+          sx={{
+            position: "absolute",
+            right: 4,
+            top: "50%",
+            transform: "translateY(-50%)",
+          }}
+        />
+      )}
     </Toolbar>
   );
 }

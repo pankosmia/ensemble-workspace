@@ -41,7 +41,6 @@ export default function PanWorkspaceTileViewer({
   const { obs, setObs } = useContext(OBSContext);
   const { typographyRef } = useContext(typographyContext);
   const { enabledRef } = useContext(netContext);
-  console.log(metadata);
   if (editorUnavailable) {
     if (!metadata.flavor) {
       return <Typography>Nothing to view {metadata.local_path}</Typography>;

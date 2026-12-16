@@ -43,6 +43,7 @@ export default function PanWorkspaceZone({
   onStartSwap, // (zoneId) => void; undefined → swap disabled in the menu
   onSwapWith, // (targetZoneId) => void; undefined → this zone can't be a target
   onCancelSwap, // () => void
+  editorUnavailable,
 }) {
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
@@ -281,6 +282,7 @@ export default function PanWorkspaceZone({
                     clients={clients}
                     clientInterfaces={clientInterfaces}
                     EditorMuncher={EditorMuncher}
+                    editorUnavailable={editorUnavailable}
                   />
                 )}
               </Panel>,

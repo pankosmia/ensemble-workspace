@@ -19,7 +19,6 @@ export default function ExportButton({
   const { i18nRef } = useContext(i18nContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const clientInterfaces = useClientInterfaces();
-
   const exportOptions = Object.entries(clientInterfaces ?? {}).flatMap(
     ([clientId, categoryValue]) =>
       Object.entries(categoryValue?.endpoints || {})
@@ -47,6 +46,7 @@ export default function ExportButton({
         )}
       >
         <IconButton
+          disabled={!flavor}
           onClick={(e) => {
             setAnchorEl(e.currentTarget);
             onClick();

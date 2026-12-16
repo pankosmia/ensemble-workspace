@@ -137,7 +137,16 @@ function App() {
           })),
     );
   }, [clientInterfaces]);
+  console.log(EditorMuncher);
 
+  const editorUnavailable =
+    !metadata ||
+    !metadata?.flavor ||
+    !Object.entries(EditorMuncher).some(
+      ([_, t]) => t.flavor === metadata.flavor,
+    );
+
+  console.log(editorUnavailable);
   // Waiting for the saved workspaces
   if (!currentLayout) {
     return (
@@ -176,6 +185,7 @@ function App() {
             setModified={setModified}
             modified={modified}
             EditorMuncher={EditorMuncher}
+            editorUnavailable={editorUnavailable}
           />
         )}
       </Box>

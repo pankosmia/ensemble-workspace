@@ -25,6 +25,7 @@ export default function PanWorkspaceManager({
   currentLayout,
   setCurrentLayout,
   EditorMuncher,
+  editorUnavailable,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const theme = useTheme();
@@ -251,6 +252,7 @@ export default function PanWorkspaceManager({
     modified,
     onMetadataSaved: handleMetadataSaved,
     EditorMuncher,
+    editorUnavailable,
     ...swapPropsFor(zone.id),
   });
 

@@ -26,8 +26,12 @@ import { BcvArticlesViewerMuncher } from "pankosmia-bcv_articles-muncher";
 import { BcvImagesViewerMuncher } from "pankosmia-bcv_images-muncher";
 import { BcvVideosViewerMuncher } from "pankosmia-bcv_videos-muncher";
 import { BookIntroViewerMuncher } from "pankosmia-book_intro-muncher";
+import { Typography } from "@mui/material";
 
-export default function PanWorkspaceTileViewer({ metadata }) {
+export default function PanWorkspaceTileViewer({
+  metadata,
+  editorUnavailable,
+}) {
   const { snippet } = useContext(snippetContext);
   const { word } = useContext(wordContext);
   const { debugRef } = useContext(debugContext);
@@ -37,8 +41,16 @@ export default function PanWorkspaceTileViewer({ metadata }) {
   const { obs, setObs } = useContext(OBSContext);
   const { typographyRef } = useContext(typographyContext);
   const { enabledRef } = useContext(netContext);
-
-  if (metadata) {
+  console.log(metadata);
+  if (editorUnavailable) {
+    if (!metadata.flavor) {
+      return <Typography>Nothing to view {metadata.local_path}</Typography>;
+    }
+    return (
+      <Typography>Editor not available change editor to continue</Typography>
+    );
+  }
+  if (metadata.flavor) {
     if (metadata.flavor === "textTranslation") {
       return (
         <Box sx={{ paddingTop: 2, paddingBottom: 2 }}>
@@ -99,85 +111,89 @@ export default function PanWorkspaceTileViewer({ metadata }) {
         />
       );
     }
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvarticles") {
-    return (
-      <BcvArticlesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        word={word}
-        enabledRef={enabledRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvimages") {
-    return (
-      <BcvImagesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvvideo") {
-    return (
-      <BcvVideosViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bnotes") {
-    return (
-      <BookIntroViewerMuncher
-        metadata={metadata}
-        systemBcv={systemBcv}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsnotes") {
-    return (
-      <OBSNotesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsquestions") {
-    return (
-      <OBSQuestionsViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsarticles") {
-    return (
-      <OBSArticlesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-translationplan") {
-    return (
-      <TranslationPlanViewerMuncher
-        metadata={metadata}
-        systemBcv={systemBcv}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        typographyRef={typographyRef}
-      />
-    );
+    if (metadata.flavor.toLowerCase() === "x-bcvarticles") {
+      return (
+        <BcvArticlesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          word={word}
+          enabledRef={enabledRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bcvimages") {
+      return (
+        <BcvImagesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bcvvideo") {
+      return (
+        <BcvVideosViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bnotes") {
+      return (
+        <BookIntroViewerMuncher
+          metadata={metadata}
+          systemBcv={systemBcv}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsnotes") {
+      return (
+        <OBSNotesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsquestions") {
+      return (
+        <OBSQuestionsViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsarticles") {
+      return (
+        <OBSArticlesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-translationplan") {
+      return (
+        <TranslationPlanViewerMuncher
+          metadata={metadata}
+          systemBcv={systemBcv}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          typographyRef={typographyRef}
+        />
+      );
+    }
+  } else {
+    if (metadata.local_path) {
+      return <Typography>Nothing to view {metadata.local_path}</Typography>;
+    }
   }
 }

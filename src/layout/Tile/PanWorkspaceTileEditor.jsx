@@ -15,6 +15,7 @@ import {
 import { Box } from "@mui/system";
 import OBSContext from "../Navigation/Context/obsContext";
 import { useBCVNavigation, BcvNotesEditorMuncher } from "pankosmia-bcv-muncher";
+import { Typography } from "@mui/material";
 
 export default function PanWorkspaceTileEditor({
   editorRef,
@@ -112,5 +113,5 @@ export default function PanWorkspaceTileEditor({
       />
     );
   }
-  return null;
+  return <Typography>Nothing to edit {metadata.local_path}</Typography>;
 }

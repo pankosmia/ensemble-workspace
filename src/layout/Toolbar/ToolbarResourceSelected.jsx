@@ -124,6 +124,7 @@ export default function ToolbarResourceSelected({
           selected={hasLocalPath ? "local" : "downloaded"}
           downloadedPath={downloadedPath}
           localPath={localCopyPath}
+          metadata={metadata}
           isSelectable={(path) => (summaries?.[path] ? path : null)}
           onSelect={onSelectSource}
         />,
@@ -158,6 +159,7 @@ export default function ToolbarResourceSelected({
         />,
         showVersionManager && (
           <VersionManagerButton
+            metadata={metadata}
             key="version"
             onClick={() =>
               (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)

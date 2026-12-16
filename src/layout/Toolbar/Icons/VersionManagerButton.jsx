@@ -3,7 +3,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
 import { useContext } from "react";
 
-export default function VersionManagerButton({ onClick }) {
+export default function VersionManagerButton({ onClick, metadata }) {
   const { i18nRef } = useContext(i18nContext);
   return (
     <Tooltip
@@ -13,6 +13,7 @@ export default function VersionManagerButton({ onClick }) {
       )}
     >
       <IconButton
+        disabled={!metadata.flavor}
         sx={{
           padding: "4px",
           borderRadius: "4px",

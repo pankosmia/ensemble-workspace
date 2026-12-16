@@ -5,7 +5,7 @@ import {
 } from "pankosmia-rcl";
 import Box from "@mui/material/Box";
 import ToggleButton from "@mui/material/ToggleButton";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
 import {
   layouts,
@@ -86,13 +86,30 @@ export default function LayoutSelectionDialog({
     Object.groupBy(availableLayouts, ({ group }) => group),
   );
 
+  // Only one layout fits the new resource: apply it without asking.
+  // (Not without a new resource: that single layout is already the current one,
+  // and the "Layout" menu entry would then seem to do nothing.)
+  const onlyKey =
+    hasNew && availableLayouts.length === 1
+      ? availableLayouts[0].key.join("-")
+      : null;
+
+  useEffect(() => {
+    if (!layoutDialogOpen || !onlyKey) return;
+    const cut = onlyKey.lastIndexOf("-");
+    goToNewLayout([onlyKey.slice(0, cut), onlyKey.slice(cut + 1)]);
+    // goToNewLayout is rebuilt each render; it only needs to run on opening
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layoutDialogOpen, onlyKey]);
+
   return (
     <PanBasicDialog
       titleLabel={doI18n(
         "pages:ensemble-workspace:select_layout",
         i18nRef.current,
       )}
-      isOpen={layoutDialogOpen}
+      // stays closed while the single layout is applied, so it doesn't flash
+      isOpen={layoutDialogOpen && !onlyKey}
       closeFn={() => setLayoutDialogOpen(false)}
       actionsButtonArray={PanDialogActionsArray({
         onlyCloseButton: true,

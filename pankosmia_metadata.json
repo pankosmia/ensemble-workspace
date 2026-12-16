@@ -216,6 +216,14 @@
     "save_changes_first": {
       "en": "Save your changes before changing workspace",
       "fr": "Enregistrez vos modifications avant de changer d'espace de travail"
+    },
+    "obs": {
+      "en": "OBS",
+      "fr": "OBS"
+    },
+    "scriptures": {
+      "en": "Scriptures",
+      "fr": "Écritures"
     }
   }
 }

@@ -25,6 +25,8 @@ export default function PanWorkspaceManager({
   currentLayout,
   setCurrentLayout,
   EditorMuncher,
+  metadataSummaries,
+  setMetadataSummaries,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const theme = useTheme();
@@ -59,8 +61,6 @@ export default function PanWorkspaceManager({
   useEffect(() => {
     setActiveZoneId(currentLayout.layout.editor);
   }, [currentLayout.layout.editor]);
-
-  const [metadataSummaries, setMetadataSummaries] = useState(null);
 
   /* ---------------------------------------------------------------- */
   /* Swap zone                                                          */
@@ -220,20 +220,6 @@ export default function PanWorkspaceManager({
   };
 
   const getZone = (id) => zones.find((z) => z.id === id);
-
-  useEffect(() => {
-    async function getSummaries() {
-      const fullMetadataResponse = await getJson(
-        `/api/burrito/metadata/summaries`,
-      );
-      if (fullMetadataResponse.ok) {
-        setMetadataSummaries(fullMetadataResponse.json);
-      } else {
-        throw new Error("test");
-      }
-    }
-    getSummaries();
-  }, []);
 
   // Props shared by every zone, whichever wrapper renders it
   const zonePropsFor = (zone) => ({

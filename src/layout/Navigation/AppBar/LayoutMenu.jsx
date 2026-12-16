@@ -16,6 +16,7 @@ import { EMPTY_LAYOUT } from "../Workspaces/workspaces";
 export default function LayoutMenu({
   menu,
   currentLayout,
+  metadataSummaries,
   setCurrentLayout,
   modified = false, // unsaved changes in the editor
   savedWorkspaces, // from useSavedWorkspaces(), owned by App
@@ -145,6 +146,7 @@ export default function LayoutMenu({
         setSelectDialogRessourceOpen={setSelectDialogRessourceOpen}
         layoutDialogOpen={layoutDialogOpen}
         setLayoutDialogOpen={setLayoutDialogOpen}
+        metadataSummaries={metadataSummaries}
       />
       <NewWorkspaceDialog
         open={workspaceDialog === "new"}
@@ -159,6 +161,7 @@ export default function LayoutMenu({
         loaded={loaded}
         onOpen={handleOpen}
         onDelete={handleDelete}
+        metadataSummaries={metadataSummaries}
       />
       <SaveWorkspaceDialog
         open={workspaceDialog === "save"}
@@ -168,6 +171,7 @@ export default function LayoutMenu({
         currentWorkspaceId={currentWorkspaceId}
         loaded={loaded}
         onSave={handleSave}
+        metadataSummaries={metadataSummaries}
       />
     </>
   );

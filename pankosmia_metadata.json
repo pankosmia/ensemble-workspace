@@ -224,6 +224,10 @@
     "scriptures": {
       "en": "Scriptures",
       "fr": "Écritures"
+    },
+    "editing_tile": {
+      "en": "Editing tile",
+      "fr": "Modification de la tuile"
     }
   }
 }

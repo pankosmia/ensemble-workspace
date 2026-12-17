@@ -79,7 +79,7 @@ export default function ToolbarResourceNotSelected({
             <SaveButtonError />
           </Toolbar>
         </Box>
-        {onRemove && !editing && (
+        {onRemove && (
           <Box
             sx={{
               width: 40,
@@ -91,7 +91,7 @@ export default function ToolbarResourceNotSelected({
               backgroundColor: theme.palette.grey[200],
             }}
           >
-            <RemoveTileButton onRemove={onRemove} />
+            <RemoveTileButton onRemove={onRemove} editing={editing} />
           </Box>
         )}
       </Box>
@@ -142,7 +142,7 @@ export default function ToolbarResourceNotSelected({
           </Typography>
         </Tooltip>
       </Stack>
-      {onRemove && !editing && (
+      {onRemove && (
         <Box
           sx={{
             position: "absolute",
@@ -156,7 +156,7 @@ export default function ToolbarResourceNotSelected({
             backgroundColor: theme.palette.grey[200],
           }}
         >
-          <RemoveTileButton onRemove={onRemove} />
+          <RemoveTileButton onRemove={onRemove} editing={editing} />
         </Box>
       )}
     </Toolbar>

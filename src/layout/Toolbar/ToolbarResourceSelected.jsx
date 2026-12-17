@@ -263,7 +263,7 @@ export default function ToolbarResourceSelected({
           </Toolbar>
         )}
       </Box>
-      {onRemove && !editing && (
+      {onRemove && (
         <Box
           sx={{
             width: 40,
@@ -275,7 +275,7 @@ export default function ToolbarResourceSelected({
             backgroundColor: theme.palette.grey[200],
           }}
         >
-          <RemoveTileButton onRemove={onRemove} />
+          <RemoveTileButton onRemove={onRemove} editing={editing} />
         </Box>
       )}
       <DialogCreateLocalProject

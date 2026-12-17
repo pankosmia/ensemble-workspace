@@ -217,6 +217,14 @@
       "en": "Save your changes before changing workspace",
       "fr": "Enregistrez vos modifications avant de changer d'espace de travail"
     },
+    "obs": {
+      "en": "OBS",
+      "fr": "OBS"
+    },
+    "scriptures": {
+      "en": "Scriptures",
+      "fr": "Écritures"
+    },
     "missing_ressource": {
       "en": "The ressource could not be found.",
       "fr": "La ressource n'a pas pu être trouvée."

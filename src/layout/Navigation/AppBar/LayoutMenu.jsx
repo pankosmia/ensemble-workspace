@@ -1,8 +1,8 @@
 import { useContext, useState } from "react";
-import { Divider, IconButton, useTheme } from "@mui/material";
+import { Box, Divider, IconButton, Typography, useTheme } from "@mui/material";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import { enqueueSnackbar } from "notistack";
-import { PanMenuWrapper, i18nContext } from "pankosmia-rcl";
+import { PanMenuWrapper, i18nContext, PanPillTypography } from "pankosmia-rcl";
 import { doI18n } from "pankosmia-lib/i18n";
 import IconLayout from "../Icons/IconLayout";
 import NavMenuItem from "./NavMenuItem";
@@ -14,7 +14,7 @@ import SaveWorkspaceDialog from "../Workspaces/SaveWorkspaceDialog";
 import BrokenWorkspaceDialog from "../Workspaces/BrokenWorkspaceDialog";
 import { EMPTY_LAYOUT } from "../Workspaces/workspaces";
 import { editorPathOf, resourceExists } from "../Workspaces/editorResource";
-
+import { obsFlavors } from "../AddToWorkspace/SelectRessourcesDialog";
 export default function LayoutMenu({
   menu,
   currentLayout,
@@ -28,6 +28,16 @@ export default function LayoutMenu({
   const { i18nRef } = useContext(i18nContext);
   const secondary = theme.palette.secondary.main;
   const t = (key) => doI18n(`pages:ensemble-workspace:${key}`, i18nRef.current);
+
+  // Pill above "New workspace": what the open workspace is working on,
+  // from the flavor of its editor project (summaries are keyed by local path)
+  const editorPath = editorPathOf(currentLayout);
+  const main = editorPath ? metadataSummaries?.[editorPath] : undefined;
+  const flavorLabel = main?.flavor
+    ? obsFlavors.includes(main.flavor)
+      ? doI18n(`pages:ensemble-workspace:working_obs`, i18nRef.current)
+      : doI18n(`pages:ensemble-workspace:working_scriptures`, i18nRef.current)
+    : doI18n(`pages:ensemble-workspace:missing_project`, i18nRef.current);
 
   const [selectDialogRessourceOpen, setSelectDialogRessourceOpen] =
     useState(false);
@@ -158,6 +168,21 @@ export default function LayoutMenu({
           }}
         />
         <Divider />
+        {/* no pill on an empty layout (first visit, after New): nothing is open */}
+        {editorPath && (
+          <Box
+            sx={{
+              display: "flex", // the pill keeps its own width instead of stretching
+              // MenuItem padding (16px) + menu icon column (36px): lines up with the item labels
+              pl: "52px",
+              pr: 2,
+              pt: "16px",
+              pb: 0.5,
+            }}
+          >
+            <PanPillTypography text={flavorLabel} />
+          </Box>
+        )}
         <NavMenuItem
           label={t("new_workspace")}
           onClick={() => openWorkspaceDialog("new")}
@@ -178,6 +203,7 @@ export default function LayoutMenu({
         setSelectDialogRessourceOpen={setSelectDialogRessourceOpen}
         layoutDialogOpen={layoutDialogOpen}
         setLayoutDialogOpen={setLayoutDialogOpen}
+        metadataSummaries={metadataSummaries}
       />
       <NewWorkspaceDialog
         open={workspaceDialog === "new"}
@@ -202,6 +228,7 @@ export default function LayoutMenu({
         currentWorkspaceId={currentWorkspaceId}
         loaded={loaded}
         onSave={handleSave}
+        metadataSummaries={metadataSummaries}
       />
       <BrokenWorkspaceDialog
         open={brokenPicked || (editorMissing && workspaceDialog === null)}

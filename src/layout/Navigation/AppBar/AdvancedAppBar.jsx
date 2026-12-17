@@ -16,6 +16,7 @@ export default function AdvancedAppBar({
   navigation,
   currentLayout,
   setCurrentLayout,
+  metadataSummaries,
   modified = false, // unsaved changes in the editor
   savedWorkspaces, // from useSavedWorkspaces(), owned by App
   editorMissing,
@@ -67,6 +68,7 @@ export default function AdvancedAppBar({
           modified={modified}
           savedWorkspaces={savedWorkspaces}
           editorMissing={editorMissing}
+          metadataSummaries={metadataSummaries}
         />
 
         {!isSmallScreen && (

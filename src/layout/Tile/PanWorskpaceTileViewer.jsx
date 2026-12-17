@@ -37,7 +37,7 @@ export default function PanWorkspaceTileViewer({ metadata }) {
   const { obs, setObs } = useContext(OBSContext);
   const { typographyRef } = useContext(typographyContext);
   const { enabledRef } = useContext(netContext);
-
+  console.log(metadata);
   if (metadata) {
     if (metadata.flavor === "textTranslation") {
       return (

@@ -1,15 +1,11 @@
 import { useContext, useMemo } from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  List,
-} from "@mui/material";
+import { DialogContentText, List } from "@mui/material";
 import { doI18n } from "pankosmia-lib/i18n";
-import { i18nContext } from "pankosmia-rcl";
+import {
+  i18nContext,
+  PanBasicDialog,
+  PanDialogActionsArray,
+} from "pankosmia-rcl";
 import WorkspaceListItem from "./WorkspaceListItem";
 import {
   describeLayout,
@@ -31,6 +27,7 @@ export default function SaveWorkspaceDialog({
   currentWorkspaceId = null, // id of the open workspace, or null
   loaded = true, // false while the saved workspaces are being fetched
   onSave,
+  metadataSummaries,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const t = (key) => doI18n(`pages:ensemble-workspace:${key}`, i18nRef.current);
@@ -68,30 +65,30 @@ export default function SaveWorkspaceDialog({
     });
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>
-        {exists ? t("update_workspace_title") : t("save_workspace")}
-      </DialogTitle>
-      <DialogContent>
-        {exists && (
-          <DialogContentText>{t("update_workspace_text")}</DialogContentText>
-        )}
-        <List dense>
-          <WorkspaceListItem label={label} layout={currentLayout} />
-        </List>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>
-          {doI18n("library:pankosmia-rcl:cancel", i18nRef.current)}
-        </Button>
-        {/* wait for the saved list: it decides between Save and Update */}
-        <Button
-          onClick={handleSave}
-          disabled={!ready || !loaded || srcs.length === 0}
-        >
-          {exists ? t("update") : t("save")}
-        </Button>
-      </DialogActions>
-    </Dialog>
+    <PanBasicDialog
+      titleLabel={exists ? t("update_workspace_title") : t("save_workspace")}
+      isOpen={open}
+      closeFn={onClose}
+      actionsButtonArray={PanDialogActionsArray({
+        actionFn: handleSave,
+        actionLabel: exists ? t("update") : t("save"),
+        closeFn: onClose,
+        closeLabel: doI18n("library:pankosmia-rcl:cancel", i18nRef.current),
+        // wait for the saved list: it decides between Save and Update
+        isDisabled: !ready || !loaded || srcs.length === 0,
+        closeOnAction: false, // as before: the parent closes after onSave
+      })}
+    >
+      {exists && (
+        <DialogContentText>{t("update_workspace_text")}</DialogContentText>
+      )}
+      <List dense>
+        <WorkspaceListItem
+          label={label}
+          layout={currentLayout}
+          summaries={metadataSummaries}
+        />
+      </List>
+    </PanBasicDialog>
   );
 }

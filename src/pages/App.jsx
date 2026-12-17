@@ -18,6 +18,8 @@ import {
 function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
+  const [metadataSummaries, setMetadataSummaries] = useState(null);
+
   const { i18nRef } = useContext(i18nContext);
 
   // Saved workspaces + the one open last time (client settings on the server)
@@ -29,6 +31,21 @@ function App() {
   // On arrival (once): what was on screen last time, saved or not;
   // else the saved version of the open workspace; else empty
   const restoredRef = useRef(false);
+
+  useEffect(() => {
+    async function getSummaries() {
+      const fullMetadataResponse = await getJson(
+        `/api/burrito/metadata/summaries`,
+      );
+      if (fullMetadataResponse.ok) {
+        setMetadataSummaries(fullMetadataResponse.json);
+      } else {
+        throw new Error("test");
+      }
+    }
+    getSummaries();
+  }, []);
+
   useEffect(() => {
     if (!savedWorkspaces.loaded || restoredRef.current) return;
     restoredRef.current = true;
@@ -163,6 +180,7 @@ function App() {
           )
         }
         currentLayout={currentLayout}
+        metadataSummaries={metadataSummaries}
         setCurrentLayout={setCurrentLayout}
         modified={modified}
         savedWorkspaces={savedWorkspaces}
@@ -171,6 +189,8 @@ function App() {
         {/* no zone (first visit, New): nothing to show until a resource is added */}
         {currentLayout.zones.length > 0 && (
           <PanWorkspaceManager
+            metadataSummaries={metadataSummaries}
+            setMetadataSummaries={setMetadataSummaries}
             currentLayout={currentLayout}
             setCurrentLayout={setCurrentLayout}
             setModified={setModified}

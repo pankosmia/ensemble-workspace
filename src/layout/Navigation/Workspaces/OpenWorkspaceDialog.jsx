@@ -1,17 +1,11 @@
 import { useContext, useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  List,
-} from "@mui/material";
+import { Box, CircularProgress, DialogContentText, List } from "@mui/material";
 import { doI18n } from "pankosmia-lib/i18n";
-import { i18nContext } from "pankosmia-rcl";
+import {
+  i18nContext,
+  PanBasicDialog,
+  PanDialogActionsArray,
+} from "pankosmia-rcl";
 import WorkspaceListItem from "./WorkspaceListItem";
 import { workspaceLabel } from "./workspaces";
 
@@ -23,6 +17,7 @@ export default function OpenWorkspaceDialog({
   loaded = true, // false while the saved workspaces are being fetched
   onOpen,
   onDelete,
+  metadataSummaries,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const t = (key) => doI18n(`pages:ensemble-workspace:${key}`, i18nRef.current);
@@ -30,73 +25,70 @@ export default function OpenWorkspaceDialog({
 
   // workspace waiting for delete confirmation
   const [toDelete, setToDelete] = useState(null);
+  const closeDelete = () => setToDelete(null);
   const label = (ws) =>
     workspaceLabel(ws, { one: t("resource"), many: t("resources") });
 
   return (
     <>
-      <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-        <DialogTitle>{t("open_workspace")}</DialogTitle>
-        <DialogContent sx={{ px: 1 }}>
-          {!loaded ? (
-            <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
-              <CircularProgress size={24} />
-            </Box>
-          ) : workspaces.length ? (
-            <List dense>
-              {workspaces.map((ws) => (
-                <WorkspaceListItem
-                  key={ws.id}
-                  label={label(ws)}
-                  layout={ws.layout}
-                  selected={ws.id === currentWorkspaceId}
-                  onClick={() => onOpen(ws)}
-                  onDelete={() => setToDelete(ws)}
-                  deleteLabel={t("delete")}
-                />
-              ))}
-            </List>
-          ) : (
-            <DialogContentText sx={{ px: 2 }}>
-              {t("no_saved_workspace")}
-            </DialogContentText>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={onClose}>{cancel}</Button>
-        </DialogActions>
-      </Dialog>
-
-      <Dialog
-        open={Boolean(toDelete)}
-        onClose={() => setToDelete(null)}
-        maxWidth="xs"
-        fullWidth
+      <PanBasicDialog
+        titleLabel={t("open_workspace")}
+        isOpen={open}
+        closeFn={onClose}
+        dividers={true}
+        actionsButtonArray={PanDialogActionsArray({
+          closeFn: onClose,
+          closeLabel: cancel,
+          onlyCloseButton: true,
+        })}
       >
-        <DialogTitle>{t("delete_workspace_title")}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>{t("delete_workspace_text")}</DialogContentText>
-          {toDelete && (
-            <List dense>
+        {!loaded ? (
+          <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
+            <CircularProgress size={24} />
+          </Box>
+        ) : workspaces.length ? (
+          <List>
+            {workspaces.map((ws) => (
               <WorkspaceListItem
-                label={label(toDelete)}
-                layout={toDelete.layout}
+                summaries={metadataSummaries}
+                key={ws.id}
+                label={label(ws)}
+                layout={ws.layout}
+                selected={ws.id === currentWorkspaceId}
+                onClick={() => onOpen(ws)}
+                onDelete={() => setToDelete(ws)}
+                deleteLabel={t("delete")}
               />
-            </List>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setToDelete(null)}>{cancel}</Button>
-          <Button
-            onClick={() => {
-              onDelete(toDelete.id);
-              setToDelete(null);
-            }}
-          >
-            {t("delete")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+            ))}
+          </List>
+        ) : (
+          <DialogContentText>{t("no_saved_workspace")}</DialogContentText>
+        )}
+      </PanBasicDialog>
+
+      <PanBasicDialog
+        titleLabel={t("delete_workspace_title")}
+        isOpen={Boolean(toDelete)}
+        closeFn={closeDelete}
+        actionsButtonArray={PanDialogActionsArray({
+          // guard: Enter can still fire during the closing transition
+          actionFn: () => toDelete && onDelete(toDelete.id),
+          actionLabel: t("delete"),
+          closeFn: closeDelete, // closeOnAction (default) clears toDelete
+          closeLabel: cancel,
+        })}
+      >
+        <DialogContentText>{t("delete_workspace_text")}</DialogContentText>
+        {toDelete && (
+          <List dense>
+            <WorkspaceListItem
+              summaries={metadataSummaries}
+              label={label(toDelete)}
+              layout={toDelete.layout}
+            />
+          </List>
+        )}
+      </PanBasicDialog>
     </>
   );
 }

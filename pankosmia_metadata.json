@@ -225,6 +225,14 @@
       "en": "Scriptures",
       "fr": "Écritures"
     },
+    "working_obs": {
+      "en": "Working on OBS",
+      "fr": "Travail sur OBS"
+    },
+    "working_scriptures": {
+      "en": "Working on Scriptures",
+      "fr": "Travail sur Écritures"
+    },
     "missing_ressource": {
       "en": "The ressource could not be found.",
       "fr": "La ressource n'a pas pu être trouvée."

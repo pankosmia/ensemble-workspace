@@ -89,6 +89,7 @@ export default function PanWorkspaceTileFrame({
           metadata={metadata}
           unsavedChanges={unsavedChanges}
           onRemove={onRemove}
+          editing={editing}
         />
       )}
       <div

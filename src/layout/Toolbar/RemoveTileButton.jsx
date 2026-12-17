@@ -27,7 +27,7 @@ export default function RemoveTileButton({ onRemove, sx }) {
           e.stopPropagation();
           onRemove?.();
         }}
-        sx={{ p: 0.5, ...sx }}
+        sx={{ width: "100%", height: "100%", p: 0, borderRadius: 0, ...sx }}
       >
         <CloseIcon fontSize="small" />
       </IconButton>

@@ -7,7 +7,8 @@ import RemoveTileButton from "./RemoveTileButton";
 export default function ToolbarResourceNotSelected({
   metadata,
   unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
-  onRemove, // () => void; undefined → no X (tile can't be removed right now)
+  onRemove,
+  editing, // () => void; undefined → no X (tile can't be removed right now)
 }) {
   const theme = useTheme();
   const [isTruncated, setIsTruncated] = useState(false);
@@ -26,54 +27,73 @@ export default function ToolbarResourceNotSelected({
         sx={{
           height: 60,
           display: "flex",
-          flexDirection: "column",
+          minWidth: 0,
         }}
       >
-        <Toolbar
-          disableGutters
+        <Box
           sx={{
-            height: 20,
-            minHeight: "20px !important",
-            backgroundColor: theme.palette.grey[200],
-            justifyContent: "center",
-            px: 1,
+            flex: 1,
+            minWidth: 0,
+            height: 60,
+            display: "flex",
+            flexDirection: "column",
           }}
         >
-          <Tooltip title={isTruncated ? fullTitle : ""}>
-            <Typography
-              variant="caption"
-              onMouseEnter={handleMouseEnter}
-              sx={{
-                display: "block",
-                maxWidth: "100%",
-                textAlign: "center",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {fullTitle}
-            </Typography>
-          </Tooltip>
-        </Toolbar>
-        <Toolbar
-          disableGutters
-          sx={{
-            height: 40,
-            minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[200],
-            px: 1,
-            gap: "2px",
-          }}
-        >
-          <SaveButtonError />
-          {onRemove && (
-            <>
-              <Box sx={{ flexGrow: 1 }} />
-              <RemoveTileButton onRemove={onRemove} />
-            </>
-          )}
-        </Toolbar>
+          <Toolbar
+            disableGutters
+            sx={{
+              height: 20,
+              minHeight: "20px !important",
+              backgroundColor: theme.palette.grey[200],
+              justifyContent: "center",
+              px: 1,
+            }}
+          >
+            <Tooltip title={isTruncated ? fullTitle : ""}>
+              <Typography
+                variant="caption"
+                onMouseEnter={handleMouseEnter}
+                sx={{
+                  display: "block",
+                  maxWidth: "100%",
+                  textAlign: "center",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {fullTitle}
+              </Typography>
+            </Tooltip>
+          </Toolbar>
+          <Toolbar
+            disableGutters
+            sx={{
+              height: 40,
+              minHeight: "40px !important",
+              backgroundColor: theme.palette.grey[200],
+              px: 1,
+              gap: "2px",
+            }}
+          >
+            <SaveButtonError />
+          </Toolbar>
+        </Box>
+        {onRemove && !editing && (
+          <Box
+            sx={{
+              width: 40,
+              height: 60,
+              flexShrink: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: theme.palette.grey[200],
+            }}
+          >
+            <RemoveTileButton onRemove={onRemove} />
+          </Box>
+        )}
       </Box>
     );
   }
@@ -122,16 +142,22 @@ export default function ToolbarResourceNotSelected({
           </Typography>
         </Tooltip>
       </Stack>
-      {onRemove && (
-        <RemoveTileButton
-          onRemove={onRemove}
+      {onRemove && !editing && (
+        <Box
           sx={{
             position: "absolute",
-            right: 4,
-            top: "50%",
-            transform: "translateY(-50%)",
+            top: 0,
+            right: 0,
+            width: 40,
+            height: 60,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: theme.palette.grey[200],
           }}
-        />
+        >
+          <RemoveTileButton onRemove={onRemove} />
+        </Box>
       )}
     </Toolbar>
   );

@@ -14,6 +14,10 @@ import {
   isLayout,
   useSavedWorkspaces,
 } from "../layout/Navigation/Workspaces/workspaces";
+import {
+  editorPathOf,
+  resourceExists,
+} from "../layout/Navigation/Workspaces/editorResource";
 
 function App() {
   const [currentBurrito, setCurrentBurrito] = useState(null);
@@ -25,6 +29,11 @@ function App() {
 
   // null until the saved workspaces are loaded
   const [currentLayout, setCurrentLayout] = useState(null);
+
+  // Path of an editor resource that turned out not to be installed.
+  // Kept as a path, not a boolean, so it stops applying the moment the
+  // layout changes (no stale "missing" while the next resource loads).
+  const [missingEditorPath, setMissingEditorPath] = useState(null);
 
   // On arrival (once): what was on screen last time, saved or not;
   // else the saved version of the open workspace; else empty
@@ -66,10 +75,10 @@ function App() {
     if (currentLayout) autosaveLayout(currentLayout);
   }, [currentLayout, autosaveLayout]);
 
-  const editorZone = currentLayout?.zones.find(
-    (zone) => zone.id === currentLayout.layout.editor,
-  );
-  const editorResourcePath = editorZone?.tiles[0]?.src;
+  const editorResourcePath = editorPathOf(currentLayout);
+  // the open workspace's editor project is gone → "Workspace cannot be opened"
+  const editorMissing =
+    Boolean(editorResourcePath) && missingEditorPath === editorResourcePath;
 
   useEffect(() => {
     let cancelled = false;
@@ -81,13 +90,11 @@ function App() {
 
       setCurrentBurrito(null);
       try {
-        const projectResponse = await postEmpty(
-          `/api/app-state/current-project/${editorResourcePath}`,
-        );
-        if (!projectResponse.ok) {
-          throw new Error(
-            `Could not set the editor project (${projectResponse.status}).`,
-          );
+        // Project not installed any more: don't make it the current project;
+        // LayoutMenu shows the broken-workspace dialog
+        if (!(await resourceExists(editorResourcePath))) {
+          if (!cancelled) setMissingEditorPath(editorResourcePath);
+          return;
         }
 
         const summaryResponse = await getJson(
@@ -96,6 +103,15 @@ function App() {
         if (!summaryResponse.ok) {
           throw new Error(
             `Could not load editor metadata (${summaryResponse.status}).`,
+          );
+        }
+
+        const projectResponse = await postEmpty(
+          `/api/app-state/current-project/${editorResourcePath}`,
+        );
+        if (!projectResponse.ok) {
+          throw new Error(
+            `Could not set the editor project (${projectResponse.status}).`,
           );
         }
         if (!cancelled) {
@@ -162,6 +178,8 @@ function App() {
       </Box>
     );
   }
+  console.log("missing editor", editorMissing);
+  // App.jsx, next to the other hooks
 
   return (
     <Box sx={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
@@ -175,10 +193,14 @@ function App() {
         setCurrentLayout={setCurrentLayout}
         modified={modified}
         savedWorkspaces={savedWorkspaces}
+        // only "project not installed"; editorUnavailable is also true while
+        // loading, on an empty layout (after New) and for flavors with no editor
+        editorMissing={editorMissing}
       />
       <Box sx={{ flex: 1, minHeight: 0 }}>
-        {/* no zone (first visit, New): nothing to show until a resource is added */}
-        {currentLayout.zones.length > 0 && (
+        {/* no zone (first visit, New): nothing to show until a resource is added;
+            broken workspace: nothing behind the "cannot be opened" dialog */}
+        {currentLayout.zones.length > 0 && !editorMissing && (
           <PanWorkspaceManager
             currentLayout={currentLayout}
             setCurrentLayout={setCurrentLayout}

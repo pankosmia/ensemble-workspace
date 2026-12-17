@@ -18,6 +18,7 @@ export default function AdvancedAppBar({
   setCurrentLayout,
   modified = false, // unsaved changes in the editor
   savedWorkspaces, // from useSavedWorkspaces(), owned by App
+  editorMissing,
 }) {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
@@ -65,6 +66,7 @@ export default function AdvancedAppBar({
           setCurrentLayout={setCurrentLayout}
           modified={modified}
           savedWorkspaces={savedWorkspaces}
+          editorMissing={editorMissing}
         />
 
         {!isSmallScreen && (

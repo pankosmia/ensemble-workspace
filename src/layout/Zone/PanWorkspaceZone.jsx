@@ -1,5 +1,5 @@
 import { Group } from "react-resizable-panels";
-import { Alert, Button, Snackbar, Tabs, Tab } from "@mui/material";
+import { Alert, Button, Snackbar, Tabs, Tab, Typography } from "@mui/material";
 import { Separator } from "react-resizable-panels";
 import { Panel } from "react-resizable-panels";
 import { useEffect, useState, useContext, useMemo, useCallback } from "react";
@@ -14,6 +14,7 @@ import MenuZone from "./MenuZone";
 import PanWorkspaceTileFrame from "./PanWorkspaceTileFrame";
 import { useClients, useClientInterfaces } from "../Navigation/AppBar/hooks";
 import { alpha } from "@mui/material/styles";
+import { Box } from "@mui/system";
 // CSS order: top-left, top-right, bottom-right, bottom-left
 function tileRadius(isFirst, isLast, isVertical, isTabs) {
   const r = (on) => (on ? 4 : 0);
@@ -220,7 +221,21 @@ export default function PanWorkspaceZone({
             <Tab
               key={tile.id}
               value={tile.id}
-              label={summaries[tile.src]?.abbreviation}
+              label={
+                summaries[tile.src]?.abbreviation ? (
+                  summaries[tile.src]?.abbreviation
+                ) : (
+                  <Box>
+                    <Typography
+                      component="span"
+                      sx={{ color: "warning.main", display: "inline" }}
+                    >
+                      {"\u26A0"}
+                    </Typography>{" "}
+                    {tile.src.split("/")[2]?.toUpperCase() ?? ""}
+                  </Box>
+                )
+              }
               sx={{ minHeight: 36, textTransform: "none" }}
             />
           ))}

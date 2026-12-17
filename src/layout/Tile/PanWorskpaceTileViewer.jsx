@@ -27,6 +27,8 @@ import { BcvImagesViewerMuncher } from "pankosmia-bcv_images-muncher";
 import { BcvVideosViewerMuncher } from "pankosmia-bcv_videos-muncher";
 import { BookIntroViewerMuncher } from "pankosmia-book_intro-muncher";
 import { Typography } from "@mui/material";
+import { doI18n } from "pankosmia-lib/i18n";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
 export default function PanWorkspaceTileViewer({
   metadata,
@@ -43,11 +45,15 @@ export default function PanWorkspaceTileViewer({
   const { enabledRef } = useContext(netContext);
   if (editorUnavailable) {
     if (!metadata.flavor) {
-      return <Typography>Nothing to view {metadata.local_path}</Typography>;
+      return (
+        <Typography>
+          {doI18n(
+            `pages:ensemble-workspace:missing_ressource`,
+            i18nRef.current,
+          ) + metadata.local_path}
+        </Typography>
+      );
     }
-    return (
-      <Typography>Editor not available change editor to continue</Typography>
-    );
   }
   if (metadata.flavor) {
     if (metadata.flavor === "textTranslation") {
@@ -192,7 +198,32 @@ export default function PanWorkspaceTileViewer({
     }
   } else {
     if (metadata.local_path) {
-      return <Typography>Nothing to view {metadata.local_path}</Typography>;
+      return (
+        <Box sx={{ pt: "4px", px: "12px" }}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <InfoOutlinedIcon
+              sx={{
+                color: "error.main",
+                width: "22px",
+                height: "22px",
+                fontSize: "22px",
+                flexShrink: 0,
+                mr: "12px",
+                my: "7px",
+              }}
+            />
+            <Typography variant="body1" sx={{ fontWeight: "medium" }}>
+              {doI18n(
+                "pages:ensemble-workspace:missing_ressource",
+                i18nRef.current,
+              )}
+            </Typography>
+          </Box>
+          <Typography variant="caption" color="textSecondary">
+            {metadata.local_path}
+          </Typography>
+        </Box>
+      );
     }
   }
 }

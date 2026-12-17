@@ -11,14 +11,18 @@ import WorkspaceThreeEditorRight from "../AddToWorkspace/Layout/Icons_three_reso
 import NewWorkspaceDialog from "../Workspaces/NewWorkspaceDialog";
 import OpenWorkspaceDialog from "../Workspaces/OpenWorkspaceDialog";
 import SaveWorkspaceDialog from "../Workspaces/SaveWorkspaceDialog";
+import BrokenWorkspaceDialog from "../Workspaces/BrokenWorkspaceDialog";
 import { EMPTY_LAYOUT } from "../Workspaces/workspaces";
+import { editorPathOf, resourceExists } from "../Workspaces/editorResource";
 
 export default function LayoutMenu({
   menu,
   currentLayout,
+  metadataSummaries,
   setCurrentLayout,
   modified = false, // unsaved changes in the editor
   savedWorkspaces, // from useSavedWorkspaces(), owned by App
+  editorMissing = false, // from App: the open workspace's editor project is gone
 }) {
   const theme = useTheme();
   const { i18nRef } = useContext(i18nContext);
@@ -40,6 +44,21 @@ export default function LayoutMenu({
   } = savedWorkspaces;
   const [workspaceDialog, setWorkspaceDialog] = useState(null); // "new" | "open" | "save" | null
   const closeWorkspaceDialog = () => setWorkspaceDialog(null);
+
+  // "Workspace cannot be opened" (its editor project is not installed):
+  //  - the open one (editorMissing, e.g. on arrival): shown whenever no other
+  //    workspace dialog is up, so cancelling "New workspace" comes back to it;
+  //    it goes away once New sets an empty layout
+  //  - a saved one picked in Open (brokenPicked): not loaded, Cancel keeps
+  //    the current workspace
+  const [brokenPicked, setBrokenPicked] = useState(false);
+
+  const startNewFromBroken = () => {
+    setBrokenPicked(false);
+    // no "save changes first" check: it was passed to reach Open, and a
+    // broken workspace has nothing to save
+    setWorkspaceDialog("new");
+  };
 
   const openWorkspaceDialog = (name) => {
     menu.close();
@@ -66,8 +85,22 @@ export default function LayoutMenu({
   };
 
   // Open: show it now, and remember it for the next visit
-  const handleOpen = (workspace) => {
+  const handleOpen = async (workspace) => {
     closeWorkspaceDialog();
+    const editorPath = editorPathOf(workspace.layout);
+    if (editorPath) {
+      let exists = true;
+      try {
+        exists = await resourceExists(editorPath);
+      } catch (error) {
+        // can't tell (network): open it, App reports what goes wrong
+        console.error(error);
+      }
+      if (!exists) {
+        setBrokenPicked(true);
+        return;
+      }
+    }
     setCurrentLayout(structuredClone(workspace.layout));
     setCurrentWorkspaceId(workspace.id).catch(storageError);
   };
@@ -159,6 +192,7 @@ export default function LayoutMenu({
         loaded={loaded}
         onOpen={handleOpen}
         onDelete={handleDelete}
+        metadataSummaries={metadataSummaries}
       />
       <SaveWorkspaceDialog
         open={workspaceDialog === "save"}
@@ -168,6 +202,12 @@ export default function LayoutMenu({
         currentWorkspaceId={currentWorkspaceId}
         loaded={loaded}
         onSave={handleSave}
+      />
+      <BrokenWorkspaceDialog
+        open={brokenPicked || (editorMissing && workspaceDialog === null)}
+        canCancel={brokenPicked}
+        onCancel={() => setBrokenPicked(false)}
+        onStartNew={startNewFromBroken}
       />
     </>
   );

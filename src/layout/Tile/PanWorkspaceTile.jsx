@@ -7,6 +7,7 @@ export default function PanWorkspaceTile({
   metadata,
   product,
   isEditor,
+  editorUnavailable,
 }) {
   return isEditor ? (
     <PanWorkspaceTileEditor
@@ -16,6 +17,9 @@ export default function PanWorkspaceTile({
       product={product}
     />
   ) : (
-    <PanWorkspaceTileViewer metadata={metadata} />
+    <PanWorkspaceTileViewer
+      metadata={metadata}
+      editorUnavailable={editorUnavailable}
+    />
   );
 }

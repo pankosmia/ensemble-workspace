@@ -83,9 +83,11 @@ export default function WorkspaceListItem({
   const title = main
     ? `${(main.abbreviation ?? "").toUpperCase()}${others > 0 ? ` +${others}` : ""}`
     : label;
-  const flavorLabel = obsFlavors.includes(main.flavor)
-    ? doI18n(`pages:ensemble-workspace:obs`, i18nRef.current)
-    : doI18n(`pages:ensemble-workspace:scriptures`, i18nRef.current);
+  const flavorLabel = main?.flavor
+    ? obsFlavors.includes(main.flavor)
+      ? doI18n(`pages:ensemble-workspace:obs`, i18nRef.current)
+      : doI18n(`pages:ensemble-workspace:scriptures`, i18nRef.current)
+    : doI18n(`pages:ensemble-workspace:missing_project`, i18nRef.current);
 
   // resources with a known summary, editor first
   const items = srcs

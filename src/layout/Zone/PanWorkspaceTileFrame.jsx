@@ -29,6 +29,7 @@ export default function PanWorkspaceTileFrame({
   clients,
   clientInterfaces,
   EditorMuncher,
+  editorUnavailable,
 }) {
   const editorRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
@@ -110,6 +111,7 @@ export default function PanWorkspaceTileFrame({
             onModifiedChange={handleModifiedChange}
             metadata={metadata}
             isEditor={isEditing}
+            editorUnavailable={editorUnavailable}
           />
         </div>
       </div>

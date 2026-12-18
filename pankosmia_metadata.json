@@ -244,6 +244,33 @@
     "cancel_button": {
       "en": "Cancel",
       "fr": "Annuler"
+    "working_obs": {
+      "en": "Working on OBS",
+      "fr": "Travail sur OBS"
+    },
+    "working_scriptures": {
+      "en": "Working on Scriptures",
+      "fr": "Travail sur Écritures"
+    },
+    "missing_ressource": {
+      "en": "The ressource could not be found.",
+      "fr": "La ressource n'a pas pu être trouvée."
+    },
+    "missing_project": {
+      "en": "Missing project",
+      "fr": "Projet manquant"
+    },
+    "broken_worspace_title": {
+      "en": "Workspace cannot be opened",
+      "fr": "Espace de travail ne peut pas être ouvert"
+    },
+    "broken_workspace_tex": {
+      "en": "The project that was being edited in this workspace could not be found. \nPlease start a new workspace.",
+      "fr": "Le projet en cours d'édition dans cet espace de travail est introuvable. \nVeuillez créer un nouvel espace de travail."
+    },
+    "start_new": {
+      "en": "Start new",
+      "fr": "Commencer nouveau"
     }
   }
 }

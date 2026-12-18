@@ -44,7 +44,19 @@ export default function ToolbarResourceSelected({
   onRemove,
 }) {
   const theme = useTheme();
-  const title = metadata?.name;
+  const title = metadata?.name ? (
+    metadata?.name
+  ) : (
+    <>
+      <Typography
+        component="span"
+        sx={{ color: "warning.main", display: "inline" }}
+      >
+        {"\u26A0"}
+      </Typography>{" "}
+      {metadata?.local_path?.split("/")[2]?.toUpperCase() ?? ""}
+    </>
+  );
   const fetchedClients = useClients();
   const fetchedClientInterfaces = useClientInterfaces();
   const clients = clientsProp ?? fetchedClients ?? [];
@@ -131,6 +143,7 @@ export default function ToolbarResourceSelected({
           selected={hasLocalPath ? "local" : "downloaded"}
           downloadedPath={downloadedPath}
           localPath={localCopyPath}
+          metadata={metadata}
           isSelectable={(path) => (summaries?.[path] ? path : null)}
           onSelect={onSelectSource}
         />,
@@ -165,6 +178,7 @@ export default function ToolbarResourceSelected({
         />,
         showVersionManager && (
           <VersionManagerButton
+            metadata={metadata}
             key="version"
             onClick={() =>
               (window.location.href = `${hasVersionManager.url}#/versionManager/?repoPath=${metadata.local_path}`)

@@ -8,7 +8,10 @@ import { doI18n } from "pankosmia-lib/i18n";
 import NavigationWrapper from "../layout/Navigation/NavigationWrapper";
 import { Box } from "@mui/system";
 import { CircularProgress } from "@mui/material";
-import { useClientInterfaces } from "../layout/Navigation/AppBar/hooks";
+import {
+  useClientInterfaces,
+  useProductName,
+} from "../layout/Navigation/AppBar/hooks";
 import {
   EMPTY_LAYOUT,
   isLayout,
@@ -18,8 +21,31 @@ import {
   editorPathOf,
   resourceExists,
 } from "../layout/Navigation/Workspaces/editorResource";
+import StartDialog from "../layout/StartDialog/StartDialog";
+
+// Set once the welcome dialog has been closed: it only shows on the first launch
+const WELCOME_SEEN_KEY = "ensemble-workspace:welcome-seen";
 
 function App() {
+  // Welcome dialog (first launch). Storage can be unavailable or throw:
+  // then don't show it rather than show it every time.
+  const [startOpen, setStartOpen] = useState(() => {
+    try {
+      return localStorage.getItem(WELCOME_SEEN_KEY) !== "true";
+    } catch {
+      return false;
+    }
+  });
+  const closeStart = () => {
+    setStartOpen(false);
+    try {
+      localStorage.setItem(WELCOME_SEEN_KEY, "true");
+    } catch {
+      // not remembered: it shows again next launch
+    }
+  };
+  const nameProduct = useProductName();
+
   const [currentBurrito, setCurrentBurrito] = useState(null);
   const [modified, setModified] = useState(false);
   const [metadataSummaries, setMetadataSummaries] = useState(null);
@@ -231,6 +257,12 @@ function App() {
           />
         )}
       </Box>
+      {/* not on top of the "Workspace cannot be opened" dialog */}
+      <StartDialog
+        open={startOpen && !editorMissing}
+        onClose={closeStart}
+        nameProduct={nameProduct}
+      />
     </Box>
   );
 }

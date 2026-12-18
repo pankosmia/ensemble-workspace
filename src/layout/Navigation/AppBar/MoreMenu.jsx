@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import {
   IconButton,
   MenuItem,
@@ -10,6 +10,7 @@ import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import Check from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import LibraryBooksOutlinedIcon from "@mui/icons-material/LibraryBooksOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import {
   PanMenuWrapper,
   netContext,
@@ -24,6 +25,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import IconSetting from "../Icons/IconSetting";
 import NavMenuItem from "./NavMenuItem";
 import PdfPublisherMenuItem from "./PdfPublisherMenuItem";
+import StartDialog from "../../StartDialog/StartDialog";
 
 export default function MoreMenu({
   menu,
@@ -39,6 +41,9 @@ export default function MoreMenu({
   const { betaRef } = useContext(betaContext);
   const { i18nRef } = useContext(i18nContext);
   const t = (key) => doI18n(key, i18nRef.current);
+
+  // Welcome dialog, opened again on demand (App shows it on the first launch)
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   return (
     <>
@@ -106,7 +111,24 @@ export default function MoreMenu({
           debugRef={debugRef}
           i18nRef={i18nRef}
         />
+
+        <Divider />
+        <NavMenuItem
+          icon={<InfoOutlinedIcon />}
+          label={t("pages:ensemble-workspace:welcome_message")}
+          onClick={() => {
+            menu.close();
+            setWelcomeOpen(true);
+          }}
+        />
       </PanMenuWrapper>
+
+      {/* outside the menu: the menu unmounts its content when it closes */}
+      <StartDialog
+        open={welcomeOpen}
+        onClose={() => setWelcomeOpen(false)}
+        nameProduct={nameProduct}
+      />
     </>
   );
 }

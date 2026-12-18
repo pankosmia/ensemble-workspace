@@ -18,10 +18,13 @@ import {
   i18nContext,
   PanPillTypography,
   netContext,
+  debugContext,
   clientConfigContext,
+  PanDialogInternetRequired,
 } from "pankosmia-rcl";
-import ImportBurrito from "./ImportBurrito"; // adjust the path
-import { useClientInterfaces } from "./hooks";
+import { postEmpty } from "pankosmia-lib/http";
+import ImportBurrito from "./ImportBurrito";
+import { useClientInterfaces, useProductName } from "./hooks";
 import { doI18n } from "pankosmia-lib/i18n";
 import IconLayout from "../Icons/IconLayout";
 import NavMenuItem from "./NavMenuItem";
@@ -96,6 +99,32 @@ export default function LayoutMenu({
       return;
     }
     window.location.href = url;
+  };
+
+  // Download needs internet: when offline, ask first (PanDialogInternetRequired),
+  // switch the app online on Accept, then go
+  const { debugRef } = useContext(debugContext);
+  const nameProduct = useProductName();
+  const [internetRequired, setInternetRequired] = useState(false);
+  const DOWNLOAD_URL = "/clients/download";
+
+  const goToDownload = () => {
+    if (enabledRef.current) {
+      leavePage(DOWNLOAD_URL);
+      return;
+    }
+    menu.close();
+    // check unsaved changes before asking, not after switching online
+    if (modified) {
+      enqueueSnackbar(t("save_changes_first"), { variant: "warning" });
+      return;
+    }
+    setInternetRequired(true);
+  };
+
+  const handleInternetAccepted = async () => {
+    const response = await postEmpty("/api/net/enable", debugRef.current);
+    if (response?.ok !== false) leavePage(DOWNLOAD_URL);
   };
 
   // Pill above "New workspace": what the open workspace is working on,
@@ -277,8 +306,7 @@ export default function LayoutMenu({
           <NavMenuItem
             icon={<FileDownloadOutlinedIcon />}
             label={t("download")}
-            onClick={() => leavePage("/clients/download")}
-            disabled={!enabledRef.current}
+            onClick={goToDownload}
           />
         )}
         <Divider />
@@ -304,6 +332,12 @@ export default function LayoutMenu({
           </MenuItem>
         ))}
       </Menu>
+      <PanDialogInternetRequired
+        internetRequired={internetRequired}
+        setInternetRequired={setInternetRequired}
+        ActionButton={handleInternetAccepted}
+        nameProduct={nameProduct}
+      />
       <ImportBurrito
         open={importDialogOpen}
         closeFn={() => setImportDialogOpen(false)}

@@ -131,9 +131,13 @@
       "en": "Create editable copy?",
       "fr": "Créer une copie modifiable ?"
     },
+    "create_editable_copy_title": {
+      "en": "Create editable copy",
+      "fr": "Créer une copie modifiable"
+    },
     "duplicate_project": {
       "en": "{document_name}will be duplicated as a new project you can edit.",
-      "fr": "Dupliquer le projet"
+      "fr": "{document_name} sera dupliqué en tant que nouveau projet que vous pouvez éditer."
     },
     "swap": { "en": "Swap", "fr": "Permuter" },
     "swapping": { "en": "Swapping…", "fr": "Permutation…" },
@@ -244,6 +248,7 @@
     "cancel_button": {
       "en": "Cancel",
       "fr": "Annuler"
+    },
     "working_obs": {
       "en": "Working on OBS",
       "fr": "Travail sur OBS"

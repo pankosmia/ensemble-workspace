@@ -13,24 +13,28 @@ import { i18nContext } from "pankosmia-rcl";
  * between pointerdown and pointerup, so the click never fires. Both handlers
  * skip pointerdowns coming from an element carrying this attribute.
  */
-export default function RemoveTileButton({ onRemove, sx }) {
+export default function RemoveTileButton({ onRemove, sx, editing }) {
   const { i18nRef } = useContext(i18nContext);
-  const label = doI18n("pages:ensemble-workspace:remove-tile", i18nRef.current);
-
+  const label = editing
+    ? doI18n("pages:ensemble-workspace:editing_tile", i18nRef.current)
+    : doI18n("pages:ensemble-workspace:remove_tile", i18nRef.current);
   return (
     <Tooltip title={label}>
-      <IconButton
-        size="small"
-        aria-label={label}
-        data-no-select
-        onClick={(e) => {
-          e.stopPropagation();
-          onRemove?.();
-        }}
-        sx={{ p: 0.5, ...sx }}
-      >
-        <CloseIcon fontSize="small" />
-      </IconButton>
+      <span style={{ display: "block", width: "100%", height: "100%" }}>
+        <IconButton
+          size="small"
+          aria-label={label}
+          data-no-select
+          onClick={(e) => {
+            e.stopPropagation();
+            onRemove?.();
+          }}
+          sx={{ width: "100%", height: "100%", p: 0, borderRadius: 0, ...sx }}
+          disabled={editing}
+        >
+          <CloseIcon fontSize="small" />
+        </IconButton>
+      </span>
     </Tooltip>
   );
 }

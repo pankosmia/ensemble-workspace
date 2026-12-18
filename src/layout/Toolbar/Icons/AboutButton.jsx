@@ -22,6 +22,7 @@ export default function AboutButton({
         title={doI18n("pages:ensemble-workspace:about_button", i18nRef.current)}
       >
         <IconButton
+          disabled={!metadata.flavor}
           sx={{
             padding: "4px",
             borderRadius: "4px",

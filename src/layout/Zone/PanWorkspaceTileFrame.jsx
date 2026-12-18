@@ -24,10 +24,12 @@ export default function PanWorkspaceTileFrame({
   onRemove,
   onModifiedChange,
   onMetadataSaved,
+  modified,
   product,
   clients,
   clientInterfaces,
   EditorMuncher,
+  editorUnavailable,
 }) {
   const editorRef = useRef(null);
   const [unsavedChanges, setUnsavedChanges] = useState(false);
@@ -80,6 +82,7 @@ export default function PanWorkspaceTileFrame({
           unsavedChanges={unsavedChanges}
           onSave={isEditing ? handleSave : undefined}
           onRemove={onRemove}
+          modified={modified}
           clients={clients}
           clientInterfaces={clientInterfaces}
           EditorMuncher={EditorMuncher}
@@ -89,6 +92,7 @@ export default function PanWorkspaceTileFrame({
           metadata={metadata}
           unsavedChanges={unsavedChanges}
           onRemove={onRemove}
+          editing={editing}
         />
       )}
       <div
@@ -107,6 +111,7 @@ export default function PanWorkspaceTileFrame({
             onModifiedChange={handleModifiedChange}
             metadata={metadata}
             isEditor={isEditing}
+            editorUnavailable={editorUnavailable}
           />
         </div>
       </div>

@@ -25,7 +25,7 @@ export default function DialogCreateLocalProject({
       closeFn={onClose}
       actionsButtonArray={PanDialogActionsArray({
         actionLabel: doI18n(
-          "pages:ensemble-workspace:create_editable_copy",
+          "pages:ensemble-workspace:create_editable_copy_title",
           i18nRef.current,
         ),
         closeFn: onClose,

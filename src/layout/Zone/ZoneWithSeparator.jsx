@@ -5,7 +5,7 @@ import { useTheme } from "@mui/material";
 import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 
-export default function ZoneWithSeparator({
+export default function z8ZoneWithSeparator({
   zone,
   zoneID,
   layout,
@@ -25,6 +25,7 @@ export default function ZoneWithSeparator({
   onStartSwap,
   onSwapWith,
   onCancelSwap,
+  editorUnavailable,
 }) {
   const theme = useTheme();
   const SeparatorIcon =
@@ -68,6 +69,7 @@ export default function ZoneWithSeparator({
           onStartSwap={onStartSwap}
           onSwapWith={onSwapWith}
           onCancelSwap={onCancelSwap}
+          editorUnavailable={editorUnavailable}
         />
       </Panel>
     </>

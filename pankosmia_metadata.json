@@ -276,6 +276,26 @@
     "start_new": {
       "en": "Start new",
       "fr": "Commencer nouveau"
+    },
+    "start_title": {
+      "en": "Welcome!",
+      "fr": "Bienvenue !"
+    },
+    "start_offline_title": {
+      "en": "{app_name} is an offline-first tool for creating Scripture and related resources.",
+      "fr": "{app_name} est un outil hors-ligne d'abord pour créer des Écritures et des ressources associées."
+    },
+    "start_offline_text": {
+      "en": "The app is rigorously offline-first. If it is safe for you to do so, you can switch to online mode in the top right menu. It will allow some features to be used (for example download resources and translations, send work online or update local files to latest versions).",
+      "fr": "L'application fonctionne avant tout hors ligne. Si vous pouvez le faire en sécurité, vous pouvez passer en mode en ligne depuis le menu en haut à droite. Cela permet d'utiliser certaines fonctionnalités (par exemple télécharger des ressources et des traductions, envoyer votre travail en ligne ou mettre à jour vos fichiers locaux)."
+    },
+    "start_workspace_title": {
+      "en": "You are currently in the Workspace, the core of the app.",
+      "fr": "Vous êtes dans l'Espace de travail, le cœur de l'application."
+    },
+    "start_workspace_text": {
+      "en": "Everything you need can be found top right in the main menu of the workspace or with the buttons next to it.",
+      "fr": "Tout ce dont vous avez besoin se trouve en haut à droite, dans le menu principal de l'espace de travail ou avec les boutons à côté."
     }
   }
 }

@@ -24,6 +24,7 @@ export default function PanWorkspaceTileFrame({
   onRemove,
   onModifiedChange,
   onMetadataSaved,
+  modified,
   product,
   clients,
   clientInterfaces,
@@ -80,6 +81,7 @@ export default function PanWorkspaceTileFrame({
           unsavedChanges={unsavedChanges}
           onSave={isEditing ? handleSave : undefined}
           onRemove={onRemove}
+          modified={modified}
           clients={clients}
           clientInterfaces={clientInterfaces}
           EditorMuncher={EditorMuncher}

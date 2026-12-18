@@ -16,8 +16,8 @@ import { i18nContext } from "pankosmia-rcl";
 export default function RemoveTileButton({ onRemove, sx, editing }) {
   const { i18nRef } = useContext(i18nContext);
   const label = editing
-    ? doI18n("pages:ensemble-workspace:editing-tile", i18nRef.current)
-    : doI18n("pages:ensemble-workspace:remove-tile", i18nRef.current);
+    ? doI18n("pages:ensemble-workspace:editing_tile", i18nRef.current)
+    : doI18n("pages:ensemble-workspace:remove_tile", i18nRef.current);
   return (
     <Tooltip title={label}>
       <span style={{ display: "block", width: "100%", height: "100%" }}>

@@ -12,10 +12,12 @@ export default function useEditableLocalProject({
   onSelectSource,
   onEdit,
   onMetadataSaved,
+  modified = false, // the current editor has unsaved changes
 }) {
   const { debugRef } = useContext(debugContext);
   const { i18nRef } = useContext(i18nContext);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [unsavedDialogOpen, setUnsavedDialogOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
 
   const getExistingLocalPath = () => {
@@ -41,11 +43,7 @@ export default function useEditableLocalProject({
     onEdit();
   };
 
-  const handleEdit = async () => {
-    if (editing) {
-      return;
-    }
-
+  const startEditing = async () => {
     const localPath = getExistingLocalPath();
     if (!localPath) {
       setDialogOpen(true);
@@ -62,6 +60,24 @@ export default function useEditableLocalProject({
       );
     }
   };
+
+  const handleEdit = async () => {
+    if (editing) {
+      return;
+    }
+    if (modified) {
+      setUnsavedDialogOpen(true);
+      return;
+    }
+    await startEditing();
+  };
+
+  const confirmDiscardChanges = async () => {
+    setUnsavedDialogOpen(false);
+    await startEditing();
+  };
+
+  const closeUnsavedDialog = () => setUnsavedDialogOpen(false);
 
   const createLocalProject = async () => {
     const repo_path = metadata?.local_path;
@@ -145,5 +161,8 @@ export default function useEditableLocalProject({
     handleEdit,
     createLocalProject,
     closeDialog,
+    unsavedDialogOpen,
+    confirmDiscardChanges,
+    closeUnsavedDialog,
   };
 }

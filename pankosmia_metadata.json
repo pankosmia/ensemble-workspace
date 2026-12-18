@@ -55,6 +55,10 @@
       "en": "Unsaved changes",
       "fr": "Modifications non enregistrées"
     },
+    "unsaved_changes_discard": {
+      "en": "Discard unsaved changes?",
+      "fr": "Abandonner modifications non enregistrées ?"
+    },
     "internet_enable_error": {
       "en": "Error enabling internet.",
       "fr": "Erreur lors de l'activation d'internet."
@@ -226,8 +230,20 @@
       "fr": "Écritures"
     },
     "editing_tile": {
-      "en": "Editing tile",
-      "fr": "Modification de la tuile"
+      "en": "The project you’re working on cannot be close, edit another project so you can close this one.",
+      "fr": "Le projet sur lequel vous travaillez ne peut pas être fermé, modifiez un autre projet pour pouvoir fermer celui-ci."
+    },
+    "dialog_unsaved_changes": {
+      "en": "The project you are currently working on contains unsaved changes. Since you can only edit one project at a time, these changes will be lost if you switch to another project",
+      "fr": "Le projet sur lequel vous travaillez contient des modifications non enregistrées. Comme vous ne pouvez éditer qu'un seul projet à la fois, ces modifications seront perdues si vous passez à un autre projet"
+    },
+    "abandon_button": {
+      "en": "Abandon",
+      "fr": "Abandonner"
+    },
+    "cancel_button": {
+      "en": "Cancel",
+      "fr": "Annuler"
     }
   }
 }

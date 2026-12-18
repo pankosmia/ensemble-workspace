@@ -33,6 +33,7 @@ export default function PanWorkspaceZone({
   onUpdateZone,
   setEditorResource,
   setModified,
+  modified,
   activeZoneId,
   setActiveZoneId,
   editingTile,
@@ -272,6 +273,7 @@ export default function PanWorkspaceZone({
                     onRemove={() => handleRemoveTile(tile.id)}
                     onModifiedChange={handleTileModifiedChange}
                     onMetadataSaved={onMetadataSaved}
+                    modified={modified}
                     product={product}
                     clients={clients}
                     clientInterfaces={clientInterfaces}

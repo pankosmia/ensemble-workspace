@@ -19,6 +19,7 @@ import {
   isLocalResourcePath,
 } from "./getResourceSourcePaths";
 import DialogCreateLocalProject from "./DialogCreateLocalProject";
+import DialogUnsavedChanges from "./DialogUnsavedChanges";
 import useEditableLocalProject from "./useEditableLocalProject";
 import RemoveTileButton from "./RemoveTileButton";
 
@@ -80,6 +81,9 @@ export default function ToolbarResourceSelected({
     handleEdit,
     createLocalProject,
     closeDialog,
+    unsavedDialogOpen,
+    confirmDiscardChanges,
+    closeUnsavedDialog,
   } = useEditableLocalProject({
     metadata,
     editing,
@@ -88,6 +92,7 @@ export default function ToolbarResourceSelected({
     onSelectSource,
     onEdit,
     onMetadataSaved,
+    modified,
   });
 
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
@@ -284,6 +289,11 @@ export default function ToolbarResourceSelected({
         onClose={closeDialog}
         onConfirm={createLocalProject}
         isLoading={isCreating}
+      />
+      <DialogUnsavedChanges
+        open={unsavedDialogOpen}
+        onClose={closeUnsavedDialog}
+        onConfirm={confirmDiscardChanges}
       />
     </Box>
   );

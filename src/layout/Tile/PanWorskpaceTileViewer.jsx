@@ -26,8 +26,14 @@ import { BcvArticlesViewerMuncher } from "pankosmia-bcv_articles-muncher";
 import { BcvImagesViewerMuncher } from "pankosmia-bcv_images-muncher";
 import { BcvVideosViewerMuncher } from "pankosmia-bcv_videos-muncher";
 import { BookIntroViewerMuncher } from "pankosmia-book_intro-muncher";
+import { Typography } from "@mui/material";
+import { doI18n } from "pankosmia-lib/i18n";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
-export default function PanWorkspaceTileViewer({ metadata }) {
+export default function PanWorkspaceTileViewer({
+  metadata,
+  editorUnavailable,
+}) {
   const { snippet } = useContext(snippetContext);
   const { word } = useContext(wordContext);
   const { debugRef } = useContext(debugContext);
@@ -37,8 +43,19 @@ export default function PanWorkspaceTileViewer({ metadata }) {
   const { obs, setObs } = useContext(OBSContext);
   const { typographyRef } = useContext(typographyContext);
   const { enabledRef } = useContext(netContext);
-  console.log(metadata);
-  if (metadata) {
+  if (editorUnavailable) {
+    if (!metadata.flavor) {
+      return (
+        <Typography>
+          {doI18n(
+            `pages:ensemble-workspace:missing_ressource`,
+            i18nRef.current,
+          ) + metadata.local_path}
+        </Typography>
+      );
+    }
+  }
+  if (metadata.flavor) {
     if (metadata.flavor === "textTranslation") {
       return (
         <Box sx={{ paddingTop: 2, paddingBottom: 2 }}>
@@ -99,85 +116,114 @@ export default function PanWorkspaceTileViewer({ metadata }) {
         />
       );
     }
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvarticles") {
-    return (
-      <BcvArticlesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        word={word}
-        enabledRef={enabledRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvimages") {
-    return (
-      <BcvImagesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bcvvideo") {
-    return (
-      <BcvVideosViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        systemBcv={systemBcv}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-bnotes") {
-    return (
-      <BookIntroViewerMuncher
-        metadata={metadata}
-        systemBcv={systemBcv}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsnotes") {
-    return (
-      <OBSNotesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsquestions") {
-    return (
-      <OBSQuestionsViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-obsarticles") {
-    return (
-      <OBSArticlesViewerMuncher
-        metadata={metadata}
-        debugRef={debugRef}
-        obs={obs}
-      />
-    );
-  }
-  if (metadata.flavor.toLowerCase() === "x-translationplan") {
-    return (
-      <TranslationPlanViewerMuncher
-        metadata={metadata}
-        systemBcv={systemBcv}
-        debugRef={debugRef}
-        i18nRef={i18nRef}
-        typographyRef={typographyRef}
-      />
-    );
+    if (metadata.flavor.toLowerCase() === "x-bcvarticles") {
+      return (
+        <BcvArticlesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          word={word}
+          enabledRef={enabledRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bcvimages") {
+      return (
+        <BcvImagesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bcvvideo") {
+      return (
+        <BcvVideosViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          systemBcv={systemBcv}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-bnotes") {
+      return (
+        <BookIntroViewerMuncher
+          metadata={metadata}
+          systemBcv={systemBcv}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsnotes") {
+      return (
+        <OBSNotesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsquestions") {
+      return (
+        <OBSQuestionsViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-obsarticles") {
+      return (
+        <OBSArticlesViewerMuncher
+          metadata={metadata}
+          debugRef={debugRef}
+          obs={obs}
+        />
+      );
+    }
+    if (metadata.flavor.toLowerCase() === "x-translationplan") {
+      return (
+        <TranslationPlanViewerMuncher
+          metadata={metadata}
+          systemBcv={systemBcv}
+          debugRef={debugRef}
+          i18nRef={i18nRef}
+          typographyRef={typographyRef}
+        />
+      );
+    }
+  } else {
+    if (metadata.local_path) {
+      return (
+        <Box sx={{ pt: "4px", px: "12px" }}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <InfoOutlinedIcon
+              sx={{
+                color: "error.main",
+                width: "22px",
+                height: "22px",
+                fontSize: "22px",
+                flexShrink: 0,
+                mr: "12px",
+                my: "7px",
+              }}
+            />
+            <Typography variant="body1" sx={{ fontWeight: "medium" }}>
+              {doI18n(
+                "pages:ensemble-workspace:missing_ressource",
+                i18nRef.current,
+              )}
+            </Typography>
+          </Box>
+          <Typography variant="caption" color="textSecondary">
+            {metadata.local_path}
+          </Typography>
+        </Box>
+      );
+    }
   }
 }

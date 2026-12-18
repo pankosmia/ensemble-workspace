@@ -20,6 +20,7 @@ export default function ZoneWithoutSeparator({
   onStartSwap,
   onSwapWith,
   onCancelSwap,
+  editorUnavailable,
 }) {
   return (
     <Panel
@@ -47,6 +48,7 @@ export default function ZoneWithoutSeparator({
         onStartSwap={onStartSwap}
         onSwapWith={onSwapWith}
         onCancelSwap={onCancelSwap}
+        editorUnavailable={editorUnavailable}
       />
     </Panel>
   );

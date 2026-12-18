@@ -1,19 +1,34 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Typography, Box, Toolbar, Tooltip, useTheme } from "@mui/material";
 import { Stack } from "@mui/system";
 import { SaveButtonError } from "./Icons/SaveButton";
 import RemoveTileButton from "./RemoveTileButton";
-
+import { doI18n } from "pankosmia-lib/i18n";
+import { i18nContext } from "pankosmia-rcl";
 export default function ToolbarResourceNotSelected({
   metadata,
   unsavedChanges = false, // from the editor (via PanWorkspaceTileFrame)
   onRemove, // () => void; undefined → no X (tile can't be removed right now)
 }) {
   const theme = useTheme();
+  const { i18nRef } = useContext(i18nContext);
   const [isTruncated, setIsTruncated] = useState(false);
-  const title = metadata?.name;
-  const abbreviation = metadata?.abbreviation;
-
+  const title = metadata?.name
+    ? metadata?.name
+    : doI18n("pages:ensemble-workspace:missing_project", i18nRef.current);
+  const abbreviation = metadata?.abbreviation ? (
+    metadata.abbreviation
+  ) : (
+    <>
+      <Typography
+        component="span"
+        sx={{ color: "warning.main", display: "inline" }}
+      >
+        {"\u26A0"}
+      </Typography>{" "}
+      {metadata?.local_path?.split("/")[2]?.toUpperCase() ?? ""}
+    </>
+  );
   const handleMouseEnter = (e) =>
     setIsTruncated(e.currentTarget.scrollWidth > e.currentTarget.clientWidth);
 
@@ -116,6 +131,7 @@ export default function ToolbarResourceNotSelected({
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
+              alignSelf: "center",
             }}
           >
             {title}

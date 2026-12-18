@@ -25,6 +25,7 @@ export default function PanWorkspaceManager({
   currentLayout,
   setCurrentLayout,
   EditorMuncher,
+  editorUnavailable,
   metadataSummaries,
   setMetadataSummaries,
 }) {
@@ -237,6 +238,7 @@ export default function PanWorkspaceManager({
     modified,
     onMetadataSaved: handleMetadataSaved,
     EditorMuncher,
+    editorUnavailable,
     ...swapPropsFor(zone.id),
   });
 

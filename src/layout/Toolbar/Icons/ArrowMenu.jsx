@@ -24,6 +24,7 @@ export default function ArrowMenu({
   localPath,
   isSelectable,
   onSelect,
+  metadata,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -56,6 +57,7 @@ export default function ArrowMenu({
         onClick={(e) => setAnchorEl(e.currentTarget)}
         aria-haspopup="true"
         aria-expanded={open}
+        disabled={!metadata.flavor}
         sx={{
           width: 16,
           padding: "4px",

@@ -47,8 +47,8 @@ importers:
         specifier: 0.1.1
         version: 0.1.1(11eabd80c1f4cce69d61b12029c96411)
       pankosmia-juxta-muncher:
-        specifier: ^0.2.20
-        version: 0.2.20(3f262a39e1836f10b4b0b822f73eb555)
+        specifier: ^0.2.21
+        version: 0.2.21(3f262a39e1836f10b4b0b822f73eb555)
       pankosmia-lib:
         specifier: ^0.0.5
         version: 0.0.5
@@ -68,8 +68,8 @@ importers:
         specifier: 0.8.23
         version: 0.8.23(d22a3c50405326e10bda3aa859cf6f28)
       pankosmia-text_translation-muncher:
-        specifier: 0.2.13
-        version: 0.2.13(bfdaec3bc3622c823570ceb5d5dd38fc)
+        specifier: 0.2.15
+        version: 0.2.15(bfdaec3bc3622c823570ceb5d5dd38fc)
       pankosmia-translation_plan-muncher:
         specifier: 0.3.8
         version: 0.3.8(538b051d2d63ff259526a67b5d7a4119)
@@ -94,6 +94,9 @@ importers:
       react-router-dom:
         specifier: ^7.18.2
         version: 7.18.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      use-file-picker:
+        specifier: 2.1.4
+        version: 2.1.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react@19.3.1)
     devDependencies:
       "@vitejs/plugin-react":
         specifier: ^4.3.4
@@ -5095,10 +5098,10 @@ packages:
       react-dom: 19.2.8
       react-router-dom: 7.9.4
 
-  pankosmia-juxta-muncher@0.2.20:
+  pankosmia-juxta-muncher@0.2.21:
     resolution:
       {
-        integrity: sha512-Y0eaN8omZ3667pm6RxHlQdvUWkNA6tUzZ5FmO6ZHs/TONLe307slTmlDQYgh3gX5/g4x29IP9Srm1dVZkXmC0w==,
+        integrity: sha512-1nCpjFjCJHW439zzTTWejV4A1irfuLvm1mnQmNC0J53HU8LgXgUzXGH8egf/nhUCAQ2Eru5akAREX2Cp46Z2KA==,
       }
     peerDependencies:
       "@emotion/react": ^11.14.0
@@ -5201,10 +5204,10 @@ packages:
       react: ^19.2.8
       react-dom: ^19.2.8
 
-  pankosmia-text_translation-muncher@0.2.13:
+  pankosmia-text_translation-muncher@0.2.15:
     resolution:
       {
-        integrity: sha512-Shs4Sc6qfHJo1YNxxNVnxjYRnfrnnGrpmm/lA/ecxwbRujILgdwAbMphxzg8vDkVVD6CJ07HwVfbdnDmA2wV2A==,
+        integrity: sha512-LSBOCPqLBnqDxjFZHO0u5HJ6QFE49ok+kqH9j2aWtniY/FzBap9t+3Uix+CWHaFxuO/L2/3EwcwhHkALVX/hpQ==,
       }
     peerDependencies:
       "@emotion/react": 11.14.0
@@ -10171,7 +10174,7 @@ snapshots:
       - "@types/react"
       - supports-color
 
-  pankosmia-juxta-muncher@0.2.20(3f262a39e1836f10b4b0b822f73eb555):
+  pankosmia-juxta-muncher@0.2.21(3f262a39e1836f10b4b0b822f73eb555):
     dependencies:
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
@@ -10305,7 +10308,7 @@ snapshots:
       - supports-color
       - typescript
 
-  pankosmia-text_translation-muncher@0.2.13(bfdaec3bc3622c823570ceb5d5dd38fc):
+  pankosmia-text_translation-muncher@0.2.15(bfdaec3bc3622c823570ceb5d5dd38fc):
     dependencies:
       "@emotion/react": 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       "@emotion/styled": 11.14.1(@emotion/react@11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0))(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)

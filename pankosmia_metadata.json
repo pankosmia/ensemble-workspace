@@ -72,8 +72,8 @@
       "fr": "Ajouter"
     },
     "add_to_workspace": {
-      "en": "Add to zone",
-      "fr": "Ajouter à la zone"
+      "en": "Add to workspace",
+      "fr": "Ajouter à l'espace de travail "
     },
     "swap_zone": {
       "en": "Swap zone",
@@ -232,6 +232,48 @@
     "scriptures": {
       "en": "Scriptures",
       "fr": "Écritures"
+    },
+    "import": {
+      "en": "Import",
+      "fr": "Importer",
+      "es": "Importar",
+      "id": "Impor"
+    },
+    "download": {
+      "en": "Download",
+      "fr": "Télécharger",
+      "es": "Descargar",
+      "id": "Unduh"
+    },
+    "create_new_project": {
+      "en": "Create new project",
+      "fr": "Créer un nouveau projet",
+      "es": "Crear un nuevo proyecto",
+      "id": "Buat proyek baru"
+    },
+    "import_content": {
+      "en": "Drop a Burrito ZIP file",
+      "es": "Suelta un archivo ZIP de Burrito",
+      "fr": "Déposez un fichier ZIP Burrito",
+      "id": "Letakkan file ZIP Burrito"
+    },
+    "file_invalid": {
+      "en": "The file is invalid",
+      "es": "El archivo no es válido"
+    },
+    "burrito_imported": {
+      "en": "Burrito was succesfuly imported",
+      "es": "El burrito fue importado correctamente"
+    },
+    "could_not_import_burrito": {
+      "en": "Could not import burrito",
+      "es": "No se pudo importar el burrito"
+    },
+    "cancel": {
+      "en": "Cancel",
+      "es": "Cancelar",
+      "fr": "Annuler",
+      "id": "Batal"
     },
     "editing_tile": {
       "en": "The project you’re working on cannot be close, edit another project so you can close this one.",

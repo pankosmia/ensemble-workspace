@@ -1,8 +1,18 @@
-import { useContext, useState } from "react";
-import { Divider, IconButton, useTheme } from "@mui/material";
+import { useContext, useMemo, useState } from "react";
+import { Divider, IconButton, Menu, MenuItem, useTheme } from "@mui/material";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
+import CreateNewFolderOutlinedIcon from "@mui/icons-material/CreateNewFolderOutlined";
 import { enqueueSnackbar } from "notistack";
-import { PanMenuWrapper, i18nContext } from "pankosmia-rcl";
+import {
+  PanMenuWrapper,
+  i18nContext,
+  netContext,
+  clientConfigContext,
+} from "pankosmia-rcl";
+import ImportBurrito from "./ImportBurrito"; // adjust the path
+import { useClientInterfaces } from "./hooks";
 import { doI18n } from "pankosmia-lib/i18n";
 import IconLayout from "../Icons/IconLayout";
 import NavMenuItem from "./NavMenuItem";
@@ -25,6 +35,56 @@ export default function LayoutMenu({
   const { i18nRef } = useContext(i18nContext);
   const secondary = theme.palette.secondary.main;
   const t = (key) => doI18n(`pages:ensemble-workspace:${key}`, i18nRef.current);
+  const { enabledRef } = useContext(netContext);
+  const { clientConfigRef } = useContext(clientConfigContext);
+
+  /* ---------------------------------------------------------------- */
+  /* Import / Download / Create new project (as in the content page)   */
+  /* ---------------------------------------------------------------- */
+  const clientInterfaces = useClientInterfaces();
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
+  // ImportBurrito bumps it after an import; nothing here needs reloading
+  // (the resource picker loads the list each time it opens)
+  const [importCount, setImportCount] = useState(0);
+  const [createMenuAnchor, setCreateMenuAnchor] = useState(null);
+
+  // "create document" entries of every client, textTranslation first
+  const createItems = useMemo(() => {
+    const items = Object.entries(clientInterfaces ?? {}).flatMap(
+      ([category, categoryValue]) =>
+        Object.values(categoryValue?.endpoints ?? {}).flatMap((endpoint) =>
+          (endpoint?.create_document ?? []).map((doc) => ({
+            label: doI18n(doc.label, i18nRef.current),
+            url: `/clients/${category}#${doc.url}`,
+          })),
+        ),
+    );
+    const textTranslationIndex = items.findIndex((item) =>
+      item.url.includes("/createDocument/textTranslation"),
+    );
+    if (textTranslationIndex > 0) {
+      items.unshift(items.splice(textTranslationIndex, 1)[0]);
+    }
+    return items;
+  }, [clientInterfaces, i18nRef]);
+
+  const internetAccess =
+    clientConfigRef.current?.["_global"]
+      ?.find((section) => section.id === "internetConfig")
+      ?.fields?.find((field) => field.id === "internetConnectionAccess")
+      ?.value ?? true;
+
+  // Download and Create go to another page: the editor's unsaved text
+  // would be lost, same rule as New and Open
+  const leavePage = (url) => {
+    setCreateMenuAnchor(null);
+    menu.close();
+    if (modified) {
+      enqueueSnackbar(t("save_changes_first"), { variant: "warning" });
+      return;
+    }
+    window.location.href = url;
+  };
 
   const [selectDialogRessourceOpen, setSelectDialogRessourceOpen] =
     useState(false);
@@ -138,7 +198,52 @@ export default function LayoutMenu({
           label={t("save_workspace")}
           onClick={() => openWorkspaceDialog("save")}
         />
+        <Divider />
+        <NavMenuItem
+          icon={<FileUploadOutlinedIcon />}
+          label={t("import")}
+          onClick={() => {
+            menu.close();
+            setImportDialogOpen(true);
+          }}
+        />
+        {internetAccess && (
+          <NavMenuItem
+            icon={<FileDownloadOutlinedIcon />}
+            label={t("download")}
+            onClick={() => leavePage("/clients/download")}
+            disabled={!enabledRef.current}
+          />
+        )}
+        <Divider />
+        <NavMenuItem
+          icon={<CreateNewFolderOutlinedIcon />}
+          label={t("create_new_project")}
+          // opens the list of document types next to this item
+          // (falls back to the layout button if NavMenuItem passes no event)
+          onClick={(event) =>
+            setCreateMenuAnchor(event?.currentTarget ?? menu.anchorEl)
+          }
+          disabled={createItems.length === 0}
+        />
       </PanMenuWrapper>
+      <Menu
+        anchorEl={createMenuAnchor}
+        open={Boolean(createMenuAnchor)}
+        onClose={() => setCreateMenuAnchor(null)}
+      >
+        {createItems.map((item) => (
+          <MenuItem key={item.url} onClick={() => leavePage(item.url)}>
+            {item.label}
+          </MenuItem>
+        ))}
+      </Menu>
+      <ImportBurrito
+        open={importDialogOpen}
+        closeFn={() => setImportDialogOpen(false)}
+        reposModCount={importCount}
+        setReposModCount={setImportCount}
+      />
       <AddRessourceWrapper
         currentLayout={currentLayout}
         setCurrentLayout={setCurrentLayout}

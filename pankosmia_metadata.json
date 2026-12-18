@@ -55,6 +55,10 @@
       "en": "Unsaved changes",
       "fr": "Modifications non enregistrées"
     },
+    "unsaved_changes_discard": {
+      "en": "Discard unsaved changes?",
+      "fr": "Abandonner modifications non enregistrées ?"
+    },
     "internet_enable_error": {
       "en": "Error enabling internet.",
       "fr": "Erreur lors de l'activation d'internet."
@@ -127,9 +131,13 @@
       "en": "Create editable copy?",
       "fr": "Créer une copie modifiable ?"
     },
+    "create_editable_copy_title": {
+      "en": "Create editable copy",
+      "fr": "Créer une copie modifiable"
+    },
     "duplicate_project": {
       "en": "{document_name}will be duplicated as a new project you can edit.",
-      "fr": "Dupliquer le projet"
+      "fr": "{document_name} sera dupliqué en tant que nouveau projet que vous pouvez éditer."
     },
     "swap": { "en": "Swap", "fr": "Permuter" },
     "swapping": { "en": "Swapping…", "fr": "Permutation…" },
@@ -224,6 +232,22 @@
     "scriptures": {
       "en": "Scriptures",
       "fr": "Écritures"
+    },
+    "editing_tile": {
+      "en": "The project you’re working on cannot be close, edit another project so you can close this one.",
+      "fr": "Le projet sur lequel vous travaillez ne peut pas être fermé, modifiez un autre projet pour pouvoir fermer celui-ci."
+    },
+    "dialog_unsaved_changes": {
+      "en": "The project you are currently working on contains unsaved changes. Since you can only edit one project at a time, these changes will be lost if you switch to another project",
+      "fr": "Le projet sur lequel vous travaillez contient des modifications non enregistrées. Comme vous ne pouvez éditer qu'un seul projet à la fois, ces modifications seront perdues si vous passez à un autre projet"
+    },
+    "abandon_button": {
+      "en": "Abandon",
+      "fr": "Abandonner"
+    },
+    "cancel_button": {
+      "en": "Cancel",
+      "fr": "Annuler"
     },
     "working_obs": {
       "en": "Working on OBS",

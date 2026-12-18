@@ -34,6 +34,7 @@ export default function PanWorkspaceZone({
   onUpdateZone,
   setEditorResource,
   setModified,
+  modified,
   activeZoneId,
   setActiveZoneId,
   editingTile,
@@ -249,9 +250,6 @@ export default function PanWorkspaceZone({
           visibleTiles.flatMap((tile, index) => {
             // the editor is the first tile of the editor zone
             const isEditorTile = isEditorZone && tile.id === zone.tiles[0]?.id;
-            // not the editor tile, nothing unsaved
-            // (removing the last tile removes the zone, see handleRemoveTile)
-            const canRemove = !isEditorTile && !modifiedTiles[tile.id];
 
             return [
               index > 0 && (
@@ -288,11 +286,10 @@ export default function PanWorkspaceZone({
                     onEdit={() => setEditorResource(zoneID, tile.id)}
                     onSelectSource={(path) => switchTileSource(tile, path)}
                     onSelect={() => setActiveTileId(tile.id)}
-                    onRemove={
-                      canRemove ? () => handleRemoveTile(tile.id) : undefined
-                    }
+                    onRemove={() => handleRemoveTile(tile.id)}
                     onModifiedChange={handleTileModifiedChange}
                     onMetadataSaved={onMetadataSaved}
+                    modified={modified}
                     product={product}
                     clients={clients}
                     clientInterfaces={clientInterfaces}

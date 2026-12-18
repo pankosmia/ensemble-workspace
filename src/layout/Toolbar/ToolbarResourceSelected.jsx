@@ -19,7 +19,9 @@ import {
   isLocalResourcePath,
 } from "./getResourceSourcePaths";
 import DialogCreateLocalProject from "./DialogCreateLocalProject";
+import DialogUnsavedChanges from "./DialogUnsavedChanges";
 import useEditableLocalProject from "./useEditableLocalProject";
+import RemoveTileButton from "./RemoveTileButton";
 
 export default function ToolbarResourceSelected({
   modified,
@@ -39,6 +41,7 @@ export default function ToolbarResourceSelected({
   clients: clientsProp,
   clientInterfaces: clientInterfacesProp,
   EditorMuncher,
+  onRemove,
 }) {
   const theme = useTheme();
   const title = metadata?.name ? (
@@ -90,6 +93,9 @@ export default function ToolbarResourceSelected({
     handleEdit,
     createLocalProject,
     closeDialog,
+    unsavedDialogOpen,
+    confirmDiscardChanges,
+    closeUnsavedDialog,
   } = useEditableLocalProject({
     metadata,
     editing,
@@ -98,6 +104,7 @@ export default function ToolbarResourceSelected({
     onSelectSource,
     onEdit,
     onMetadataSaved,
+    modified,
   });
 
   const bookOptions = Object.entries(clientInterfaces ?? {}).flatMap(
@@ -217,40 +224,79 @@ export default function ToolbarResourceSelected({
       sx={{
         height: 60,
         display: "flex",
-        flexDirection: "column",
+        minWidth: 0,
       }}
     >
-      <Toolbar
-        disableGutters
+      <Box
         sx={{
-          height: 20,
-          minHeight: "20px !important",
-          backgroundColor: theme.palette.grey[200],
-          justifyContent: "center",
+          flex: 1,
+          minWidth: 0,
+          height: 60,
+          display: "flex",
+          flexDirection: "column",
         }}
       >
-        <Tooltip title={isTruncated && title}>
-          <Typography
-            variant="caption"
+        <Toolbar
+          disableGutters
+          sx={{
+            height: 20,
+            minHeight: "20px !important",
+            backgroundColor: theme.palette.grey[200],
+            justifyContent: "center",
+          }}
+        >
+          <Tooltip title={isTruncated && title}>
+            <Typography
+              variant="caption"
+              sx={{
+                display: "block",
+                maxWidth: "100%",
+                textAlign: "center",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+              onMouseEnter={(e) =>
+                setIsTruncated(
+                  e.currentTarget.scrollWidth > e.currentTarget.clientWidth,
+                )
+              }
+            >
+              {title}
+            </Typography>
+          </Tooltip>
+        </Toolbar>
+        <ResponsiveToolbarGroups groups={groups} active={active} />
+        {!active && modified && (
+          <Toolbar
+            disableGutters
             sx={{
-              display: "block",
-              maxWidth: "100%",
-              textAlign: "center",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
+              height: 40,
+              minHeight: "40px !important",
+              backgroundColor: theme.palette.grey[200],
+              px: 1,
+              gap: "2px",
             }}
-            onMouseEnter={(e) =>
-              setIsTruncated(
-                e.currentTarget.scrollWidth > e.currentTarget.clientWidth,
-              )
-            }
           >
-            {title}
-          </Typography>
-        </Tooltip>
-      </Toolbar>
-      <ResponsiveToolbarGroups groups={groups} active={active} />
+            <SaveButtonError />
+          </Toolbar>
+        )}
+      </Box>
+      {onRemove && (
+        <Box
+          sx={{
+            width: 40,
+            height: 60,
+            flexShrink: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: theme.palette.grey[200],
+          }}
+        >
+          <RemoveTileButton onRemove={onRemove} editing={editing} />
+        </Box>
+      )}
       <DialogCreateLocalProject
         open={dialogOpen}
         projectName={metadata?.name ?? metadata?.local_path}
@@ -258,20 +304,11 @@ export default function ToolbarResourceSelected({
         onConfirm={createLocalProject}
         isLoading={isCreating}
       />
-      {!active && modified && (
-        <Toolbar
-          disableGutters
-          sx={{
-            height: 40,
-            minHeight: "40px !important",
-            backgroundColor: theme.palette.grey[200],
-            px: 1,
-            gap: "2px",
-          }}
-        >
-          <SaveButtonError />
-        </Toolbar>
-      )}
+      <DialogUnsavedChanges
+        open={unsavedDialogOpen}
+        onClose={closeUnsavedDialog}
+        onConfirm={confirmDiscardChanges}
+      />
     </Box>
   );
 }

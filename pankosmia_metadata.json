@@ -318,6 +318,10 @@
     "start_new": {
       "en": "Start new",
       "fr": "Commencer nouveau"
+    },
+    "welcome_message": {
+      "en": "Welcome message",
+      "fr": "Message de bienvenue"
     }
   }
 }

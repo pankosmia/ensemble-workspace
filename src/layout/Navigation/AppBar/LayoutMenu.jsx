@@ -150,6 +150,10 @@ export default function LayoutMenu({
     deleteWorkspace,
     setCurrentWorkspaceId,
   } = savedWorkspaces;
+  const resourceCount = (currentLayout?.zones ?? []).reduce(
+    (sum, z) => sum + z.tiles.length,
+    0,
+  );
   const [workspaceDialog, setWorkspaceDialog] = useState(null); // "new" | "open" | "save" | null
   const closeWorkspaceDialog = () => setWorkspaceDialog(null);
 
@@ -260,6 +264,7 @@ export default function LayoutMenu({
         <NavMenuItem
           icon={<WorkspaceThreeEditorRight />}
           label={t("layout")}
+          disabled={resourceCount < 2}
           onClick={() => {
             menu.close();
             setLayoutDialogOpen(true);
@@ -287,6 +292,7 @@ export default function LayoutMenu({
         />
         <NavMenuItem
           label={t("open_workspace")}
+          disabled={loaded && workspaces.length === 0}
           onClick={() => openWorkspaceDialog("open")}
         />
         <NavMenuItem

@@ -46,6 +46,7 @@ export default function PanWorkspaceZone({
   onSwapWith, // (targetZoneId) => void; undefined → this zone can't be a target
   onCancelSwap, // () => void
   editorUnavailable,
+  isOnlyResource = false, // the workspace holds a single resource
 }) {
   const { currentProjectRef } = useContext(currentProjectContext);
   const { product } = useContext(productContext);
@@ -312,6 +313,7 @@ export default function PanWorkspaceZone({
             onUpdateZone(zoneID, { displayMode: mode })
           }
           onRemoveZone={() => onRemoveZone(zoneID)}
+          isOnlyResource={isOnlyResource}
         />
       )}
       {isSwapTarget && (

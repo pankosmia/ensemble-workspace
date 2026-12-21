@@ -239,6 +239,7 @@ export default function PanWorkspaceManager({
     onMetadataSaved: handleMetadataSaved,
     EditorMuncher,
     editorUnavailable,
+    isOnlyResource: zones.reduce((sum, z) => sum + z.tiles.length, 0) < 2,
     ...swapPropsFor(zone.id),
   });
 

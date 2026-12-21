@@ -26,6 +26,7 @@ export default function z8ZoneWithSeparator({
   onSwapWith,
   onCancelSwap,
   editorUnavailable,
+  isOnlyResource,
 }) {
   const theme = useTheme();
   const SeparatorIcon =
@@ -70,6 +71,7 @@ export default function z8ZoneWithSeparator({
           onSwapWith={onSwapWith}
           onCancelSwap={onCancelSwap}
           editorUnavailable={editorUnavailable}
+          isOnlyResource={isOnlyResource}
         />
       </Panel>
     </>

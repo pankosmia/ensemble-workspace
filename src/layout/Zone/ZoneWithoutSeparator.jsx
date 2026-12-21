@@ -21,6 +21,7 @@ export default function ZoneWithoutSeparator({
   onSwapWith,
   onCancelSwap,
   editorUnavailable,
+  isOnlyResource,
 }) {
   return (
     <Panel
@@ -49,6 +50,7 @@ export default function ZoneWithoutSeparator({
         onSwapWith={onSwapWith}
         onCancelSwap={onCancelSwap}
         editorUnavailable={editorUnavailable}
+        isOnlyResource={isOnlyResource}
       />
     </Panel>
   );

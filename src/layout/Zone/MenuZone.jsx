@@ -39,6 +39,7 @@ export default function MenuZone({
   onSwapZone, // undefined → "Swap zone" is disabled (e.g. only one zone)
   onChangeDisplayMode,
   onRemoveZone,
+  isOnlyResource = false,
 }) {
   const { i18nRef } = useContext(i18nContext);
   const [anchorEl, setAnchorEl] = useState(null);
@@ -105,7 +106,7 @@ export default function MenuZone({
         </MenuItem>
 
         <MenuItem
-          disabled={!onSwapZone}
+          disabled={!onSwapZone || isOnlyResource}
           onClick={() => {
             closeMenu();
             onSwapZone?.();
@@ -133,7 +134,7 @@ export default function MenuZone({
               aria-checked={isSelected}
               selected={isSelected}
               onClick={() => onChangeDisplayMode(option.value)}
-              disabled={(tiles?.length ?? 0) < 2}
+              disabled={(tiles?.length ?? 0) < 2 || isOnlyResource}
             >
               <ListItemIcon>
                 {isSelected ? (
@@ -152,6 +153,7 @@ export default function MenuZone({
         <Divider />
 
         <MenuItem
+          disabled={isOnlyResource}
           onClick={() => {
             closeMenu();
             onRemoveZone();

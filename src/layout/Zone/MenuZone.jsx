@@ -106,7 +106,7 @@ export default function MenuZone({
         </MenuItem>
 
         <MenuItem
-          disabled={!onSwapZone || isOnlyResource}
+          disabled={!onSwapZone}
           onClick={() => {
             closeMenu();
             onSwapZone?.();
@@ -134,7 +134,7 @@ export default function MenuZone({
               aria-checked={isSelected}
               selected={isSelected}
               onClick={() => onChangeDisplayMode(option.value)}
-              disabled={(tiles?.length ?? 0) < 2 || isOnlyResource}
+              disabled={(tiles?.length ?? 0) < 2}
             >
               <ListItemIcon>
                 {isSelected ? (
